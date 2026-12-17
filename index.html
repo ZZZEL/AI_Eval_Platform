@@ -12,6 +12,13 @@
     :root {
       --ui-space:8px;
       --ui-control:40px;
+      --toolbar-gap:8px;
+      --toolbar-search:224px;
+      --toolbar-search-short:184px;
+      --toolbar-filter:132px;
+      --toolbar-filter-short:108px;
+      --toolbar-filter-long:188px;
+      --toolbar-action-min:76px;
       --ui-title:26px;
       --gutter:32px;
       --content-width:1600px;
@@ -320,33 +327,33 @@
     .wb-log-WARN,.wb-log-WARNING {color:#ffd17d}
     .wb-log-ERROR,.wb-log-CRITICAL,.wb-log-FATAL {color:#ff8989}
     .wb-log-DEBUG,.wb-log-TRACE {color:#c7adff}
-    .wb-task-summary {display:grid;grid-template-columns:minmax(0,2fr) minmax(310px,1fr);gap:16px;font-variant-numeric:tabular-nums}
+    .wb-task-summary {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;font-variant-numeric:tabular-nums}
     .wb-task-summary>.m3-card {display:flex;flex-direction:column;min-width:0;container-type:inline-size}
     .wb-task-summary .m3-card-hd {min-height:24px;margin-bottom:16px}
+    .wb-task-summary .m3-card-hd:has(.wb-task-id) {flex-wrap:nowrap}
+    .wb-task-summary .m3-card-hd:has(.wb-task-id)>div:first-child {flex:none}
+    .wb-task-id {display:flex;align-items:center;gap:5px;padding:3px 0;background:none;border:0;cursor:pointer;font:inherit;font-size:13px;color:var(--md-muted);min-width:0;white-space:nowrap}
+    .wb-task-id span {overflow:hidden;text-overflow:ellipsis;user-select:all}
+    .wb-task-id svg {flex:none}
+    .wb-task-id:hover,.wb-task-id:focus-visible {color:var(--md-primary)}
     .wb-task-summary .m3-facts dd {white-space:normal;overflow:visible;overflow-wrap:anywhere}
     .wb-task-summary .m3-facts dt {min-width:4em}
-    .wb-task-summary .wb-task-description {grid-template-columns:1fr;margin-bottom:12px}
-    .wb-task-summary .wb-task-id {display:flex;gap:8px;font-size:13px;color:var(--md-muted);margin:0;min-width:0}
-    .wb-task-id dd {margin:0;overflow-wrap:anywhere}
-    .wb-task-id dt {flex:none}
+    .wb-task-summary .m3-facts {grid-template-columns:minmax(0,1fr);gap:10px}
     .wb-task-summary .wb-task-times {grid-template-columns:1fr;border-top:1px solid var(--md-outline-variant);padding-top:12px;margin-top:auto;gap:8px}
-    .wb-task-config {padding-bottom:16px}
     .wb-task-times>div {display:flex;justify-content:space-between;gap:8px}
     .wb-task-pair {display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0;color:var(--md-muted);font-size:13px}
     .wb-task-pair strong {font-weight:600;color:var(--md-on-surface)}
     .wb-task-progress {margin:6px 0 13px}
     .wb-task-progress .m3-bar {height:6px}
-    .wb-task-summary .wb-scoring-meta {margin-top:auto;padding-top:10px;border-top:1px solid var(--md-outline-variant);display:grid;gap:4px}
-    #wbTaskPanel .m3-card-hd:has(.m3-list-toolbar),#wbTaskPanel .m3-list-toolbar {flex-wrap:wrap;gap:12px}
-    #wbTaskPanel .m3-search {width:240px;max-width:100%}
+    #wbTaskPanel .m3-card-hd:has(.m3-list-toolbar) {flex-wrap:wrap;gap:12px}
+    #wbTaskPanel .m3-list-toolbar {flex-wrap:wrap;--toolbar-search:var(--toolbar-search-short)}
     #wbTaskRows .m3-table-wrap {border:0;border-radius:0}
+    #wbTaskRows .m3-table td.col-text {padding-block:7px}
     #wbTaskRows>.wb-pager {padding:12px}
     #wbTaskRows .wb-set-row .wb-pager {float:right;gap:8px}
     #wbTaskRows .m3-table th.col-check {width:54px}
     #wbTaskRows .m3-table td.col-name {font-weight:400;font-variant-numeric:tabular-nums;color:var(--md-on-surface-variant)}
-    #wbSampleActions {display:inline-flex;align-items:center;gap:12px}
-    #wbSampleActions .m3-btn {height:40px;white-space:nowrap}
-    #wbSampleActions .m3-btn-filled {min-width:104px;font-variant-numeric:tabular-nums}
+    #wbSampleActions {display:inline-flex;align-items:center;gap:var(--toolbar-gap);font-variant-numeric:tabular-nums}
     #wbTaskPanel .m3-list-toolbar:has(#wbSampleActions) {justify-content:flex-end}
     :is(#wbTaskRows,#wbScoreRows) .wb-set-row th {position:static;height:40px;text-align:left;background:#f5f8fd;color:var(--md-muted);font-weight:400}
     .wb-set-toggle {display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;margin:0 18px 0 -6px;border:0;border-radius:50%;background:transparent;color:var(--md-on-surface);cursor:pointer}
@@ -355,8 +362,8 @@
     .wb-set-toggle[aria-expanded="false"] svg {transform:rotate(-90deg)}
     .wb-set-row strong {color:var(--md-on-surface);font-weight:550}
     :is(#wbTaskRows,#wbScoreRows) .wb-set-row span {margin-left:16px;font-size:13px}
-    #wbTaskRows .wb-task-text {color:var(--md-on-surface);cursor:pointer;text-align:left;border:0;background:none;padding:0;width:100%;font:inherit}
-    #wbTaskRows .wb-task-text:hover {color:var(--md-primary)}
+    :is(#wbTaskRows,#wbScoreRows) .wb-task-text {color:var(--md-on-surface);cursor:pointer;text-align:left;border:0;background:none;padding:0;width:100%;font:inherit}
+    :is(#wbTaskRows,#wbScoreRows) .wb-task-text:hover {color:var(--md-primary)}
     #wbTaskPanel .m3-card-hd .row {min-width:0;max-width:100%}
     #wbTaskPanel .m3-list-toolbar {max-width:100%}
     #wbTaskRows .wb-set-row th {white-space:normal;overflow-wrap:anywhere}
@@ -366,24 +373,26 @@
     .wb-bench-scores .wb-task-pair span:last-child {flex:none}
     @media(max-width:990px){.wb-task-summary {grid-template-columns:minmax(0,1fr)}}
     @container (max-width:490px){
-      .wb-task-summary .m3-facts {grid-template-columns:1fr;gap:8px}
+      .wb-task-summary .m3-facts {gap:8px}
       .wb-task-times>div {display:flex;gap:16px}
       .wb-task-summary .m3-card-hd {flex-wrap:wrap;gap:6px}
       .wb-task-summary .m3-card-actions {min-width:0;max-width:100%}
     }
-    .m3-list-toolbar {gap:12px; flex:none}
+    .m3-list-toolbar {gap:var(--toolbar-gap);flex:none}
+    .m3-list-toolbar .m3-btn-filled {min-width:var(--toolbar-action-min);padding-inline:14px}
     .m3-list-toolbar > .m3-list-actions {display:inline-flex; align-items:center; gap:inherit}
     .m3-list-actions:empty {display:none}
     .m3-search,.m3-filter-select {position:relative; display:block; color:var(--md-muted)}
-    .m3-search {width:clamp(200px,18vw,288px)}
+    .m3-search {width:var(--toolbar-search);max-width:100%}
     :is(.m3-search,.m3-filter-select) svg {position:absolute; top:50%; transform:translateY(-50%); pointer-events:none}
-    .m3-search svg {left:14px}
-    .m3-filter-select svg {right:14px}
-    .m3-list-toolbar :is(.m3-input,.m3-select) {border-radius:var(--md-radius-full); padding-inline:16px; transition:border-color .15s,background .15s,box-shadow .15s}
-    .m3-list-toolbar .m3-input {padding-left:40px}
-    .m3-list-toolbar .m3-select {width:148px; appearance:none; padding-right:40px; cursor:pointer; text-overflow:ellipsis}
+    .m3-search svg {left:12px}
+    .m3-filter-select svg {right:10px}
+    .m3-list-toolbar :is(.m3-input,.m3-select) {border-radius:var(--md-radius-full); padding-inline:12px; transition:border-color .15s,background .15s,box-shadow .15s}
+    .m3-list-toolbar .m3-input {padding-left:36px}
+    .m3-list-toolbar .m3-select {width:var(--toolbar-filter); appearance:none; padding-right:32px; cursor:pointer; text-overflow:ellipsis}
     .m3-search:focus-within,.m3-filter-select:focus-within,.m3-filter-select:has(option:checked:not(:first-child)) {color:var(--md-primary)}
     .m3-filter-select:has(option:checked:not(:first-child)) .m3-select {background:var(--md-primary-tonal); border-color:var(--md-primary); color:inherit}
+    .m3-list-toolbar select:is([aria-label="样本状态"],[aria-label="执行状态"]) {width:var(--toolbar-filter-short)}
     .m3-filter-select option {background:var(--md-surface); color:var(--md-on-surface)}
 
     .m3-tabs {display:flex; align-items:center; gap:24px; overflow-x:auto; border-bottom:1px solid var(--md-outline-variant)}
@@ -574,12 +583,16 @@
     .wb-score-empty {color:var(--md-muted);font-weight:400}
     .m3-ph-top:has(#wbCompareToolbar),.m3-list-toolbar:has(#wbCompareToolbar) {flex-wrap:wrap}
     .m3-list-toolbar:has(#wbCompareToolbar) {width:max-content;max-width:100%;justify-content:flex-end}
-    .m3-list-toolbar:has(#wbCompareToolbar) .m3-search {width:268px;max-width:100%}
-    .m3-list-toolbar:has(#wbCompareToolbar) select[aria-label="评测集"] {width:196px}
+    .m3-list-toolbar:has(#wbCompareToolbar) select[aria-label="评测集"] {width:var(--toolbar-filter-long)}
     #sheetScrim .m3-sheet:has(.wb-compare) {width:min(920px,100%);max-width:920px;animation:none;overflow:hidden}
     .wb-pair {display:grid;gap:3px;padding:8px 0;line-height:20px;min-width:0}
     .wb-pair span {overflow:hidden;text-overflow:ellipsis}
-    .wb-pair span+span {color:var(--md-primary)}
+    .wb-pair span:first-child {color:var(--md-primary)}
+    .wb-pair span+span {color:#187a70}
+    #wbScoreRows .col-number {padding-inline:9px}
+    #wbScoreRows .col-number+.col-number small {display:none}
+    #wbScoreRows .wb-pair span {font-weight:500}
+    #wbScoreRows .wb-pair small {float:left;font-size:12px;line-height:20px}
     .wb-human-stats {margin-top:8px;min-width:0}
     .wb-scope-heading .m3-btn {margin-left:auto}
     #wbScoreCount {margin-left:4px;font-size:13px;color:var(--md-muted);white-space:nowrap}
@@ -601,14 +614,13 @@
     .wb-bench-kpi {display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
     .wb-bench-kpi strong {font-size:26px;line-height:1.25;color:var(--md-primary);font-weight:600}
     .wb-bench-kpi span:last-child {font-size:13px;margin-left:auto;color:var(--md-muted)}
-    .wb-bench-body section+section .wb-bench-kpi strong {color:var(--md-on-surface)}
     .wb-bench-body>section>.m3-bar {margin-top:14px;height:8px}
-    .wb-bench-body .wb-coverage {height:8px;display:flex;margin:14px 0 6px;background:var(--md-surface-container);border-radius:8px;overflow:hidden}
-    .wb-coverage i:first-child {background:var(--md-primary)}
+    .wb-coverage i:first-child {background:#208477}
     .wb-coverage i+i {background:#dfa749}
     .wb-bench-counts {display:flex;flex-wrap:wrap;gap:4px 18px}
     .wb-bench-counts button {height:32px;font-size:13px;padding:0}
     .wb-bench-counts button::before {content:"";display:inline-block;width:7px;height:7px;background:var(--md-primary);border-radius:50%;margin-right:5px}
+    .wb-bench-counts button:first-child::before {background:#208477}
     .wb-bench-counts button:nth-child(2)::before {background:#dfa749}
     .wb-bench-counts button:nth-child(3)::before {background:#ccd5e3}
     .wb-bench-counts button:disabled::before {background:var(--md-outline-variant)}
@@ -631,23 +643,29 @@
     @media(min-width:900px){#wbScoreRows tr:not(.wb-set-row) :is(th,td):first-child {position:sticky;left:0;z-index:1}}
     #wbScoreRows thead {position:sticky;top:0;z-index:3}
     .wb-pair small {font-size:11px;margin-right:6px;color:var(--md-muted)}
-    .wb-score-tools .m3-list-toolbar select[aria-label="分组汇总"] {width:188px}
+    .wb-score-tools .m3-list-toolbar select[aria-label="分组汇总"] {width:var(--toolbar-filter-long)}
     .wb-bench-kpi strong small {font-size:14px;font-weight:400;color:var(--md-muted)}
-    .wb-aligned>div,.wb-aligned>button {display:grid;align-items:center;grid-template-columns:minmax(86px,1fr) repeat(2,minmax(0,1.5fr));gap:14px;width:100%;padding:8px;border:0;background:transparent;text-align:left;color:inherit;font:inherit;font-size:14px}
-    .wb-aligned>div {color:var(--md-muted);padding-top:0;font-size:13px}
-    .wb-aligned b {font-size:16px;color:var(--md-on-surface);font-weight:600}
-    .wb-aligned>button {cursor:pointer;border-radius:8px}
+    .wb-bench-body section+section .wb-bench-kpi strong {color:#187a70}
+    .wb-aligned {margin-top:22px}
+    .wb-aligned>div,.wb-aligned>button {display:grid;align-items:center;grid-template-columns:minmax(115px,1.4fr) repeat(2,minmax(90px,1fr)) minmax(120px,3.6fr);gap:16px;width:100%;padding:10px 14px;border:0;background:transparent;text-align:left;color:inherit;font:inherit;font-size:14px}
+    .wb-aligned>div {color:var(--md-muted);font-size:13px;background:var(--md-surface-low);border-radius:8px}
+    .wb-aligned b,.wb-aligned strong {font-weight:550}
+    .wb-aligned>button {cursor:pointer;border-bottom:1px solid var(--md-outline-variant);min-height:48px}
+    .wb-aligned>button:last-child {border:0}
     .wb-aligned>button:hover {background:var(--md-surface-container)}
-    .wb-aligned span:not(:first-child) {display:flex;align-items:center;justify-content:flex-end;gap:8px}
-    .wb-aligned strong {white-space:nowrap;min-width:54px;text-align:right;font-weight:500}
-    .wb-aligned .m3-bar {flex:1;min-width:0}
-    .wb-aligned span:last-child .m3-bar>* {background:#278579}
-    .wb-chart-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:32px;margin-top:20px}
+    .wb-aligned strong,.wb-aligned>div>span:not(:last-child) {text-align:right}
+    .wb-aligned>div>span:not(:last-child)::before {content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--md-primary)}
+    .wb-aligned>div>span:nth-child(3)::before,.wb-dual-bars .m3-bar+.m3-bar>* {background:#208477}
+    .wb-aligned :is(.wb-dual-bars,div>span:last-child) {margin-left:clamp(4px,3cqi,48px)}
+    .wb-dual-bars {display:grid;gap:4px}
+    .wb-result-detail .wb-dual-bars .m3-bar {height:7px}
     .wb-chart p {margin:6px 0 12px}
     .wb-chart p:last-child {margin:10px 0 0}
-    .wb-dimension-bars {display:grid;gap:2px}
-    .wb-dimension-bars button {display:grid;width:100%;grid-template-columns:7em minmax(20px,1fr) 5em;align-items:center;gap:12px;cursor:pointer;text-align:left;padding:8px;border-radius:8px;border:0;background:transparent;font:inherit;font-size:14px;color:inherit}
-    .wb-dimension-bars strong {text-align:right;font-weight:600}
+    .wb-dimension-bars {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:6px}
+    .wb-dimension-bars button {display:grid;justify-items:center;align-content:end;gap:5px;cursor:pointer;padding:5px 0;border-radius:8px;border:0;background:transparent;font:inherit;font-size:12px;color:inherit;white-space:nowrap}
+    .wb-dimension-bars strong {font-size:13px;font-weight:550}
+    .wb-dimension-bars i {display:flex;align-items:end;justify-content:center;width:100%;height:40px;border-bottom:1px solid var(--md-outline-variant)}
+    .wb-dimension-bars i::before {content:"";width:48%;height:var(--share);background:var(--md-primary);border-radius:4px 4px 0 0}
     .wb-dimension-bars button:enabled:hover,.wb-bench-config button:hover {background:var(--md-surface-container)}
     .wb-dimension-bars button:disabled {cursor:default;color:var(--md-muted)}
     .wb-result-detail .m3-table tr[aria-selected=true] td,.wb-dimension-bars button[aria-pressed=true],.wb-bench-config button[aria-pressed=true] {background:#edf4ff;color:var(--md-primary)}
@@ -655,10 +673,8 @@
     .wb-result-tabs {display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--md-outline-variant)}
     .wb-result-tabs>.m3-tabs {flex:none;border-bottom:0}
     .wb-score-tools {margin-left:auto;min-width:0;max-width:100%;padding-bottom:6px}
-    .wb-score-tools .m3-list-toolbar {flex-wrap:wrap;justify-content:flex-end;gap:8px}
-    .wb-score-tools .m3-list-toolbar .m3-select {width:134px}
-    .wb-score-tools .m3-search {width:222px;max-width:100%}
-    .wb-score-tools .m3-list-toolbar .m3-select[aria-label="选择评测集"] {width:206px}
+    .wb-score-tools .m3-list-toolbar {flex-wrap:wrap;justify-content:flex-end}
+    .wb-score-tools .m3-list-toolbar .m3-select[aria-label="选择评测集"] {width:var(--toolbar-filter-long)}
     .wb-bench-config button[aria-pressed] {border:1px solid var(--md-outline-variant);border-radius:20px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
     .wb-bench-config button[aria-pressed=false] {background:var(--md-surface);color:var(--md-muted)}
     .wb-pager {justify-content:center}
@@ -723,6 +739,36 @@
     .wb-grade .wb-verdict[hidden],.wb-grade [data-losses][hidden] {display:none}
     .wb-grade-reference {margin-top:16px}
     .wb-grade-reference strong {display:block;font-size:14px;color:var(--md-muted)}
+    .wb-grade-info {display:flex;gap:8px 28px;flex-wrap:wrap;font-size:13px;line-height:1.6;color:var(--md-muted)}
+    .wb-grade-info b {color:var(--md-on-surface);font-weight:500;margin-left:6px}
+    .wb-result-grade .wb-grading-grid {grid-template-columns:minmax(0,3fr) minmax(360px,2fr);min-height:0;align-items:stretch}
+    .wb-result-grade .wb-business-materials {padding:0 var(--grade-pad) var(--grade-pad);border-radius:14px;scrollbar-width:thin}
+    @container (max-width:710px){
+      .wb-result-grade .wb-grading-grid {grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(300px,1fr))}
+      #pageBody>.wb-result-grade .wb-grading-grid>.wb-result-evidence {max-height:100%}
+    }
+    .wb-answer-head {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:1;background:var(--md-surface);padding:16px 0;margin-bottom:20px;border-bottom:1px solid var(--md-outline-variant);color:var(--md-muted);font-size:13px}
+    .wb-answer-switch {display:flex;padding:3px;border-radius:10px;background:var(--md-surface-container)}
+    .wb-answer-switch button {border:0;background:transparent;font:inherit;font-weight:550;line-height:30px;padding:0 14px;border-radius:8px;color:var(--md-on-surface-variant);cursor:pointer}
+    .wb-answer-switch button[aria-pressed=true] {background:var(--md-surface);color:var(--md-primary);box-shadow:0 1px 3px #17356222}
+    .wb-answer-switch button:disabled {opacity:.5;cursor:default}
+    .wb-result-grade .m3-card.wb-grade-summary {display:grid;grid-template-columns:1fr 1fr;padding:0;gap:16px 0;border:0;box-shadow:none;margin-bottom:20px}
+    .wb-result-grade .wb-grade-summary .wb-grade-comment {grid-column:1/-1;grid-row:2;padding:14px 16px;border:0;border-radius:10px;background:var(--md-surface-low);font-size:14px}
+    .wb-result-grade .wb-grade-summary .wb-grade-total {min-width:0}
+    .wb-result-grade .wb-grade-summary strong {font-size:26px;font-weight:600;line-height:1.25}
+    .wb-result-grade .wb-grade-summary small {font-size:14px}
+    .wb-result-grade .wb-grade-summary h3 {font-size:13px}
+    .wb-result-grade .wb-grade-heading span {margin-left:0}
+    .wb-result-grade .wb-grade-review .wb-grade-heading span {margin-left:auto}
+    .wb-result-questions {border-collapse:collapse;width:100%;line-height:1.55;font-size:14px;font-variant-numeric:tabular-nums}
+    .wb-result-questions th {text-align:left;font-weight:550}
+    .wb-result-questions thead th {font-size:13px;font-weight:500;color:var(--md-muted);padding-block:9px}
+    .wb-result-questions tbody th {padding:15px 0;font-size:15px}
+    .wb-result-questions tbody tr {border-top:1px solid var(--md-outline-variant)}
+    .wb-result-questions small {display:block;margin-top:5px;font-size:14px;line-height:1.65;font-weight:400;color:var(--md-on-surface-variant)}
+    .wb-result-questions tr>:not(:first-child) {width:5em;text-align:right;vertical-align:top;white-space:nowrap}
+    .wb-result-questions td {padding:15px 0;font-size:15px;font-weight:550}
+    .wb-result-questions .wb-grade-manual {color:#166c61}
     @container (max-width:880px){
       .wb-grading-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
       .wb-grade-summary .wb-grade-total {min-width:122px}
@@ -742,33 +788,48 @@
     .wb-result-detail .wb-batch-breakdown,.wb-result-raw {margin-top:16px;border-top:1px solid var(--md-outline-variant);padding-top:14px}
     .wb-result-raw {color:var(--md-muted);font-size:13px}
     .wb-result-detail #reportPanel,.wb-sample-page {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-    .wb-score-note,.wb-step-time {margin:16px 0 0;font-size:13px;color:var(--md-muted)}
+    .wb-score-note {margin:16px 0 0;font-size:13px;color:var(--md-muted)}
     .wb-result-detail .m3-bars,.wb-sample-page .m3-bars {gap:16px;font-size:14px}
     .wb-result-detail .m3-bars>div>span:last-child,.wb-sample-page .m3-bars>div>span:last-child {font-weight:600;color:var(--md-on-surface)}
     .wb-result-detail .m3-bar,.wb-sample-page .m3-bar {height:9px}
     .wb-loss-switch {display:flex;align-items:center;gap:8px;margin-block:16px;cursor:pointer;font-size:14px}
     .wb-loss-switch input {width:17px;height:17px;accent-color:var(--md-primary)}
-    .wb-trace-head {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-    .wb-trace-head h3 {font-size:17px;margin:0}
-    .wb-trace-head strong {font-size:24px}
-    .wb-sample-io.m3-card {padding-block:2px}
+    #pageBody:has(>.wb-trace-layout) {height:100%}
+    .wb-sample-page.wb-trace-layout {height:100%;--trace-columns:minmax(0,1fr) minmax(0,2fr);grid-template-columns:var(--trace-columns);grid-template-rows:auto minmax(280px,1fr);--trace-info-height:184px}
+    .wb-trace-layout>.wb-trace-info,.wb-trace-context>.wb-sample-io {display:grid;grid-template-rows:24px minmax(0,1fr);gap:10px;height:var(--trace-info-height);padding:22px 18px}
+    .wb-trace-info header {display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .wb-trace-info h3,.wb-sample-io h3 {font-weight:600;font-size:16px;line-height:24px;margin:0}
+    .wb-trace-info dl {grid-template-columns:1fr;gap:6px;align-content:start}
+    .wb-trace-info dl>div {justify-content:space-between;gap:6px}
+    .wb-trace-info dd {font-weight:500;font-size:13px}
+    .wb-trace-layout>.wb-trace-steps {grid-column:1/-1;display:grid;grid-template-columns:var(--trace-columns);grid-template-columns:subgrid;column-gap:0;min-height:0;overflow:hidden;padding:0}
+    .wb-trace-steps #wbTraceNav {border-right:1px solid var(--md-outline-variant)}
+    .wb-trace-steps #wbStepDetail:only-child {grid-column:1/-1}
+    .wb-trace-context {min-width:0;max-height:max(var(--trace-info-height),42vh);overflow:auto;scrollbar-width:thin}
+    .wb-trace-context>.m3-card+.m3-card {margin-top:16px}
+    .wb-sample-io .wb-input-text {overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65;scrollbar-width:thin}
     .wb-disclosure+.wb-disclosure {border-top:1px solid var(--md-outline-variant)}
     .wb-disclosure summary {padding:14px 0;font-size:14px;font-weight:500;cursor:pointer}
     .wb-trace-text {white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:0;padding:14px 16px;background:var(--md-surface-low);border-radius:10px;font:14px/1.7 ui-monospace,monospace}
-    .wb-disclosure .wb-trace-text {max-height:44vh;overflow:auto;margin-bottom:14px}
-    .wb-trace-layout {display:grid;grid-template-columns:minmax(216px,25%) minmax(0,1fr);gap:16px;align-items:start;--trace-height:clamp(360px,calc(100dvh - 375px),900px)}
-    #wbTraceNav,#wbStepDetail {position:relative;overflow:auto;max-height:var(--trace-height);scrollbar-width:thin}
-    #wbTraceNav {padding:8px;display:grid;gap:2px}
-    #wbTraceNav button {display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:6px;align-items:center;background:none;border:none;border-radius:9px;padding:12px 10px;font:inherit;font-size:14px;text-align:left;color:var(--md-on-surface);cursor:pointer}
-    #wbTraceNav button span,#wbTraceNav small {font-size:12px;color:var(--md-muted)}
-    #wbTraceNav strong {font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .wb-disclosure .wb-trace-text {margin-bottom:14px}
+    #wbTraceNav,#wbStepDetail {position:relative;overflow:auto;min-height:0;scrollbar-width:thin}
+    #wbTraceNav {padding:8px;display:grid;gap:2px;align-content:start}
+    #wbStepDetail {padding:0 20px 20px;min-width:0}
+    #wbTraceNav button {display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:6px;align-items:center;background:none;border:none;border-radius:9px;padding:9px 10px;font:inherit;font-size:14px;text-align:left;color:var(--md-on-surface);cursor:pointer}
+    #wbTraceNav button>span:first-child,#wbTraceNav small {font-size:12px;color:var(--md-muted)}
+    #wbTraceNav .wb-trace-tags {display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+    .wb-trace-tag {min-width:0;max-width:100%;padding:3px 9px;border-radius:7px;font:550 13px/20px system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .wb-trace-tag[data-tool=answer] {color:#17663a;background:#e2f5e8}
+    .wb-trace-tag[data-tool=result] {color:#865018;background:#faf0e6}
+    .wb-trace-tag[data-tool=record] {color:#51586a;background:#edf0f5}
     #wbTraceNav button:hover {background:var(--md-surface-container)}
     #wbTraceNav button[aria-current] {background:var(--md-primary-container);color:var(--md-on-primary-container)}
-    #wbStepDetail .m3-card-hd {position:sticky;top:0;background:var(--md-surface);padding-block:8px;margin:-8px 0 0;border-bottom:1px solid var(--md-outline-variant)}
+    #wbStepDetail .wb-business-heading {position:sticky;top:0;background:var(--md-surface);padding:12px 0;border-bottom:1px solid var(--md-outline-variant)}
     #wbStepDetail h4 {font-size:14px;margin:20px 0 8px}
     @media(max-width:760px){
-      .wb-trace-layout {grid-template-columns:minmax(0,1fr)}
-      #wbTraceNav {max-height:150px}
+      .wb-sample-page.wb-trace-layout {height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+      .wb-trace-layout>.wb-trace-steps {grid-template-columns:minmax(0,1fr)}
+      .wb-trace-steps #wbTraceNav {max-height:150px;border-right:0;border-bottom:1px solid var(--md-outline-variant)}
       #wbStepDetail {max-height:none}
       .wb-sample-page .m3-bars>div,.wb-result-detail .m3-bars>div {gap:8px;grid-template-columns:6em 1fr 4em}
     }
@@ -786,7 +847,6 @@
     .wb-compare-note {margin:0;font-size:14px;line-height:1.65;color:var(--md-on-surface-variant)}
     @media(max-width:1350px){
       .m3-table[aria-label="评测结果"] {--cell-pad:8px}
-      .m3-list-toolbar:has(#wbCompareToolbar) .m3-search {width:236px}
     }
     @media(max-width:640px){.wb-compare-pickers {grid-template-columns:minmax(0,1fr)} .wb-compare-grid :is(td,th){padding:10px 6px}}
     .wb-run-progress {display:flex; align-items:center; gap:10px; font-size:13px; font-variant-numeric:tabular-nums}
@@ -1130,7 +1190,6 @@
     }
     @media(max-width:1150px){
       .m3-ph-top {gap:8px}
-      .m3-search {width:202px}
       .m3-stat-top {font-size:13px}
       .m3-stat-icon {width:28px; height:28px}
     }
@@ -1158,12 +1217,13 @@
 .wb-chat-tools[open]>summary>svg,.wb-call[open]>summary>svg{transform:rotate(180deg)}
 .wb-tool-totals{display:flex;flex-wrap:wrap;gap:6px 16px}
 .wb-tool-stat{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
-.wb-tool-mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;flex:none;color:var(--md-primary);background:var(--md-primary-tonal)}
-.wb-tool-mark[data-tool=visit]{color:#09756d;background:#dff5f1}
-.wb-tool-mark[data-tool=read]{color:#555fb4;background:#e9edff}
-.wb-tool-mark[data-tool=edit]{color:#99510b;background:#fff0d9}
-.wb-tool-mark[data-tool=write]{color:#7044b2;background:#f1e8ff}
-.wb-tool-mark[data-tool=exec]{color:#485975;background:#e6ebf3}
+.wb-tool-mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;flex:none}
+:is(.wb-tool-mark,.wb-trace-tag){color:var(--md-primary);background:var(--md-primary-tonal)}
+:is(.wb-tool-mark,.wb-trace-tag)[data-tool=visit]{color:#09756d;background:#dff5f1}
+:is(.wb-tool-mark,.wb-trace-tag)[data-tool=read]{color:#555fb4;background:#e9edff}
+:is(.wb-tool-mark,.wb-trace-tag)[data-tool=edit]{color:#99510b;background:#fff0d9}
+:is(.wb-tool-mark,.wb-trace-tag)[data-tool=write]{color:#7044b2;background:#f1e8ff}
+:is(.wb-tool-mark,.wb-trace-tag)[data-tool=exec]{color:#485975;background:#e6ebf3}
 .wb-tool-list{margin:8px 0 0;background:linear-gradient(var(--md-outline-variant),var(--md-outline-variant)) 22px center / 1px calc(100% - 40px) no-repeat}
 .wb-tool-list>p{margin:8px 0;padding-left:46px}
 .wb-call>summary{padding:6px 8px}
@@ -1173,7 +1233,30 @@
 .wb-call-body{padding:2px 14px 16px;background:var(--md-surface-low);border-radius:10px;margin:4px 0 12px 46px}
 .wb-call-body h4{font-size:13px;font-weight:500;margin:12px 0 4px;color:var(--md-muted)}
 .wb-call-body pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
-.wb-search-hits{margin:0;padding-left:22px}.wb-search-hits li{margin-bottom:12px}
+.wb-call-body{min-width:0;overflow-wrap:anywhere}
+.wb-call-body h4,.wb-hit-source,.wb-source-tag,.wb-visit-error,.wb-call-meta{display:flex;align-items:center;gap:6px}
+.wb-hit-source{flex-wrap:wrap;color:var(--md-muted);font-size:12px;gap:6px 12px}
+.wb-source-tag{display:inline-flex;gap:4px;color:#09756d;white-space:nowrap}
+.wb-source-cited{color:var(--md-primary)}
+.wb-chat-tools :is(.wb-source-tag,.wb-hit-title,.wb-call-meta) svg{width:14px;height:14px}
+.wb-search-hits{margin:0;padding-left:22px}
+.wb-search-hits li{padding:10px 0 12px 3px}
+.wb-search-hits li+li{border-top:1px solid var(--md-outline-variant)}
+.wb-search-hits li::marker{color:var(--md-muted);font-size:12px;font-variant-numeric:tabular-nums}
+.wb-hit-title{color:var(--md-primary);font-weight:500;margin:3px 0}
+.wb-hit-title svg{vertical-align:-2px;margin-left:4px}
+.wb-call-body .wb-hit-title a{text-decoration:none;color:inherit}
+.wb-call-body .wb-hit-title a:hover{text-decoration:underline}
+.wb-hit-snippet{color:var(--md-on-surface-variant)}
+.wb-visit-evidence{border-left:2px solid #98cfc8;padding-left:12px}
+.wb-tool-raw{margin-top:12px;font-size:13px}
+.wb-tool-raw summary{width:fit-content}
+.wb-visit-error{margin-top:12px;color:var(--md-error)}
+.wb-call-empty{background:var(--md-surface-high);color:var(--md-on-surface-variant);padding:1px 7px;border-radius:6px}
+.wb-call-meta{gap:4px}
+.wb-tool-list{container-type:inline-size}
+@container (max-width:540px){.wb-call-body{margin-left:8px;padding-inline:12px}.wb-call>summary{gap:6px}}
+
 .wb-chat-tools>summary:focus-visible,.wb-call>summary:focus-visible{outline-offset:-2px}
 .wb-chat-question{width:fit-content;max-width:86%;margin:0 0 28px auto;background:var(--md-primary-tonal);border-radius:18px 4px 18px 18px;padding:14px 20px}
 .wb-chat-answer p{margin:0 0 12px}.wb-chat-answer :is(h3,h4,h5){margin:22px 0 10px;line-height:1.4;font-weight:650}
@@ -1218,9 +1301,7 @@
 .wb-business-inputs textarea:disabled{color:var(--md-on-surface);opacity:1}
 .m3-ph-top:has(#wbReviewToolbar),.m3-list-toolbar:has(#wbReviewToolbar){flex-wrap:wrap}
 .m3-list-toolbar:has(#wbReviewToolbar){max-width:100%;justify-content:flex-end}
-.m3-list-toolbar:has(#wbReviewToolbar) .m3-search{width:260px}
-.m3-list-toolbar:has(#wbReviewToolbar) select[aria-label="评测集"]{width:220px}
-.m3-list-toolbar:has(#wbReviewToolbar) select[aria-label="评审状态"]{width:158px}
+.m3-list-toolbar:has(#wbReviewToolbar) select[aria-label="评测集"]{width:var(--toolbar-filter-long)}
 @container (max-width:997px){
   .m3-table[aria-label="人工评审"]{min-width:760px!important;--cell-pad:6px}
   .m3-table[aria-label="人工评审"] col:nth-child(2){width:96px!important}
@@ -1234,7 +1315,7 @@
   .m3-table[aria-label="人工评审"] .m3-actions{gap:12px}
   .m3-table[aria-label="人工评审"] .col-actions{padding-right:14px}
 }
-@media(max-width:1279px){.m3-list-toolbar:has(#wbReviewToolbar){width:100%;gap:8px}.m3-list-toolbar:has(#wbReviewToolbar) .m3-search{flex:1;min-width:200px}.m3-list-toolbar:has(#wbReviewToolbar) select[aria-label="评审状态"]{width:144px}}
+
 
 .wb-sample-picker [aria-current=true]{border-color:var(--md-primary);box-shadow:inset 0 0 0 1px var(--md-primary);font-weight:600}
 .wb-sample-picker [data-assigned]{position:relative}
@@ -1247,7 +1328,20 @@
 .wb-case-identity{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:16px 0 0;font-size:13px}
 .wb-review-source{border:0;padding:0;background:none;font:inherit;text-align:left;color:var(--md-primary);overflow-wrap:anywhere;cursor:pointer}
 .wb-review-source:hover{text-decoration:underline}
-#wbReviewScopeOptions{margin-top:20px}#wbReviewScopeOptions p{margin-top:12px}
+#wbReviewScopeOptions{margin-top:20px}
+.wb-range-tree{border:1px solid var(--md-outline-variant);border-radius:var(--md-radius-md);font-size:14px;padding:6px}
+.wb-range-tree label,.wb-range-row{display:flex;align-items:center;gap:10px;min-height:40px;border-radius:8px}
+.wb-range-tree label{padding:0 10px;cursor:pointer;min-width:0;flex:1}
+.wb-range-tree label:hover,.wb-range-row:hover{background:var(--md-surface-low)}
+.wb-range-tree label:has(:checked){color:var(--md-primary);background:var(--md-primary-tonal)}
+.wb-range-tree label:has(:disabled){cursor:not-allowed;color:var(--md-muted);background:none}
+.wb-range-tree input{flex:none;accent-color:var(--md-primary);width:16px;height:16px;margin:0;cursor:inherit}
+.wb-range-benches{margin-top:6px;padding-top:6px;border-top:1px solid var(--md-outline-variant)}
+.wb-range-row button[aria-expanded=true] svg{transform:rotate(180deg)}
+.wb-range-items:not([hidden]){display:grid;gap:2px;padding:4px 0 8px 26px;max-height:min(38vh,320px);overflow:auto}
+.wb-range-items label{min-height:36px;font-size:13px}
+.wb-range-items span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-range-items b{font-weight:500;color:var(--md-muted);font-variant-numeric:tabular-nums}
 .wb-case-identity dt{color:var(--md-muted)}.wb-case-identity dd{margin:0}
 .wb-business-save{display:flex;justify-content:flex-end;background:var(--md-surface);border:1px solid var(--md-outline-variant);border-radius:0 0 var(--md-radius-lg) var(--md-radius-lg);padding:14px 20px}
 .wb-business-save .m3-btn{min-width:calc(4em + 40px)}
@@ -1272,6 +1366,10 @@
   .wb-business-form .wb-score-main{gap:4px}.wb-business-form .wb-score-option{padding-inline:2px;font-size:13px}
   .wb-business-pager button{width:30px;height:32px}.wb-business-pager span{padding:0 2px}
   .wb-case-identity{gap:6px 10px}
+  .wb-review-counts{gap:4px 8px;margin-top:10px;padding-top:10px}
+  .wb-sample-picker{gap:4px;max-height:clamp(100px,16vh,208px)}
+  .wb-sample-picker button{min-width:24px;width:calc((100% - 28px)/8);height:30px;padding:0;font-size:12px}
+  .wb-sample-picker button[data-assigned]::after{width:5px;height:5px;top:2px;right:2px}
 }
 .wb-number-line{display:flex;gap:12px;align-items:center;color:var(--md-on-surface-variant)}
 .wb-number-line span{white-space:nowrap}.wb-number-line input{min-width:0;flex:1}
@@ -1284,12 +1382,13 @@
 /* Shared scoring controls: normal options alone span the available form width. */
 .wb-score-options{width:100%;min-width:0;margin:8px 0 12px}
 .wb-score-main{display:grid;grid-template-columns:repeat(var(--score-option-count),minmax(0,1fr));gap:8px;width:100%;min-width:0}
-.wb-score-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:44px;padding:10px 6px;border:1px solid var(--md-outline-variant,#ccc);border-radius:10px;background:var(--md-surface,#fff);color:var(--md-on-surface);text-align:center;overflow-wrap:anywhere;cursor:pointer}
+.wb-score-option{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:var(--ui-control);padding:7px 8px;border:1px solid var(--md-outline-variant);border-radius:var(--md-radius-full);background:var(--md-surface);color:var(--md-on-surface-variant);font-size:14px;text-align:center;overflow-wrap:anywhere;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .wb-score-option strong{font-weight:500;font-variant-numeric:tabular-nums}
-.wb-score-option:hover{border-color:var(--md-primary)}
-.wb-score-option input{position:absolute;opacity:0;width:1px;height:1px}
-.wb-score-option:has(input:checked){border-color:var(--md-primary,#465d91);background:var(--md-primary-container,#e4eaff);box-shadow:inset 0 0 0 1px var(--md-primary,#465d91)}
-.wb-score-option:focus-within{outline:2px solid var(--md-primary,#465d91);outline-offset:3px}
+.wb-score-option input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:inherit}
+.wb-score-option:hover{background:var(--md-primary-tonal);color:var(--md-primary);border-color:var(--md-primary)}
+.wb-score-option:has(input:checked){background:var(--md-primary);border-color:var(--md-primary);color:var(--md-on-primary)}
+.wb-score-option:has(input:checked):hover,.wb-score-option:active{background:var(--md-primary-hover);border-color:var(--md-primary-hover);color:var(--md-on-primary)}
+.wb-score-option:has(input:focus-visible){outline:2px solid var(--md-primary);outline-offset:2px}
 
 </style>
 </head>
@@ -1355,7 +1454,7 @@
        ========================================================================== */
     const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-    function wbIcon(id){const paths={question:'M4 4h16v13H9l-5 4zM8 9h8m-8 4h5',answer:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6',home:'M3 10l9-7 9 7v10h-6v-7H9v7H3z',plus:'M5 12h14M12 5v14',back:'M15 5l-7 7 7 7',chevronDown:'M6 9l6 6 6-6',search:'M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',alert:'M12 3 2 20h20L12 3Zm0 6v5m0 3v.1',overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',results:'M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7',runs:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',reviews:'M9 12l2 2 4-4M5 3h14v18H5z',benchmarks:'M4 3h16v18H4zM8 7h8M8 11h8M8 15h5',models:'M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8',harnesses:'M4 5h16v14H4zM8 9l-3 3 3 3M16 9l3 3-3 3'};return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[id]||paths.runs}"/></svg>`;}
+    function wbIcon(id){const paths={citation:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',external:'M14 4h6v6M20 4 10 14M10 5H4v15h15v-6',question:'M4 4h16v13H9l-5 4zM8 9h8m-8 4h5',answer:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6',home:'M3 10l9-7 9 7v10h-6v-7H9v7H3z',plus:'M5 12h14M12 5v14',back:'M15 5l-7 7 7 7',chevronDown:'M6 9l6 6 6-6',search:'M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',alert:'M12 3 2 20h20L12 3Zm0 6v5m0 3v.1',overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',results:'M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7',runs:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',reviews:'M9 12l2 2 4-4M5 3h14v18H5z',benchmarks:'M4 3h16v18H4zM8 7h8M8 11h8M8 15h5',models:'M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8',harnesses:'M4 5h16v14H4zM8 9l-3 3 3 3M16 9l3 3-3 3'};return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[id]||WB_REVIEW_TOOLS[id]?.[1]||paths.runs}"/></svg>`;}
     let wbSheetFocus=null;
     function wbDate(value,withSeconds=false){if(!value)return '未记录';const raw=String(value);const normalized=/^\d{8}_\d{6}/.test(raw)?raw.replace(/^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2}).*/,'$1-$2-$3T$4:$5:$6'):raw;const d=new Date(normalized);return Number.isNaN(d.getTime())?raw:new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:withSeconds?'2-digit':undefined,hour12:false}).format(d);}
     function wbToggleNav(open){const active=typeof open==='boolean'?open:!document.body.classList.contains('wb-nav-open');document.body.classList.toggle('wb-nav-open',active);if(document.querySelector)document.querySelector('.wb-menu')?.setAttribute('aria-expanded',String(active));for(const id of ['pageHeader','pageCanvas']){const el=document.getElementById(id);if(el&&el.setAttribute){if(active)el.setAttribute('inert','');else el.removeAttribute('inert');}}if(active&&document.querySelector)document.querySelector('.wb-menu-close')?.focus?.();}
@@ -2039,16 +2138,19 @@ function wbReportList(){
     r.total=sum(s=>s.total);r.valid=sum(s=>s.valid.length);
     r.reviewed=sum(s=>s.human.valid);r.returned=sum(s=>s.human.total);
   }
+  const coverage=r=>wbCoverageKey(r.reviewed,r.returned);
+  const states=new Set(rows.filter(r=>r.lines.length&&r.returned).map(coverage));
+  const reviews=wbCoverageOptions(0).filter(([key])=>states.has(key)||key===view.resultReview);
+  const filters=[];
+  if(benchmarks.length>1)filters.push(['resultBench','评测集',[['','全部评测集'],...benchmarks],(r,v)=>r.lines.some(s=>s.id===v)]);
+  if(states.size>1||view.resultReview)filters.push(['resultReview','人工评审',[['','全部评审进度'],...reviews],(r,v)=>coverage(r)===v]);
   const {col,link,actions,selectRow}=UI;
   const preview=wbPreviewCell;
   const open=r=>`wbOpenResult(${JSON.stringify(r.id)},'machine',${JSON.stringify(bench||null)})`;
   return {
     label:'评测结果',flexMin:160,rows,previews:wbReportPreview,
-    search:['resultSearch','搜索结果名称、对象或评测集',r=>[r.name,r.id,wbRunId(r),wbRunTarget(r),...r.lines.flatMap(s=>[s.id,s.name])]],
-    filters:[
-      ['resultBench','评测集',[['','全部评测集'],...benchmarks],(r,v)=>r.lines.some(s=>s.id===v)],
-      ['resultReview','人工评分',[['','全部人工评分'],...wbCoverageOptions(1)],(r,v)=>wbCoverageKey(r.reviewed,r.returned)===v]
-    ],
+    search:['resultSearch','搜索名称、任务 ID 或被测对象',r=>[r.name,r.id,wbRunId(r),wbRunTarget(r)]],
+    filters,
     columns:[
       col('选择',r=>selectRow(`选择 ${r.name}`,(view.compareSelected||[]).includes(r.id),`this.checked=wbSelectCompare(${JSON.stringify(r.id)},this.checked)`),56,'check'),
       {...UI.titleCol('结果名称',r=>link(r.name,open(r))),maxWidth:375},
@@ -2562,6 +2664,7 @@ function wbAssignSamples(id,keys,on){
 function wbUpdateList(key,value){
   wbClosePreview();
   view[key]=value;
+  if(view.module==='results'&&['resultBench','resultReview'].includes(key))return renderApp();
   document.getElementById('pageBody').innerHTML=wbRenderList(wbList(view.module));
 }
 function wbHeaderToolbar({search,filters},actions){
@@ -2651,11 +2754,11 @@ function wbRunPreview(r){
   return wbPreviewTable(r,['状态'],s=>{
     if(r.lines.length===1)return [`${wbTaskProgress(r).total} 条`,UI.cell(wbRunStatus(r))];
     const total=s.total;
-    const failed=s.tasks.filter(wbExecutionAnomaly).length;
-    const done=s.tasks.filter(t=>!['pending','running','queued','cancelled','canceled','待执行','运行中','已取消'].includes(t.state)).length;
+    const states=s.tasks.map(wbSampleState);
+    const done=states.filter(x=>x.settled).length;
     let status=r.status;
-    if(total&&done>=total)status=failed===total?'执行失败':'已完成';
-    else if(r.status==='运行中'&&!done&&!s.tasks.length)status='待执行';
+    if(total&&done>=total)status=states.every(x=>x.tone==='error')?'执行失败':'已完成';
+    else if(r.status==='运行中'&&states.every(x=>x.key==='waiting'))status='待执行';
     else if(r.status==='已完成'&&done<total)status='执行失败';
     return [`${total} 条`,UI.cell(wbRunStatus({status}))];
   });
@@ -2672,13 +2775,13 @@ function wbRunColumns(compact=false){
       col('执行状态',r=>{const {label,tone}=wbRunStatus(r);return wbPreviewCell(r,'执行状态',label,tone);},106)
     ]),
     {...col('发起时间',r=>wbDate(r.created),148,'date'),sort:compact?null:{ascending:view.runTimeAsc,action:'view.runTimeAsc=!view.runTimeAsc;renderApp()'}},
-    col('结束时间',r=>r.original.completedAt?wbDate(r.original.completedAt):'—',148,'date'),
+    col('完成时间',r=>r.original.completedAt?wbDate(r.original.completedAt):'—',148,'date'),
     actions(r=>{
       const id=JSON.stringify(r.id);
       const ready=wbHasReport(r);
       if(compact){
         if(ready)return [link('查看结果',`wbOpenResult(${id})`)];
-        return [r.tasks.length?link('样本结果',`wbOpenRun(${id},'results')`):link('查看任务',`wbOpenRun(${id})`)];
+        return [link('查看任务',`wbOpenRun(${id})`)];
       }
       const items=[link('详情',`wbOpenRun(${id})`)];
       if(ready)items.push(link('评审',`wbBeginHuman(${id})`),link('结果',`wbOpenResult(${id})`));
@@ -2692,8 +2795,12 @@ function wbProgressPercent(done,total){
   return total>0?Math.max(0,Math.min(done<total?99:100,Math.round(done/total*100))):0;
 }
 function wbTaskProgress(r){
-  const p=r.original.progress;
-  return {done:p?.done??r.tasks.length,total:p?.total??r.snapshot?.sampleIds?.length??r.tasks.length};
+  const p=r.original?.progress,total=Math.max(r.tasks.length,p?.total??r.snapshot?.sampleIds?.length??0);
+  // A partial import may have counters for samples whose traces are not present.
+  const settled=r.tasks.filter(t=>wbSampleState(t).settled).length;
+  const missing=total-r.tasks.length;
+  const done=Math.min(settled+missing,Math.max(settled,p?.done||0));
+  return {done,total};
 }
 function wbTaskDuration(r){
   const end=r.status==='运行中'?Date.now():Date.parse(r.original.completedAt);
@@ -2704,35 +2811,34 @@ function wbTaskDuration(r){
 }
 function wbHarnessName(id,label){return id==='none'?'评测集内置执行器':label||id;}
 function wbTaskInfo(r){
-  const benches=wbBenchEntries(r);
-  const harnesses=[...new Set(benches.flatMap(b=>b.harness||r.harness||[]))];
-  const names=items=>items.length>1?`${items.length} 个`:items[0];
-  const version=r.snapshot?.benchmarkVersion;
-  const showVersion=benches.length===1&&version&&!['unknown','demo-v1','未记录'].includes(version);
-  const benchName=benches.length===1&&r.snapshot?.benchmarkConfig?.[1]||names(benches.map(b=>wbReportBench(b.id)));
-  const benchmark=showVersion?`${benchName} · ${version}`:benchName;
-  const harness=harnesses.length===1?wbHarnessName(harnesses[0],r.snapshot?.harnessConfig?.[1]||harnessById(harnesses[0])?.[1]):names(harnesses);
-  const fields=[['被测对象',wbRunTarget(r)],['评测集',benchmark],['运行框架',harness]];
-  const runId=`<dl class="wb-task-id"><dt>运行 ID</dt><dd>${esc(wbRunId(r))}</dd></dl>`;
-  const description=r.original?.description?`<dl class="m3-facts wb-task-description"><div><dt>任务描述</dt><dd>${esc(r.original.description)}</dd></div></dl>`:'';
-  return UI.card({title:'任务信息',actionsHtml:runId,bodyHtml:`
-    <div class="wb-task-config">${description}${UI.facts(fields.filter(([,value])=>value))}</div>
-    ${benches.length===1?wbScoringMeta(r,benches):''}`});
+  const benches=wbBenchEntries(r),single=benches.length===1;
+  const configs=benches.map(b=>single?{...r.snapshot,...b}:b);
+  const names=values=>[...new Set(values.filter(Boolean))].join('、');
+  const benchmarks=configs.map(b=>b.benchmarkConfig?.[1]||wbReportBench(b.id));
+  const harnesses=configs.map(b=>{
+    const id=b.harness||r.harness;
+    return wbHarnessName(id,b.harnessConfig?.[1]||harnessById(id)?.[1]);
+  });
+  const environments=configs.map(b=>envLabel(b.environment||b.environmentConfig?.id||b.env||r.env));
+  const fields=[['任务描述',r.original?.description],['被测对象',wbRunTarget(r)],['评测集',benchmarks.join('、')],
+    ['运行框架',names(harnesses)],['执行环境',names(environments)]];
+  const id=esc(wbRunId(r));
+  const copy=`<button type="button" class="wb-task-id" title="点击复制任务 ID：${id}" aria-label="复制任务 ID" onclick="wbCopyId(this,'任务 ID')">ID：<span>${id}</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg></button>`;
+  return UI.card({title:'任务信息',actionsHtml:copy,bodyHtml:UI.facts(fields)});
 }
-function wbExecutionAnomaly(t){
-  return !!t.state&&!['normal','completed','pending','running','queued','cancelled','canceled','待执行','运行中','已取消','已完成','执行完成','执行中','排队中'].includes(t.state);
-}
+function wbExecutionAnomaly(t){return wbSampleState(t).key==='executionError';}
 function wbProgressLine(label,done,total){
   const percent=wbProgressPercent(done,total);
-  return `<div class="wb-task-pair"><span>${label}</span><span>${esc(done)} / ${esc(total)} 条　<strong>${percent}%</strong></span></div>
+  return `<div class="wb-task-pair"><span>${label}</span><strong>${percent}%</strong></div>
     <div class="wb-task-progress" role="progressbar" aria-label="${label}" aria-valuenow="${percent}">${UI.bar(percent/100)}</div>`;
 }
 function wbExecutionSummary(r){
   const {done,total}=wbTaskProgress(r),status=wbRunStatus(r);
-  return UI.card({title:'执行概况',actionsHtml:UI.chip(status.label,status.tone),bodyHtml:wbProgressLine('执行进度',done,total)+`
+  return UI.card({title:'执行概况',actionsHtml:UI.chip(status.label,status.tone),bodyHtml:`<div id="wbExecutionProgress">${wbProgressLine('执行进度',done,total)}</div>
     <dl class="m3-facts wb-task-times">
       <div><dt>发起时间</dt><dd>${esc(wbDate(r.created))}</dd></div>
-      <div><dt>结束时间</dt><dd>${r.original.completedAt?esc(wbDate(r.original.completedAt)):'—'}</dd></div>
+      <div><dt>完成时间</dt><dd>${r.original.completedAt?esc(wbDate(r.original.completedAt)):'—'}</dd></div>
       <div><dt>执行耗时</dt><dd id="wbDuration">${wbTaskDuration(r)}</dd></div>
     </dl>`});
 }
@@ -2746,7 +2852,7 @@ function wbOverviewScore(value,unit=''){
   if(!Number.isFinite(value))return '—';
   return `${Number.isInteger(value)?value:value.toFixed(4)}${unit||''}`;
 }
-function wbScoringMeta(r,benches){
+function wbScoringFields(r,benches){
   const types=new Set(),judges=new Set();
   for(const b of benches){
     const snapshot=benches.length===1?r.snapshot:null;
@@ -2760,11 +2866,14 @@ function wbScoringMeta(r,benches){
       if(model&&model!=='[REDACTED]')judges.add(model);
     }
   }
-  const row=(label,value)=>`<div class="wb-task-pair"><span>${label}</span><span>${esc(value)}</span></div>`;
   const fields=[];
-  if(types.size)fields.push(row('裁判类型',[...types].join('、')));
-  if(judges.size)fields.push(row('裁判模型',judges.size>1?`${judges.size} 个`:[...judges][0]));
-  return fields.length?`<div class="wb-scoring-meta">${fields.join('')}</div>`:'';
+  if(types.size)fields.push(['裁判类型',[...types].join('、')]);
+  if(judges.size)fields.push(['裁判模型',judges.size>1?`${judges.size} 个`:[...judges][0]]);
+  return fields;
+}
+function wbScoringMeta(r,benches){
+  const rows=wbScoringFields(r,benches).map(([label,value])=>`<div class="wb-task-pair"><span>${label}</span><span>${esc(value)}</span></div>`);
+  return rows.length?`<div class="wb-scoring-meta">${rows.join('')}</div>`:'';
 }
 function wbBenchmarkScores(r){
   const scores=wbBenchEntries(r).map(b=>[b.id,b.machineMetric?.value??b.score,b.machineMetric?.display?.unit]);
@@ -2812,10 +2921,11 @@ function renderTaskLogs(r){
 }
 
 // Dashboard segments are not execution states. Drill into them in the activity card.
+function wbInvalidOutcome(t){return wbSampleState(t).tone==='error';}
 function wbActiveRun(r){return r.status==='运行中';}
 function wbOverviewTasks(runs,scope){
   const title=scope==='active'?'执行中的任务':scope==='invalid'?'含无效机评的任务':'任务动态';
-  const rows=scope==='active'?runs.filter(wbActiveRun):scope==='invalid'?runs.filter(r=>r.tasks.some(t=>!wbMachineValid(t))):runs.slice(0,6);
+  const rows=scope==='active'?runs.filter(wbActiveRun):scope==='invalid'?runs.filter(r=>r.tasks.some(wbInvalidOutcome)):runs.slice(0,6);
   const empty=scope?{title:`暂无${title}`}:{title:'开始第一次评测',desc:'添加模型配置，选择评测集并创建运行。',primaryBtn:wbBtn('新建评测','openRunWizard()',true)};
   const actions=(scope?wbBtn('返回动态','wbShowActivity()'):'')+wbBtn('全部任务',"view.wbSearch=view.wbStatus='';navTo('runs')");
   return UI.card({title,noPad:true,actionsHtml:actions,bodyHtml:UI.table({label:title,columns:wbRunColumns(true),rows,empty})});
@@ -2826,7 +2936,7 @@ function wbShowActivity(scope){
 function renderWorkbenchOverview(){
   const runs=wbRuns(),active=runs.filter(wbActiveRun);
   const pending=wbAllBatches().reduce((n,{batch})=>n+wbAssignedPending(batch).length,0);
-  const invalid=runs.reduce((n,r)=>n+r.tasks.filter(t=>!wbMachineValid(t)).length,0);
+  const invalid=runs.reduce((n,r)=>n+r.tasks.filter(wbInvalidOutcome).length,0);
   const metrics=[
     ['执行中',active.length,'查看运行进度','clock','primary',"wbShowActivity('active')"],
     ['指定待评样本',pending,'查看指定待评清单','reviews','purple',"view.reviewSearch=view.reviewBench='';view.reviewStatus='assigned';navTo('reviews')"],
@@ -2842,12 +2952,9 @@ function wbSampleFilter(){return (view.module==='results'?view.scoreFilter:view.
 function wbVisibleTasks(r,filter=wbSampleFilter()){
   return r.tasks.filter(t=>{
     if(filter.startsWith('signal:'))return (t.badcaseFlags||[]).includes(filter.slice(7));
-    if(filter==='executionError')return wbExecutionAnomaly(t);
-    if(filter==='waiting')return ['待执行','排队中'].includes(wbExecutionLabel(t));
-    if(filter==='running')return wbExecutionLabel(t)==='执行中';
-    if(filter==='scoreError')return wbTaskScoreState(t)==='评分失败';
-    if(filter==='invalid'&&view.module==='runs')return wbTaskScoreState(t)==='待评分';
-    if(filter==='complete')return wbExecutionLabel(t)==='执行完成';
+    if(Object.hasOwn(WB_SAMPLE_GROUPS,filter))return wbSampleGroup(t).key===filter;
+    if(Object.hasOwn(WB_SAMPLE_STATES,filter))return wbSampleState(t).key===filter;
+    if(filter==='invalid'&&view.module==='runs')return wbSampleState(t).key==='awaiting';
     if(filter==='lost')return wbLostItems(t).length>0;
     if(filter==='scored')return wbMachineValid(t);
     if(filter==='invalid')return !wbMachineValid(t);
@@ -2874,12 +2981,42 @@ function wbLostItems(t){
     return Number.isFinite(value)&&value<Math.max(0,d.weight);
   });
 }
+// One status for the entire automated sample lifecycle. Human review is independent.
+const WB_SAMPLE_STATES={
+  waiting:{label:'待执行',tone:'neutral'},running:{label:'执行中',tone:'primary'},
+  awaiting:{label:'待评分',tone:'neutral'},scoring:{label:'评分中',tone:'primary'},
+  complete:{label:'已完成',tone:'success',settled:true},
+  executionError:{label:'执行失败',tone:'error',settled:true},scoreError:{label:'评分失败',tone:'error',settled:true},
+  cancelled:{label:'已取消',tone:'neutral'},unknown:{label:'未记录',tone:'neutral'}
+};
+function wbSampleState(t){
+  const state=key=>({key,...WB_SAMPLE_STATES[key]});
+  const execution=wbExecutionLabel(t);
+  if(['待执行','排队中'].includes(execution))return state('waiting');
+  if(execution==='执行中')return state('running');
+  if(execution==='已取消')return state('cancelled');
+  if(execution==='未记录')return state('unknown');
+  if(execution!=='执行完成')return state('executionError');
+  if(t.scoreError||t.scoringError||['failed','error','评分失败'].includes(t.scoreStatus))return state('scoreError');
+  if(['running','scoring','评分中'].includes(t.scoreStatus))return state('scoring');
+  if(['pending','queued','待评分'].includes(t.scoreStatus))return state('awaiting');
+  if(typeof t.correct==='boolean'||Number.isFinite(t.machineMetrics?.score))return state('complete');
+  return state(t.badcaseFlags?.includes('评分失败')?'scoreError':'awaiting');
+}
+// Keep scoring phases for progress and diagnostics, group them for the sample list and trace.
+const WB_SAMPLE_GROUPS={waiting:'待执行',running:'执行中',complete:'已完成',failed:'失败',cancelled:'已取消',unknown:'未记录'};
+function wbSampleGroup(t){
+  const phase=wbSampleState(t);
+  const key=phase.tone==='error'?'failed':['awaiting','scoring'].includes(phase.key)?'running':phase.key;
+  return {key,label:WB_SAMPLE_GROUPS[key],tone:key==='running'?'primary':phase.tone};
+}
 function wbTaskScoreState(t){
-  if(wbMachineValid(t))return '已评分';
-  if(wbExecutionLabel(t)!=='执行完成')return '—';
-  return t.scoreError||t.scoringError||t.badcaseFlags?.includes('评分失败')||['failed','error','评分失败'].includes(t.scoreStatus)?'评分失败':'待评分';
+  const {key,label}=wbSampleState(t);
+  if(key==='complete')return '已评分';
+  return ['awaiting','scoring','scoreError'].includes(key)?label:'—';
 }
 function wbTaskOption(key,value){
+  if(key==='taskBench')view.wbTaskFilter='all';
   view[key]=value;
   view.collapsedSets=[];
   view.taskPages={};
@@ -2888,12 +3025,16 @@ function wbTaskOption(key,value){
   else renderApp();
 }
 const WB_TASK_PAGE_SIZE=20;
+function wbMatchesTaskQuery(t){
+  const query=(view.taskQuery||'').trim().toLowerCase();
+  return !query||`${t.taskId} ${wbText(t.prompt||t.input||'')}`.toLowerCase().includes(query);
+}
 function wbTaskGroups(r,scopes=wbBenchScopes(r)){
-  const query=(view.taskQuery||'').trim().toLowerCase(),visible=new Set(wbVisibleTasks(r));
+  const visible=new Set(wbVisibleTasks(r));
   const groups=[];
   for(const scope of scopes){
     if(view.taskBench&&view.taskBench!==scope.id)continue;
-    const matches=scope.tasks.filter(t=>visible.has(t)&&(!query||`${t.taskId} ${wbText(t.prompt||t.input||'')}`.toLowerCase().includes(query)));
+    const matches=scope.tasks.filter(t=>visible.has(t)&&wbMatchesTaskQuery(t));
     if(!matches.length)continue;
     const pages=Math.ceil(matches.length/WB_TASK_PAGE_SIZE);
     const page=Math.min(pages,Number(view.taskPages?.[scope.id])||1),start=(page-1)*WB_TASK_PAGE_SIZE;
@@ -2919,15 +3060,10 @@ function wbGroupPager(g){
   return `<div class="wb-pager">${button('上一页',g.page-1)} ${g.page} / ${g.pages} ${button('下一页',g.page+1)}</div>`;
 }
 function wbTaskReviewable(t){return wbExecutionLabel(t)==='执行完成'||!!(t.finalAnswer||t.finalActions?.length||t.documents?.length);}
-function wbTaskReviewLink(r,t,b){
-  if(!b||!wbTaskReviewable(t))return null;
-  const done=wbHumanSampleStatus(b,t.taskKey)==='reviewed';
-  return UI.link(done?'查看评审':'评审',`wbBeginHuman(${JSON.stringify(r.id)},[${JSON.stringify(t.taskKey)}],'已选样本',${done})`);
-}
 function wbSetTaskSelection(keys){
   view.sampleSelected=keys;
   const r=wbRun(view.runId);
-  document.getElementById('wbTaskRows').innerHTML=wbTaskRows(r);
+  wbRefreshTaskRows(r);
   wbSyncSampleActions(r);
 }
 function wbToggleTaskSet(id){
@@ -2945,12 +3081,17 @@ function wbToggleTaskSet(id){
 function wbToggleTaskPage(checked){
   wbSetTaskSelection(checked?wbTaskSamples(wbRun(view.runId)).filter(wbTaskReviewable).map(t=>t.taskKey):[]);
 }
+function wbSampleStatusOptions(scopes){
+  const includeUnknown=scopes.some(s=>s.tasks.some(t=>wbSampleGroup(t).key==='unknown'));
+  return [['all','全部状态'],...Object.entries(WB_SAMPLE_GROUPS).filter(([key])=>key!=='unknown'||includeUnknown)];
+}
+function wbRefreshTaskRows(r){
+  document.getElementById('wbTaskRows').innerHTML=wbTaskRows(r);
+}
 function wbRunTasks(r){
   const scopes=wbBenchScopes(r),filters=[];
   if(scopes.length>1)filters.push({label:'评测集',items:[['','全部评测集'],...scopes.map(s=>[s.id,s.name])],selected:view.taskBench,onChange:"wbTaskOption('taskBench',this.value)"});
-  const items=[['all','全部状态'],['waiting','待执行'],['running','执行中'],['complete','执行完成'],['executionError','执行异常'],['scored','已评分'],['invalid','待评分'],['scoreError','评分失败']];
-  for(const flag of new Set(r.tasks.flatMap(t=>t.badcaseFlags||[])))if(!items.some(([,label])=>label===flag))items.push([`signal:${flag}`,`异常信号：${flag}`]);
-  filters.push({label:'样本筛选',items,selected:wbSampleFilter(),onChange:'wbFilterSamples(this.value)'});
+  filters.push({label:'样本状态',items:wbSampleStatusOptions(scopes),selected:wbSampleFilter(),onChange:'wbFilterSamples(this.value)'});
   const actionsHtml=UI.listToolbar({search:{label:'搜索样本 ID 或内容',value:view.taskQuery||'',onInput:"wbTaskOption('taskQuery',this.value)"},filters,
     actions:wbHasReport(r)?`<span id="wbSampleActions">${wbSampleActions(r)}</span>`:''});
   return UI.card({title:'样本执行明细',noPad:true,actionsHtml,bodyHtml:`<div id="wbTaskRows">${wbTaskRows(r,scopes)}</div>`});
@@ -2970,40 +3111,45 @@ function wbTaskRows(r,scopes=wbBenchScopes(r)){
   const groupHeader=(t,prev,width)=>{
     const s=byTask.get(t);if(s===byTask.get(prev))return '';
     const {open}=s,label=(open?'折叠':'展开')+s.name;
-    const toggle=`<button type="button" class="wb-set-toggle" data-set="${esc(s.id)}" aria-label="${esc(label)}" title="${esc(label)}" aria-expanded="${open}" onclick="wbToggleTaskSet(this.dataset.set)">${wbIcon('chevronDown')}</button>`;
-    const judge=s.entry.judgeModel||s.entry.benchmarkParams?.judge_model;
-    const meta=[s.matches.length===s.total?`${s.total} 条`:`匹配 ${s.matches.length} / ${s.total} 条`,s.judgeLabel,typeof judge==='string'?judge:judge?.id];
-    return `<tr class="wb-set-row"><th colspan="${width}">${wbGroupPager(s)}${toggle}<strong>${esc(s.name)}</strong><span>${esc(meta.filter(x=>x&&x!=='[REDACTED]').join('　·　'))}</span></th></tr>`;
+    const toggle=multi?`<button type="button" class="wb-set-toggle" data-set="${esc(s.id)}" aria-label="${esc(label)}" title="${esc(label)}" aria-expanded="${open}" onclick="wbToggleTaskSet(this.dataset.set)">${wbIcon('chevronDown')}</button>`:'';
+    const config={...s.snapshot,...s.entry};
+    const type=benchJudgeType(config.benchmarkConfig||benchById(s.id));
+    const method=type==='无需'?'规则评分':type==='—'?'—':type+' 裁判';
+    const model=type==='无需'?'无需':wbJudgeModels(config).join('、')||'—';
+    const count=s.matches.length===s.total?`${s.total} 条`:`匹配 ${s.matches.length} / ${s.total} 条`;
+    const meta=`${count}　·　评分方式 ${method}　·　裁判模型 ${model}`;
+    return `<tr class="wb-set-row"><th colspan="${width}">${multi?wbGroupPager(s):''}${toggle}<strong>${esc(s.name)}</strong><span>${esc(meta)}</span></th></tr>`;
   };
-  const table=UI.table({label:'样本执行明细',rows:tasks,groupHeader:multi?groupHeader:null,skipRow:t=>!byTask.get(t).open,flexMin:200,columns:[
+  const table=UI.table({label:'样本执行明细',rows:tasks,groupHeader,skipRow:t=>!byTask.get(t).open,flexMin:200,columns:[
     ...batch&&tasks.some(wbTaskReviewable)?[{...col('选择',t=>wbTaskReviewable(t)?selectRow(`选择样本 ${t.taskId}`,selected.has(t.taskKey),`wbSelectSample(${JSON.stringify(t.taskKey)},this.checked)`):'',54,'check'),
       selectAll:{...selectRow('全选可见的可评样本',!!eligible.length&&eligible.every(t=>selected.has(t.taskKey)),'wbToggleTaskPage(this.checked)'),disabled:!eligible.length}}]:[],
-    col('样本 ID',t=>({type:'sampleId',id:String(t.taskId??'—')}),hasPrompt?172:0,'name'),
+    col('样本 ID',t=>({type:'sampleId',id:String(t.taskId??'—')}),hasPrompt?146:0,'name'),
     ...hasPrompt?[col('样本内容',t=>({type:'sampleText',text:wbText(t.prompt||t.input||'—'),action:track(t)}))]:[],
-    col('执行状态',t=>wbExecutionAnomaly(t)?UI.status(wbExecutionLabel(t),'error'):wbExecutionLabel(t),108),
-    col('评分状态',t=>wbTaskScoreState(t)==='评分失败'?UI.status('评分失败','error'):wbTaskScoreState(t),102),
-    actions(t=>[link('查看轨迹',track(t))],104)
+    col('状态',t=>{const {label,tone}=wbSampleGroup(t);return UI.status(label,tone);},120),
+    actions(t=>!t.steps?.length&&['waiting','cancelled'].includes(wbSampleState(t).key)?[]:[link('查看轨迹',track(t))],104)
   ],empty:r.tasks.length?{title:'暂无匹配样本',desc:'请调整搜索词或筛选条件。',primaryBtn:wbBtn('显示全部样本',"view.taskBench=view.taskQuery='';wbFilterSamples('all')")}:{title:'暂无样本记录',desc:r.status==='运行中'?'样本执行完成后会自动显示在这里。':'本次运行没有返回样本记录。'}});
   const pager=multi?'':wbGroupPager(groups[0]);
   return table+pager;
 }
 function wbResultOverview(r,scopes){
   const {updated}=wbReportRow(r);
-  const ids=[...new Set(scopes.map(s=>s.entry.harness||r.harness).filter(Boolean))];
-  const frameworks=ids.map(id=>wbHarnessName(id,harnessById(id)?.[1])).join('、');
-  const fields=[['被测对象',wbRunTarget(r)],['运行框架',frameworks||'—'],['评测集',scopes.length===1?scopes[0].name:`${scopes.length} 个`],
-    ['总样本数',`${scopes.reduce((n,s)=>n+s.total,0)} 条`],['更新时间',updated?wbDate(updated):'—']];
+  const fields=[['被测对象',wbRunTarget(r)],['评测集',scopes.length===1?scopes[0].name:`${scopes.length} 个`],
+    ['样本总数',`${scopes.reduce((n,s)=>n+s.total,0)} 条`],['更新时间',updated?wbDate(updated):'—']];
   return `<section class="m3-card wb-report-facts" aria-label="结果总览">${UI.facts(fields)}</section>`;
 }
 function wbSortValues(a,b,asc){
   if(a==null||b==null)return Number(a==null)-Number(b==null);
   return asc?a-b:b-a;
 }
-function wbScopeJudge(s){
-  const params=s.entry.benchmarkParams||s.snapshot?.benchmarkParams||{};
-  const models=[s.entry.judgeModel,s.snapshot?.judgeModel,params.judge_model,params.fact_judge_model,params.visual_judge_model]
+function wbJudgeModels(config){
+  const params=config.benchmarkParams||{};
+  const models=[config.judgeModel,params.judge_model,params.fact_judge_model,params.visual_judge_model]
     .map(m=>typeof m==='string'?m:m?.id).filter(m=>m&&m!=='[REDACTED]');
-  return models.length?'裁判模型 '+[...new Set(models)].join('、'):s.judgeLabel;
+  return [...new Set(models)];
+}
+function wbScopeJudge(s){
+  const models=wbJudgeModels({...s.snapshot,...s.entry});
+  return models.length?'裁判模型 '+models.join('、'):s.judgeLabel;
 }
 function wbScopeHeading(s){
   const version=s.entry.benchmarkVersion||s.snapshot?.benchmarkVersion;
@@ -3013,15 +3159,24 @@ function wbScopeHeading(s){
 }
 function wbScopeStats(s,b,human=false){
   const rows=human?s.tasks.filter(t=>wbHumanSampleStatus(b,t.taskKey)==='reviewed'):s.valid;
-  const binary=s.id==='browsecomp',score=human?wbHumanTotal(s,b):s.score.main;
-  const count=human?`已评 ${rows.length} / ${s.total}`:rows.length<s.total?`有效样本 ${rows.length} / ${s.total}`:'';
-  const values=rows.map(t=>human?wbHumanRatio(b,t.taskKey):Number(t.correct));
-  const hits=values.filter(v=>v===1).length;
-  const t=rows.length===1?rows[0]:null;
-  const raw=t&&wbCriteriaComplete(t)?wbCriteriaTotal(t.humanRubric.dimensions,d=>human?b.reviews[t.taskKey].ratings[d.id].value*d.weight:t.machineItems[d.id].earned):'';
-  const note=raw?`原始得分 ${raw}`:binary&&values.length&&values.every(v=>v===0||v===1)?`正确 ${hits} 条　错误 ${rows.length-hits} 条`:'';
+  const binary=s.valid.length?s.valid.every(t=>typeof t.correct==='boolean'&&!Number.isFinite(t.machineMetrics?.score)):s.id==='browsecomp';
+  const values=rows.map(t=>human?wbHumanRatio(b,t.taskKey):Number(t.correct)).filter(Number.isFinite);
+  const score=human?wbHumanTotal(s,b):s.score.main;
+  const count=human?'':`<span>有效样本 ${rows.length} / ${s.total}</span>`;
+  const notes=[];
+  if(binary&&values.length&&values.every(v=>v===0||v===1)){
+    const hits=values.filter(v=>v===1).length;
+    notes.push(`正确 ${hits} 条`, `错误 ${values.length-hits} 条`);
+  }
+  if(human&&rows.length){
+    const decisions=rows.map(t=>b.reviews[t.taskKey].decision).filter(Boolean);
+    for(const option of WB_DECISION.options){
+      const n=decisions.filter(v=>v===option.value).length;
+      if(n)notes.push(`${option.label} ${n} 条（${Math.round(n/decisions.length*100)}%）`);
+    }
+  }
   const unit=score==='—'?'':binary?'%':' / 100';
-  return `<div class="wb-bench-kpi"><span>${human?'人工':'裁判'}评分</span><strong>${esc(score)}<small>${unit}</small></strong><span>${count}</span></div>${note?`<p class="wb-bench-foot">${note}</p>`:''}`;
+  return `<div class="wb-bench-kpi"><span>${human?'人工':'裁判'}评分${binary?' · 正确率':''}</span><strong>${esc(score)}<small>${unit}</small></strong>${count}</div>${notes.length?`<p class="wb-bench-foot">${notes.join(' · ')}</p>`:''}`;
 }
 function wbDimensionList(s){
   const first=s.valid[0]?.humanRubric;
@@ -3075,11 +3230,14 @@ function wbDimensionChart(s,dims,b){
   const rows=dims.map(d=>{
     const values=s.tasks.map(t=>wbHumanDimension(b,t,d)).filter(Boolean);
     const earned=values.reduce((n,x)=>n+x.earned,0),max=values.reduce((n,x)=>n+x.max,0);
-    const label=!values.length?'—':d.group?`${earned} / ${max}`:wbJudgeScore(earned/max).main;
-    const cell=(value,ratio)=>`<span>${value==='—'?'':UI.bar(Math.max(0,Math.min(1,ratio)))}<strong>${esc(value)}</strong></span>`;
-    return `<button type="button" title="查看${esc(d.label)}的样本评分" onclick="${esc(`wbDrillSamples(${JSON.stringify(s.id)},'dimension',${JSON.stringify(d.id)})`)}"><span>${esc(d.label)}</span>${cell(d.display,d.ratio)}${cell(label,max?earned/max:0)}</button>`;
+    const label=!values.length?'—':d.group?max?`${earned} / ${max}`:`${earned} 分`:wbJudgeScore(earned/max).main;
+    const action=`wbDrillSamples(${JSON.stringify(s.id)},'dimension',${JSON.stringify(d.id)})`;
+    const bar=v=>Number.isFinite(v)?UI.bar(Math.max(0,Math.min(1,v))):'<span class="m3-bar" aria-hidden="true"></span>';
+    return `<button type="button" title="查看${esc(d.label)}的样本评分" onclick="${esc(action)}"><span>${esc(d.label)}</span>
+      <strong>${esc(d.display)}</strong><strong>${esc(label)}</strong>
+      <span class="wb-dual-bars" aria-hidden="true">${bar(d.ratio)}${bar(max?earned/max:null)}</span></button>`;
   }).join('');
-  return `<section class="wb-aligned"><div><b>${dims[0].group?'评分项分组得分':'维度得分'}</b><span>裁判评分</span><span>人工评分</span></div>${rows}</section>`;
+  return `<section class="wb-aligned" aria-label="维度得分"><div><b>${dims[0].group?'评分项分组':'评分维度'}</b><span>裁判评分</span><span>人工评分</span><span>得分对比</span></div>${rows}</section>`;
 }
 const WB_SCORE_BANDS=[['1','0–20 分'],['2','＞20–40 分'],['3','＞40–60 分'],['4','＞60–80 分'],['5','＞80–100 分']];
 function wbScoreBand(t){return wbMachineValid(t)?String(Math.max(1,Math.ceil(Number(wbSampleScore(t))/20))):'';}
@@ -3088,54 +3246,45 @@ function wbDistribution(s){
   const buttons=WB_SCORE_BANDS.map(([key,label])=>{
     const n=s.valid.filter(t=>wbScoreBand(t)===key).length;
     const action=`wbDrillSamples(${JSON.stringify(s.id)},'band','${key}')`;
-    return `<button type="button" onclick="${esc(action)}" ${n?'':'disabled'}><span>${label}</span>${UI.bar(n/s.valid.length)}<strong>${n} 条</strong></button>`;
+    return `<button type="button" onclick="${esc(action)}" ${n?'':'disabled'} title="${label} · ${n} 条"><strong>${n} 条</strong><i aria-hidden="true" style="--share:${100*n/s.valid.length}%"></i><span>${label.replace(' 分','')}</span></button>`;
   }).join('');
   return `<section class="wb-chart"><h4>裁判得分分布</h4><div class="wb-dimension-bars">${buttons}</div></section>`;
 }
 function wbMachinePanel(r,s,dims){
   const batch=wbActiveBatch(r);
-  const chart=wbDimensionChart(s,dims,batch),distribution=wbDistribution(s);
-  const empty=s.valid.length?'':`<p class="wb-score-note">${s.entry.unassigned?'样本未记录所属评测集，已单独列出。':s.tasks.length?'该评测集没有有效评分，请在来源任务中核对执行记录。':'未返回样本明细，请在来源任务中核对执行记录。'}</p>`;
+  const chart=wbDimensionChart(s,dims,batch);
+  const failures=s.tasks.filter(t=>!wbMachineValid(t)).map(t=>t.scoreError||t.scoringError||wbTaskScoreState(t)).filter(v=>typeof v==='string'&&v!=='—');
+  const empty=s.valid.length?'':`<p class="wb-score-note">${s.entry.unassigned?'样本未记录所属评测集，已单独列出。':s.tasks.length?'该评测集没有有效评分，请在来源任务中核对执行记录。':'未返回样本明细，请在来源任务中核对执行记录。'}${failures.length?esc([...new Set(failures)].join('、')):''}</p>`;
   const legacy=s.tasks.filter(t=>state.businessReviews?.[wbKey(r,t)]);
   const history=legacy.length?`<details><summary>历史参考</summary>${legacy.map(t=>wbBusinessLegacy(state.businessReviews[wbKey(r,t)])).join('')}</details>`:'';
   return `<article class="m3-card wb-bench-card" aria-label="${esc(s.name)}">${wbScopeHeading(s)}
     <div class="wb-bench-body"><section>${wbScopeStats(s,batch)}</section><section>${wbScopeStats(s,batch,true)}</section></div>
-    ${empty}${chart||distribution?`<div class="wb-chart-grid">${chart}${distribution}</div>`:''}${history}</article>`;
+    ${empty}${chart}${history}</article>`;
 }
 function wbSampleBreakdown(s,b,dims){
   if(s.names)return [];
   const active=dims.find(d=>d.id===view.analysis.dimension);
   const grouped=dims[0]?.group;
   const {col}=UI;
-  if(grouped&&!active)return dims.map(d=>col(d.label,t=>({type:'scorePair',machine:d.read(t)?.label||'—',human:wbHumanDimension(b,t,d)?.label||'—'}),146,'number'));
-  const fields=new Map();
-  for(const t of s.tasks){
-    const review=b.reviews[t.taskKey],rated=wbHumanSampleStatus(b,t.taskKey)==='reviewed';
-    for(const [human,schema] of [[false,t.humanRubric],[true,rated?wbRubric(b,t.taskKey):null]]){
-      for(const d of schema?.dimensions||[]){
-        if(d.overall)continue;
-        if(active&&(grouped?d.group!==active.label:d.id!==active.id))continue;
-        let value;
-        if(human)value=Number.isFinite(d.weight)?String(d.weight*review.ratings[d.id].value):d.min===0?review.ratings[d.id].value.toFixed(2):wbRatingText(d,review.ratings[d.id].value);
-        else if(wbMachineValid(t)){
-          const earned=t.machineItems?.[d.id]?.earned,metric=t.machineMetrics?.[d.id];
-          if(Number.isFinite(earned))value=String(earned);
-          else if(Number.isFinite(metric)&&metric>=0&&metric<=1)value=wbJudgeScore(metric).main;
-          else if((d.id==='accuracy'||schema.id==='browsecomp')&&typeof t.correct==='boolean')value=t.correct?'正确':'错误';
-        }
-        if(value==null)continue;
-        const id=JSON.stringify([schema.id,schema.version,d.group,d.id,d.label,d.weight]);
-        if(!fields.has(id))fields.set(id,{label:d.label,machine:new Map(),human:new Map()});
-        fields.get(id)[human?'human':'machine'].set(t.taskKey,value);
-      }
+  const pair=(machine,human)=>({type:'scorePair',machine:machine??'—',human:human??'—'});
+  const fields=(active?[active]:dims).map(d=>col(d.label,t=>{
+    const judge=d.read(t),human=wbHumanDimension(b,t,d);
+    return pair(judge?.label,d.group?human?.label:wbJudgeScore(human?.earned).main);
+  },d.group?108:88,'number'));
+  if(!grouped||!active)return fields;
+  // A group drill-down shows the underlying criteria in the same two-line order.
+  const criteria=new Map();
+  for(const t of s.valid){
+    for(const d of t.humanRubric?.dimensions||[]){
+      if(d.group!==active.label)continue;
+      const key=JSON.stringify([d.id,d.label,d.weight]);
+      if(!criteria.has(key))criteria.set(key,{label:d.label,values:new Map()});
+      const human=wbHumanSampleStatus(b,t.taskKey)==='reviewed'&&wbAlignedRubrics(wbRubric(b,t.taskKey),t.humanRubric);
+      criteria.get(key).values.set(t.taskKey,pair(t.machineItems?.[d.id]?.earned,human?b.reviews[t.taskKey].ratings[d.id].value*d.weight:null));
     }
   }
-  return [...fields.values()].map(({label,machine,human})=>{
-    const both=machine.size&&human.size;
-    const title=both?label:`${machine.size?'裁判':'人工'} · ${label}`;
-    return col(title,t=>both?{type:'scorePair',machine:machine.get(t.taskKey)??'—',human:human.get(t.taskKey)??'—'}:
-      (machine.get(t.taskKey)??human.get(t.taskKey)??'—'),Math.min(210,Math.max(122,title.length*14+30)),'number');
-  });
+  for(const {label,values} of criteria.values())fields.push(col(label,t=>values.get(t.taskKey)||pair(),Math.min(190,Math.max(92,label.length*13+20)),'number'));
+  return fields;
 }
 function renderReportDetail(){
   const r=wbRun(view.runId);
@@ -3226,7 +3375,8 @@ function wbScoreRows(r,s,dims,rows){
   if(!s.tasks.length)return UI.empty({title:'暂无样本明细',desc:'当前评测集没有返回样本记录。'});
   const binary=s.valid.length&&s.valid.every(wbAccuracySample);
   const fields=binary?[]:wbSampleBreakdown(s,b,dims);
-  const score={...col('裁判评分',wbTaskMachine,120,'number'),sort:s.names||dim?null:sort};
+  const open=t=>`wbOpenTask(${runId},${JSON.stringify(t.taskKey)})`;
+  const score={...col('总分',t=>({type:'scorePair',machine:wbSampleScore(t),human:wbJudgeScore(wbHumanRatio(b,t.taskKey)).main}),120,'number'),sort:s.names||dim?null:sort};
   const counts=new Map();
   if(s.names)for(const t of rows){
     const group=s.names.get(t.taskKey);
@@ -3241,16 +3391,13 @@ function wbScoreRows(r,s,dims,rows){
     return `<tr class="wb-set-row"><th colspan="${width}"><button type="button" class="wb-set-toggle" data-set="${esc(group.id)}" aria-label="${esc(label)}" aria-expanded="${open}" onclick="wbToggleScoreSet(this)">${wbIcon('chevronDown')}</button><strong>${esc(group.name)}</strong><span>${countText}</span></th></tr>`;
   };
   const columns=[
-    col('样本 ID',t=>({type:'sampleId',id:String(t.taskId)}),hasText?166:0,'name'),
-    ...hasText?[col('样本内容',t=>wbText(t.prompt||t.input||'—'))]:[],
-    score,
-    col('人工评分',t=>wbSampleHumanResult(b,t.taskKey),150,'number'),
-    ...dim?.group?[{...col(dim.label,t=>dim.read(t)?.label||'—',142,'number'),sort}]:[],
-    ...fields,
-    actions(t=>[link('查看评分',`wbOpenTask(${runId},${JSON.stringify(t.taskKey)})`)],104)
+    col('样本 ID',t=>({type:'sampleId',id:String(t.taskId)}),hasText?150:0,'name'),
+    ...hasText?[col('样本内容',t=>({type:'sampleText',text:wbText(t.prompt||t.input||'—'),action:open(t)}))]:[],
+    score,...fields,
+    actions(t=>[link('查看明细',open(t))],104)
   ];
-  if(dim&&!dim.group&&fields.length===1&&s.tasks.length>1)fields[0].sort=sort;
-  return UI.table({label:'样本评分明细',rows,groupHeader:s.names?groupHeader:null,skipRow:t=>s.names&&a.collapsed?.includes(s.names.get(t.taskKey).id),flexMin:220,columns,empty:{title:'暂无匹配样本',desc:'请调整搜索内容或筛选条件。',primaryBtn:wbBtn('清除筛选','wbResetSamples()')}});
+  if(dim&&fields.length)fields[0].sort=sort;
+  return UI.table({label:'样本评分明细',rows,groupHeader:s.names?groupHeader:null,skipRow:t=>s.names&&a.collapsed?.includes(s.names.get(t.taskKey).id),flexMin:168,columns,empty:{title:'暂无匹配样本',desc:'请调整搜索内容或筛选条件。',primaryBtn:wbBtn('清除筛选','wbResetSamples()')}});
 }
 function wbHasScoreFilters(){
   const a=view.analysis;
@@ -3259,16 +3406,16 @@ function wbHasScoreFilters(){
 function wbScoreSamples(r,scopes){
   const s=wbSampleScope(scopes),dims=wbSampleDims(s),a=view.analysis;
   const filter=(key,label,opts)=>({label,items:[['',label],...opts],selected:a[key],onChange:`wbScoreOption('${key}',this.value)`});
-  const filters=[];
+  const filters=[],batch=wbActiveBatch(r);
   {
     const items=[['all','全部样本']];
-    if(s.tasks.length>1&&s.valid.some(t=>wbLostItems(t).length))items.push(['lost','有失分项']);
+    if(s.tasks.some(t=>!wbLostItems(t).length)&&s.valid.some(t=>wbLostItems(t).length))items.push(['lost','有失分项']);
     if(s.valid.length<s.tasks.length||wbSampleFilter()==='scored')items.push(['scored','已评分'],['invalid','未评分']);
     if(items.length>1)filters.push({label:'裁判评分',items,selected:wbSampleFilter(),onChange:'wbFilterSamples(this.value)'});
     if(dims.length>1)filters.push(filter('dimension',dims[0].group?'分组汇总':'全部维度',dims.map(d=>[d.id,d.label])));
     if(!s.names&&s.valid.length>1&&s.valid.every(t=>Number.isFinite(t.machineMetrics?.score)))filters.push(filter('band','全部分数',WB_SCORE_BANDS));
   }
-  if(s.tasks.length>1||a.review)filters.push(filter('review','全部评审',[['pending','未评审'],['reviewed','已评审'],['skipped','已跳过']]));
+  if(a.review)filters.push(filter('review','全部评审',Object.entries(WB_SAMPLE_LABELS).filter(([key])=>key===a.review||s.tasks.some(t=>wbHumanSampleStatus(batch,t.taskKey)===key))));
   if(scopes.length>1)filters.unshift({label:'选择评测集',selected:a.all?'':s.id,items:[['','全部评测集'],...scopes.map(x=>[x.id,x.name])],onChange:'wbChooseScope(this.value)'});
   const rows=wbScoreTasks(r,s,dims);
   const count=`<span id="wbScoreCount" role="status">${wbScoreCount(rows,s)}</span>`;
@@ -3296,19 +3443,114 @@ function wbSamplePager(p){
 }
 function wbExport(id){const r=wbRun(id);if(!r)return;const blob=new Blob([JSON.stringify({generatedAt:new Date().toISOString(),run:r,evaluation:wbEvaluation(r),scoreSummary:wbBenchScopes(r).map(s=>({benchmark:s.id,judge:s.score.main,human:wbHumanTotal(s,wbActiveBatch(r)),samples:s.tasks.map(t=>({key:t.taskKey,judge:wbTaskMachine(t),human:wbSampleHumanResult(wbActiveBatch(r),t.taskKey)}))})),legacyReference:{evaluationPlan:r.snapshot?.evaluationPlan,businessReviews:Object.fromEntries(r.tasks.map(t=>[t.taskKey,state.businessReviews?.[wbKey(r,t)]||null]))},reviews:r.tasks.map(t=>({task:t.taskId,taskKey:t.taskKey,benchmark:wbTaskBench(t)||r.benchmark,technicalReview:wbReview(r,t)||null}))},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.name.replace(/[^a-z0-9_-]/gi,'_')+'-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 const wbTimers = new Set();
-function wbSchedule(id){if(state.runs.find(r=>r.id===id)?.source==='real'||wbTimers.has(id))return;wbTimers.add(id);setTimeout(()=>{wbTimers.delete(id);const r=state.runs.find(x=>x.id===id);if(!r||r.status!=='运行中')return;wbComplete(id);},1600);}
-function wbComplete(id){const r=state.runs.find(r=>r.id===id);if(!r||r.source==='real'||r.status!=='运行中')return;if(!canDemoBench(r.bench)||r.snapshot?.benchmarks?.some(c=>!canDemoBench(c.benchmark||c.id))){
-    r.status='执行失败';r.score=null;r.completedAt=new Date().toISOString();
-    (r.events||=[]).push({at:r.completedAt,text:'评测集不可用，无法执行模拟评测'});
-    save();if(!view.businessCase&&['runs','overview'].includes(view.module))renderApp();return;
-  }const sampleIds=r.sampleIds?.length?r.sampleIds:r.snapshot?.sampleIds?.length?r.snapshot.sampleIds:wbScopeIds(r.bench);const configs=r.snapshot?.benchmarks;
-  const inputs=configs?configs.flatMap(c=>c.sampleIds.map(sample=>({sample,config:c}))):sampleIds.map(sample=>({sample,config:r.snapshot}));
-  if(!r.tasks?.length)r.tasks=inputs.map(({sample,config})=>{
+// Only the local simulator advances samples. Imported results stay immutable.
+function wbDemoSamples(r){
+  const configs=r.snapshot?.benchmarks;
+  const ids=r.sampleIds?.length?r.sampleIds:r.snapshot?.sampleIds?.length?r.snapshot.sampleIds:wbScopeIds(r.bench);
+  const inputs=configs?configs.flatMap(c=>c.sampleIds.map(sample=>({sample,config:c}))):ids.map(sample=>({sample,config:r.snapshot}));
+  return inputs.map(({sample,config})=>{
     const benchmarkId=config?.benchmark||r.bench;
-    const seed=hash32(sample+r.model+(config?.harness||r.harness));const ok=seed%4!==0;return {benchmarkId,taskKey:(configs?benchmarkId+'/':'')+sample+'--'+hash32(id+sample),taskId:sample,state:'normal',status:'completed',correct:ok,stepsCount:3,steps:[{id:1,assistant:'读取任务与约束',obs:'任务输入已加载'},{id:2,assistant:'执行工具调用',obs:ok?'工具返回符合要求':'工具返回未满足预期'},{id:3,assistant:'提交任务输出',obs:ok?'评分通过':'评分未通过'}],finalAnswer:ok?'结果：满足评分规则。':'结果：部分要求未满足。',groundTruth:'评分要求：输出满足任务约束并完成规定操作。',issues:ok?[]:[{severity:'warning',phase:'scoring',code:'simulated_requirement_not_met',message:'输出未满足预设约束。'}],badcaseFlags:ok?[]:['评分失败']};});
-  r.score=!configs&&r.tasks.length?r.tasks.filter(t=>t.correct===true).length/r.tasks.length*100:null;r.status='已完成';r.completedAt=new Date().toISOString();wbEnsureLedger(state,r);r.progress={total:r.tasks.length,done:r.tasks.length,failed:r.tasks.filter(wbExecutionAnomaly).length};r.events=r.events||[];r.events.push({at:new Date().toLocaleString(),text:'任务已结束并生成结果'});save();if(!view.businessCase&&['runs','results','reviews','overview'].includes(view.module))renderApp();}
-
-function wbCancel(id){const r=state.runs.find(r=>r.id===id);if(!r||r.source==='real'||!['待执行','运行中','已中断'].includes(r.status))return;r.status='已取消';r.completedAt=new Date().toISOString();(r.events||= []).push({at:r.completedAt,text:'用户取消运行'});save();renderApp();}
+    const taskKey=(configs?benchmarkId+'/':'')+sample+'--'+hash32(r.id+sample);
+    return {benchmarkId,taskKey,taskId:sample,state:'pending',status:'pending',steps:[],stepsCount:0};
+  });
+}
+function wbAdvanceSample(r,t){
+  const stage=wbSampleState(t).key;
+  const config=r.snapshot?.benchmarks?.find(c=>c.id===t.benchmarkId)||r.snapshot;
+  const ok=hash32(t.taskId+r.model+(config?.harness||r.harness))%4!==0;
+  const now=new Date().toISOString();
+  if(stage==='waiting'){
+    t.state=t.status='running';
+    t.steps.push({id:1,started_at:now,assistant:'读取任务与约束',obs:'任务输入已加载'});
+  }else if(stage==='running'){
+    t.state='normal';t.status='completed';t.scoreStatus='scoring';
+    t.steps.at(-1).finished_at=now;
+    t.steps.push({id:2,started_at:now,assistant:'执行工具调用',obs:ok?'工具返回符合要求':'工具返回未满足预期'});
+    t.finalAnswer=ok?'结果：满足评分规则。':'结果：部分要求未满足。';
+    t.groundTruth='评分要求：输出满足任务约束并完成规定操作。';
+  }else if(stage==='scoring'){
+    t.scoreStatus='completed';t.correct=ok;
+    t.steps.at(-1).finished_at=now;
+    t.steps.push({id:3,started_at:now,finished_at:now,assistant:t.finalAnswer,obs:ok?'评分通过':'评分未通过'});
+    t.issues=ok?[]:[{severity:'warning',phase:'scoring',code:'simulated_requirement_not_met',message:'输出未满足预设约束。'}];
+    t.badcaseFlags=[];
+  }
+  t.stepsCount=t.steps.length;
+}
+function wbRefreshDemo(r){
+  if(view.businessCase||view.module==='create'||view.runId&&view.runId!==r.id)return;
+  if(!['overview','runs'].includes(view.module)&&!(r.status==='已完成'&&['results','reviews'].includes(view.module)))return;
+  if(view.module==='runs'&&view.runId===r.id&&r.status==='运行中'){
+    if(view.runTab==='logs')return;
+    // Leave the search field, filter controls and elapsed-time clock mounted.
+    if(!view.samplePage){
+      const run=wbRun(r.id),{done,total}=wbTaskProgress(run);
+      document.getElementById('wbExecutionProgress').innerHTML=wbProgressLine('执行进度',done,total);
+      wbRefreshTaskRows(run);
+      return;
+    }
+    const current=r.tasks.find(t=>t.taskKey===view.samplePage.taskKey);
+    if(current&&wbSampleState(current).settled&&current.stepsCount===view.samplePage.renderedSteps)return;
+    view.samplePage.renderedSteps=current?.stepsCount;
+  }
+  const focused=document.activeElement;
+  const search=focused?.type==='search'?{label:focused.getAttribute('aria-label'),start:focused.selectionStart,end:focused.selectionEnd}:null;
+  renderApp();
+  if(search){
+    const input=Array.from(document.querySelectorAll('input[type=search]')).find(x=>x.getAttribute('aria-label')===search.label);
+    input?.focus({preventScroll:true});input?.setSelectionRange(search.start,search.end);
+  }
+}
+function wbSchedule(id){
+  const r=runById(id);
+  if(!r||r.source==='real'||r.status!=='运行中'||wbTimers.has(id))return;
+  wbTimers.add(id);
+  setTimeout(()=>{
+    wbTimers.delete(id);
+    if(runById(id)!==r||r.status!=='运行中')return;
+    wbAdvanceRun(r);
+    if(r.status==='运行中')wbSchedule(id);
+  },800);
+}
+function wbAdvanceRun(r){
+  if(r.source==='real'||r.status!=='运行中')return;
+  if(!canDemoBench(r.bench)||r.snapshot?.benchmarks?.some(c=>!canDemoBench(c.benchmark||c.id))){
+    r.status='执行失败';r.score=null;r.completedAt=new Date().toISOString();
+    for(const t of r.tasks)if(!wbSampleState(t).settled)t.state=t.status='failed';
+    (r.events||=[]).push({at:r.completedAt,text:'评测集不可用，无法执行模拟评测'});
+  }else{
+    if(!r.tasks.length)r.tasks=wbDemoSamples(r);
+    let available=Math.ceil(r.tasks.length/4);
+    for(const t of r.tasks){
+      const {key}=wbSampleState(t);
+      if(key==='waiting'&&available--<=0)continue;
+      if(['waiting','running','scoring'].includes(key))wbAdvanceSample(r,t);
+    }
+    if(r.tasks.every(t=>wbSampleState(t).settled)){
+      const valid=r.tasks.filter(wbMachineValid);
+      r.score=!r.snapshot?.benchmarks&&valid.length?valid.filter(t=>t.correct).length/valid.length*100:null;
+      r.status=valid.length?'已完成':'执行失败';r.completedAt=new Date().toISOString();
+      if(valid.length)wbEnsureLedger(state,r);
+      (r.events||=[]).push({at:r.completedAt,text:valid.length?'任务已结束并生成结果':'任务执行失败'});
+    }
+  }
+  const phases=r.tasks.map(wbSampleState);
+  r.progress={total:phases.length,done:phases.filter(x=>x.settled).length,failed:phases.filter(x=>x.tone==='error').length};
+  save();wbRefreshDemo(r);
+}
+function wbComplete(id){
+  const r=runById(id);
+  if(!r||r.source==='real'||r.status!=='运行中')return;
+  // Finish the four simulated batches synchronously when explicitly requested.
+  for(let tick=0;tick<6&&r.status==='运行中';tick++)wbAdvanceRun(r);
+}
+function wbCancel(id){
+  const r=runById(id);
+  if(!r||r.source==='real'||!['待执行','运行中','已中断'].includes(r.status))return;
+  for(const t of r.tasks)if(!wbSampleState(t).settled)t.state=t.status='cancelled';
+  r.status='已取消';r.completedAt=new Date().toISOString();
+  (r.events||=[]).push({at:r.completedAt,text:'用户取消运行'});save();renderApp();
+}
 function openRunSheet(id){wbOpenRun(id);}
 
 
@@ -3595,6 +3837,8 @@ function submitRunWizard(){
     harness:multi?null:first.harness,env:multi?null:first.environment,created:new Date().toISOString(),status:'运行中',score:null,tasks:[],sampleIds,snapshot,
     exec:multi?undefined:{concurrency:first.execution.concurrency,attempts:first.execution.retries,timeout:first.execution.timeoutSeconds},
     progress:{total:sampleIds.length,done:0,failed:0},events:[{at:new Date().toLocaleString(),text:'配置已保存，任务已排队'}],badCases:{},failures:[]};
+  r.demoStages=true;
+  r.tasks=wbDemoSamples(r);
   state.runs.unshift(r);
   if(!save()){state.runs.shift();return;}
   UI.closeSheet();wbOpenRun(id);wbSchedule(id);UI.snackbar('评测已创建');
@@ -3711,10 +3955,8 @@ function wbSampleShell(r,crumbs){
   const title=prefix+(trace?'样本轨迹':'样本评分');
   crumbs[crumbs.length-1].action='wbTaskClose()';
   document.getElementById('topBreadcrumb').innerHTML=UI.breadcrumb([...crumbs,{label:title}]);
-  const reviewLink=view.module==='runs'&&trace&&t&&wbHasReport(r)&&wbTaskReviewLink(r,t,wbActiveBatch(r));
-  const review=reviewLink?wbBtn(reviewLink.label,reviewLink.action):'';
-  const toggle=view.module==='runs'&&t&&(!trace||wbHasReport(r))?wbBtn(trace?'查看评分':'查看轨迹','wbSwitchSample()',true):'';
-  document.getElementById('pageHeader').innerHTML=UI.pageHeader({title:trace&&t?`${title} · ${t.taskId}`:title,back:'wbTaskClose()',backLabel:view.module==='runs'?'返回评测任务详情':'返回评测结果详情',actions:view.module==='results'?wbSamplePager(p):review+toggle});
+  const toggle=view.module==='runs'&&t&&(!trace||wbHasReport(r))?wbBtn(trace?'查看结果':'查看轨迹','wbSwitchSample()',true):'';
+  document.getElementById('pageHeader').innerHTML=UI.pageHeader({title:trace&&t?`${title} · ${t.taskId}`:title,back:'wbTaskClose()',backLabel:view.module==='runs'?'返回评测任务详情':'返回评测结果详情',actions:view.module==='results'?wbSamplePager(p):toggle});
 }
 function wbTraceTime(steps){
   if(!steps?.length)return '';
@@ -3725,12 +3967,12 @@ function wbTraceTime(steps){
   return ms<1000?`${ms} ms`:`${(ms/1000).toFixed(2)} 秒`;
 }
 function wbBlock(text){return `<pre class="wb-trace-text">${esc(wbText(text))}</pre>`;}
-function wbDisclosure(label,text){
-  return `<details class="wb-disclosure"><summary>${esc(label)}</summary>${wbBlock(text)}</details>`;
+function wbDisclosure(label,text,icon){
+  return `<details class="wb-disclosure"><summary>${icon?wbIcon(icon):''}${esc(label)}${icon?wbIcon('chevronDown'):''}</summary>${wbBlock(text)}</details>`;
 }
 function wbSampleIO(t){
   const context=[['背景',t.businessContext],['约束',t.constraints]].filter(([,v])=>v&&Object.keys(v).length).map(([k,v])=>`\n\n${k}\n${wbText(v)}`).join('');
-  return `<div class="m3-card wb-sample-io">${wbDisclosure('样本输入',wbText(t.prompt||t.input)+context)}${wbDisclosure('模型最终输出',t.finalAnswer)}</div>`;
+  return `<section class="m3-card wb-sample-io"><h3>样本输入</h3><div class="wb-input-text" tabindex="0">${esc(wbText(t.prompt||t.input||'—')+context)}</div></section>`;
 }
 function wbStepData(s){
   const list=v=>v==null||v===''?[]:[].concat(v);
@@ -3740,7 +3982,7 @@ function wbStepData(s){
   const text=typeof assistant==='object'?assistant?.content:assistant;
   const names=[...new Set(calls.map(a=>a?.name).filter(Boolean))];
   const label=names.join('、')||(observations.length?'工具返回':text?'模型输出':s.type||s.role||'执行记录');
-  return {calls,observations,text,label};
+  return {calls,observations,text,label,names};
 }
 function wbToolOutput(obs){
   let data=obs?.content??obs;
@@ -3750,17 +3992,27 @@ function wbToolOutput(obs){
   }
   return data;
 }
-function wbStepDetail(steps,index){
+function wbArrowPager(position,total,label,prev,next,move){
+  return `<nav class="wb-business-pager" aria-label="${esc(label)}">
+    <button aria-label="${esc(prev)}" title="${esc(prev)}" onclick="${esc(move(-1))}" ${position<=1?'disabled':''}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+    <span aria-live="polite">${position} / ${total}</span>
+    <button aria-label="${esc(next)}" title="${esc(next)}" onclick="${esc(move(1))}" ${position>=total?'disabled':''}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+  </nav>`;
+}
+function wbStepDetail(t,index){
+  const steps=t.steps;
   const step=steps[index],{calls,observations,text}=wbStepData(step);
   const section=(title,v)=>`<section><h4>${esc(title)}</h4>${wbBlock(v)}</section>`;
-  const button=(label,i)=>UI.button({label,action:`wbPickStep(${i})`,disabled:!steps[i],variant:'text'});
-  const stamp=v=>String(v).replace('T',' ').replace(/(\.\d{3})\d+/,'$1');
-  const timing=[step.started_at&&`开始 ${stamp(step.started_at)}`,step.finished_at&&`结束 ${stamp(step.finished_at)}`,wbTraceTime([step])].filter(Boolean).map(esc).join(' · ');
-  const content=[text&&section('模型输出',text),
+  const pager=wbArrowPager(index+1,steps.length,'切换步骤','上一步','下一步',delta=>`wbPickStep(${index+delta})`);
+  const answer=index===steps.length-1&&t.finalAnswer?wbText(t.finalAnswer):'';
+  const same=answer&&wbText(text||'').trim()===answer.trim();
+  const content=[text&&!same&&section('模型输出',text),
     ...calls.map((a,i)=>section(`工具调用 ${i+1} · ${a?.name||'未命名'}`,a?.arguments??a)),
-    ...observations.map((o,i)=>section(`返回内容 ${i+1}${o?.name||o?.toolName?' · '+(o.name||o.toolName):''}`,wbToolOutput(o)))
+    ...observations.map((o,i)=>section(`返回内容 ${i+1}${o?.name||o?.toolName?' · '+(o.name||o.toolName):''}`,wbToolOutput(o))),
+    answer&&section('最终回答',answer)
   ].filter(Boolean).join('');
-  return UI.card({title:`步骤 ${index+1} / ${steps.length}`,actionsHtml:button('上一步',index-1)+button('下一步',index+1),bodyHtml:`${timing?`<div class="wb-step-time">${timing}</div>`:''}${content||'<p class="muted">该步骤未记录调用或输出。</p>'}`});
+  return `<header class="wb-business-heading"><h3>步骤明细</h3>${pager}</header>
+    ${content||'<p class="muted">该步骤未记录调用或输出。</p>'}`;
 }
 function wbRevealStep(){
   if(!wbTaskTrace())return;
@@ -3770,25 +4022,50 @@ function wbRevealStep(){
 function wbPickStep(index){
   const p=view.samplePage;
   if(!wbTaskTrace()||!Number.isInteger(index))return;
-  const steps=wbRun(view.runId)?.tasks.find(t=>t.taskKey===p.taskKey)?.steps;
-  if(!steps?.[index])return;
+  const t=wbRun(view.runId)?.tasks.find(t=>t.taskKey===p.taskKey);
+  if(!t?.steps?.[index])return;
   p.index=index;
   const nav=document.getElementById('wbTraceNav');
   nav.querySelectorAll('button').forEach((btn,i)=>i===index?btn.setAttribute('aria-current','step'):btn.removeAttribute('aria-current'));
   const detail=document.getElementById('wbStepDetail');
-  detail.innerHTML=wbStepDetail(steps,index);
+  detail.innerHTML=wbStepDetail(t,index);
   detail.scrollTop=0;
   wbRevealStep();
 }
+function wbTraceTags(step){
+  const {names,label,observations,text}=wbStepData(step);
+  const tag=(kind,name)=>`<strong class="wb-trace-tag" data-tool="${kind}" title="${esc(name)}">${esc(name)}</strong>`;
+  const tags=names.length?names.map(name=>tag(wbToolKind(name),name)).join(''):
+    tag(observations.length?'result':text?'answer':'record',label);
+  return `<span class="wb-trace-tags">${tags}</span>`;
+}
 function wbTrajectory(t,index){
   const steps=Array.isArray(t.steps)?t.steps:[];
-  const issues=[].concat(t.issues||[],t.badcaseFlags||[]);
+  const issues=[].concat(t.issues||[],(t.badcaseFlags||[]).filter(flag=>flag!=='评分失败'||!wbMachineValid(t)));
+  if(wbExecutionAnomaly(t))issues.unshift(wbExecutionLabel(t));
+  if(wbSampleState(t).key==='scoreError'&&!issues.includes('评分失败'))issues.unshift('评分失败');
+  if(t.scoreError||t.scoringError)issues.push(t.scoreError||t.scoringError);
   const issueHtml=issues.length?UI.card({title:'异常记录',bodyHtml:issues.map(wbBlock).join('')}):'';
-  const span=wbTraceTime(steps);
-  const facts=[wbExecutionLabel(t),`${steps.length} 个可用步骤`,span&&`轨迹时间跨度 ${span}`].filter(Boolean);
-  const nav=steps.map((s,i)=>`<button type="button" onclick="wbPickStep(${i})" ${index===i?'aria-current="step"':''}><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(wbStepData(s).label)}</strong><small>${esc(wbTraceTime([s]))}</small></button>`).join('');
-  const trace=steps.length?`<div class="wb-trace-layout"><nav class="m3-card" id="wbTraceNav" aria-label="轨迹步骤">${nav}</nav><div id="wbStepDetail" aria-live="polite">${wbStepDetail(steps,index)}</div></div>`:UI.empty({title:'暂无可用轨迹',desc:'此样本没有记录具体执行步骤。'});
-  return `<div class="stack wb-sample-page"><div class="wb-trace-head"><h3>执行轨迹</h3>${facts.map(v=>UI.chip(v)).join('')}</div>${wbSampleIO(t)}${issueHtml}${trace}</div>`;
+  const {label:status,tone,key}=wbSampleGroup(t);
+  const ended=['complete','failed','unknown'].includes(key);
+  const start=steps[0]?.started_at,end=ended?steps.at(-1)?.finished_at:null;
+  const stamp=value=>{
+    const date=new Date(String(value||'').replace(' ','T').replace(/(\.\d{3})\d+/,'$1'));
+    if(!Number.isFinite(date.getTime()))return '—';
+    return date.toLocaleString('sv-SE',{hour12:false});
+  };
+  const info=`<section class="m3-card wb-trace-info"><header><h3>执行轨迹</h3>${UI.chip(status,tone)}</header>
+    <dl class="m3-facts"><div><dt>步骤</dt><dd>${steps.length}</dd></div>
+      <div><dt>开始时间</dt><dd>${stamp(start)}</dd></div><div><dt>完成时间</dt><dd>${stamp(end)}</dd></div>
+      <div><dt>耗时</dt><dd>${esc(end&&wbTraceTime(steps)||'—')}</dd></div></dl></section>`;
+  const nav=steps.map((s,i)=>`<button type="button" onclick="wbPickStep(${i})" ${index===i?'aria-current="step"':''}><span>${String(i+1).padStart(2,'0')}</span>${wbTraceTags(s)}<small>${esc(wbTraceTime([s]))}</small></button>`).join('');
+  const detail=steps.length?wbStepDetail(t,index):UI.empty({title:'暂无可用轨迹',desc:'此样本没有记录具体执行步骤。'})+(t.finalAnswer?`<h4>最终回答</h4>${wbBlock(t.finalAnswer)}`:'');
+  return `<div class="wb-sample-page wb-trace-layout">
+    ${info}<div class="wb-trace-context">${wbSampleIO(t)}${issueHtml}</div>
+    <section class="m3-card wb-trace-steps">${steps.length?`<nav id="wbTraceNav" aria-label="轨迹步骤">${nav}</nav>`:''}
+      <div id="wbStepDetail" aria-live="polite">${detail}</div>
+    </section>
+  </div>`;
 }
 function wbGradeHeading(icon,title,meta=''){
   return `<header class="wb-grade-heading"><h2>${wbIcon(icon)}${esc(title)}</h2>${meta?`<span>${esc(meta)}</span>`:''}</header>`;
@@ -3815,7 +4092,7 @@ function wbGradeMaterials(t,run){
       <div class="wb-chat-answer">${wbAnswerContent(t,t.humanRubric)}</div>
     </section></article>`;
 }
-function wbGradeSummary(t,b,simulated){
+function wbGradeSummary(t,b,simulated,report=false){
   const valid=wbMachineValid(t),value=wbTaskMachine(t),numeric=valid&&Number.isFinite(t.machineMetrics?.score);
   const rubric=t.humanRubric;
   let label='评分说明',text='仅记录了样本得分。';
@@ -3826,6 +4103,8 @@ function wbGradeSummary(t,b,simulated){
     label='模拟评分';text='本次模拟仅返回二元判定，未记录逐项得分。';
   }else if(t.simulatedReason){
     label='裁判评语';text=t.simulatedReason;
+  }else if(report&&(rubric?.id==='deepresearch_bench'||wbCriteriaComplete(t))){
+    text='';
   }else if(wbCriteriaComplete(t)){
     const dims=rubric.dimensions,score=wbCriteriaTotal(dims,d=>t.machineItems[d.id].earned);
     text=`原始得分 ${score} 分，共 ${dims.length} 项，${wbLostItems(t).length} 项失分。`;
@@ -3839,7 +4118,7 @@ function wbGradeSummary(t,b,simulated){
   let human='';
   if(b){
     const key=t.taskKey,status=wbHumanSampleStatus(b,key);
-    const result=status==='reviewed'?`<strong>${esc(wbSampleHumanResult(b,key))}</strong>`:UI.chip(wbSampleLabel(b,key));
+    const result=status==='reviewed'?`<strong>${esc(wbSampleHumanResult(b,key))}</strong>`:report?'<strong>—</strong>':UI.chip(wbSampleLabel(b,key));
     const dims=status==='reviewed'&&wbRubric(b,key)?.dimensions;
     const method=!dims?'':dims.some(d=>d.overall)?'独立总分':dims.length>1&&Number.isFinite(wbHumanRatio(b,key))?(dims.every(d=>Number.isFinite(d.weight))?'加权折算':'维度均分'):'';
     const hint=status==='pending'?'尚未提交人工评分':status==='skipped'?'已跳过，未计入人工评分':'已评审';
@@ -3847,7 +4126,16 @@ function wbGradeSummary(t,b,simulated){
   }
   return `<section class="m3-card wb-grade-summary" aria-label="评分概览">
     <div class="wb-grade-total"><h3>${!simulated&&wbAccuracySample(t)?'裁判 · 答案正确性':'裁判评分'}</h3><strong>${esc(value)}${numeric?'<small>/ 100</small>':''}</strong></div>
-    <div class="wb-grade-comment"><h3>${label}</h3>${esc(text)}</div>${human}</section>`;
+    ${text?`<div class="wb-grade-comment"><h3>${label}</h3>${esc(text)}</div>`:''}${human}</section>`;
+}
+function wbReportQuestions(t,review){
+  const rows=t.humanRubric.dimensions.filter(d=>!d.overall).map(d=>{
+    const judge=wbJudgeScore(t.machineMetrics?.[d.id]).main;
+    const human=wbReportScore(review?.ratings?.[d.id]?.value).main;
+    return `<tr><th scope="row">${esc(d.label)}${d.criterion?`<small>${esc(d.criterion)}</small>`:''}</th>
+      <td>${judge}</td><td${review?' class="wb-grade-manual"':''}>${human}</td></tr>`;
+  }).join('');
+  return `<table class="wb-result-questions" aria-label="评分依据"><thead><tr><th scope="col">评分题目</th><th scope="col">裁判评分</th><th scope="col">人工评分</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function wbGradeDimensions(t,alignedReview){
   const rubric=t.humanRubric,dims=rubric.dimensions.filter(d=>!d.overall),metrics=t.machineMetrics;
@@ -3881,7 +4169,36 @@ function wbGradeReview(review,rubric,aligned){
     ${review.originalScale?'<p class="muted">历史维度分由五分制按比例换算。</p>':''}${scores}
     <div class="wb-human-note">${esc(note||'暂无备注')}</div></section>`;
 }
-function wbSampleGrading(t,run=null){
+// Imported groundTruth may contain a rubric or scoring instructions rather than an answer.
+function wbGoldenAnswer(t){
+  const explicit=[t.goldenAnswer,t.golden_answer,t.referenceAnswer,t.reference_answer].find(wbBusinessHas);
+  if(explicit!==undefined)return explicit;
+  const value=t.groundTruth;
+  if(!wbBusinessHas(value)||t.machineItems||value===t.businessCriteria||typeof value==='string'&&/^\s*评分要求[：:]/.test(value))return null;
+  return value;
+}
+function wbShowAnswer(button,golden){
+  const pane=button.closest('.wb-business-materials');
+  if(button.disabled||button.getAttribute('aria-pressed')==='true')return;
+  for(const btn of pane.querySelectorAll('.wb-answer-switch button'))btn.setAttribute('aria-pressed',String(btn===button));
+  pane.querySelector('.wb-actual').hidden=golden;
+  pane.querySelector('.wb-golden').hidden=!golden;
+  pane.scrollTop=0;
+}
+function wbReportGrading(t,run,scope,summary,evidence){
+  const golden=wbGoldenAnswer(t),available=wbBusinessHas(golden);
+  const controls=`<div class="wb-answer-head"><div class="wb-answer-switch" role="group" aria-label="回答来源">
+    <button type="button" aria-pressed="true" onclick="wbShowAnswer(this,false)">真实回答</button>
+    <button type="button" aria-pressed="false" onclick="wbShowAnswer(this,true)" ${available?'':'disabled title="该样本未提供参考答案"'}>Golden Answer</button>
+    </div>${available?'':'<span>未提供参考答案</span>'}</div>`;
+  const alternative=available?`<article hidden class="wb-chat-answer wb-golden" aria-label="参考答案">${wbAnswerContent({finalAnswer:golden})}</article>`:'';
+  const info=[['评测集',scope?.name||wbReportBench(wbTaskBench(t)||run.benchmark)],['被测对象',wbRunTarget(run)],['样本 ID',t.taskId??'—']];
+  return `<div class="wb-sample-page wb-grade wb-result-grade">
+    <div class="wb-grade-info">${info.map(([name,value])=>`<span>${name} <b>${esc(value)}</b></span>`).join('')}</div>
+    <div class="wb-grading-grid">${wbConversation(t,t.humanRubric,{controls,alternative})}
+    <aside class="m3-card wb-result-evidence" aria-label="评分结果">${summary}${evidence}</aside></div></div>`;
+}
+function wbSampleGrading(t,run=null,report=false){
   const b=run&&wbActiveBatch(run),key=t.taskKey;
   const review=b&&wbHumanSampleStatus(b,key)==='reviewed'?b.reviews[key]:null;
   const human=review&&wbRubric(b,key),rubric=t.humanRubric;
@@ -3895,25 +4212,31 @@ function wbSampleGrading(t,run=null){
   const reference=(label,value)=>`<div class="wb-grade-reference"><strong>${label}</strong>${wbBusinessReadable(value)}</div>`;
   let detail='';
   if(!wbMachineValid(t))detail='<p>该样本暂无有效裁判评分。</p>';
-  else if(deep)detail=wbGradeDimensions(t,aligned&&review);
-  else if(items)detail=wbGradeItems(t,aligned&&review);
+  else if(deep)detail=report?wbReportQuestions(t,aligned&&review):wbGradeDimensions(t,aligned&&review);
+  else if(items)detail=wbGradeItems(t,aligned&&review,report);
   else if(wbAccuracySample(t)&&rubric?.dimensions[0]?.criterion)detail=reference('人工评审标准',rubric.dimensions[0].criterion);
   else if(!simulated&&!wbAccuracySample(t))detail='<p>未提供逐项判分依据。</p>';
   if(wbBusinessHas(t.businessCriteria)&&t.businessCriteria!==t.groundTruth)detail+=reference('评测标准',t.businessCriteria);
   if(wbBusinessHas(t.groundTruth)){
-    const rule=simulated&&typeof t.groundTruth==='string'&&t.groundTruth.startsWith('评分要求：');
-    detail+=t.machineItems?wbDisclosure('原始评分标准',t.groundTruth):rule?reference('评分要求',t.groundTruth.slice('评分要求：'.length)):reference('参考答案',t.groundTruth);
+    const rule=typeof t.groundTruth==='string'&&/^\s*评分要求[：:]/.test(t.groundTruth);
+    if(t.machineItems)detail+=wbDisclosure('原始评分标准',t.groundTruth);
+    else if(rule&&(report||simulated))detail+=reference('评分要求',t.groundTruth.replace(/^\s*评分要求[：:]/,''));
+    else if(!report)detail+=reference('参考答案',t.groundTruth);
+    else if(t.groundTruth===t.businessCriteria)detail+=reference('评测标准',t.businessCriteria);
   }
   if(!detail)detail='<p>未记录评分标准。</p>';
   const reviewHtml=wbGradeReview(review,human,aligned);
-  return `<div class="wb-sample-page wb-grade">${wbGradeSummary(t,b,simulated)}<div class="wb-grading-grid">
-    ${wbGradeMaterials(t,run)}<article class="m3-card" aria-label="评分依据">${wbGradeHeading('results','评分依据',meta)}
-    ${items?reviewHtml+detail:detail+reviewHtml}</article></div></div>`;
+  const evidence=`${wbGradeHeading('results','评分依据',meta)}${items?reviewHtml+detail:detail+reviewHtml}`;
+  const summary=wbGradeSummary(t,b,simulated,report);
+  if(report)return wbReportGrading(t,run,scope,summary,evidence);
+  return `<div class="wb-sample-page wb-grade">${summary}<div class="wb-grading-grid">
+    ${wbGradeMaterials(t,run)}<article class="m3-card" aria-label="评分依据">${evidence}</article></div></div>`;
 }
 function renderSamplePage(){
   const p=view.samplePage,r=wbRun(view.runId),t=r?.tasks.find(t=>t.taskKey===p.taskKey);
   if(!t)return UI.empty({title:'找不到该样本',desc:'请返回查看任务记录。'});
-  return (wbTaskTrace()?wbTrajectory(t,p.index):wbSampleGrading(t,r))+(view.module==='results'?'':wbSamplePager(p));
+  if(wbTaskTrace())return wbTrajectory(t,p.index);
+  return wbSampleGrading(t,r,view.module==='results')+(view.module==='results'?'':wbSamplePager(p));
 }
 const WB_BUSINESS_LABELS={acceptable:'可接受',revise:'需要修改',reject:'不可接受'};
 function wbBusinessKey(r,t){return wbKey(r,t);}
@@ -4140,14 +4463,75 @@ function wbEvidenceText(value){
     return wbEvidenceLink(url)+esc(part.slice(url.length));
   }).join('');
 }
-function wbEvidenceOutput(data){
-  if(!Array.isArray(data?.organic))return `<div class="wb-business-text">${wbEvidenceText(wbText(data))}</div>`;
-  const results=data.organic.filter(Boolean).map(item=>`<li>${wbEvidenceLink(item.link,item.title||item.link||'无标题')}
-    ${item.snippet?`<div>${esc(item.snippet)}</div>`:''}</li>`).join('');
-  return `<ol class="wb-search-hits">${results}</ol><details><summary>完整检索结果</summary><pre>${esc(wbText(data))}</pre></details>`;
+function wbSourceURL(value){
+  if(typeof value!=='string'||!/^https?:\/\//i.test(value))return null;
+  try{return new URL(value);}catch{return null;}
+}
+function wbSourceKey(value){
+  const url=wbSourceURL(value);
+  if(!url)return '';
+  url.hash='';
+  return url.href;
+}
+function wbVisitParts(value){
+  if(typeof value!=='string')return null;
+  const match=value.match(/^\s*Evidence in page:\s*([\s\S]*?)^\s*Summary:\s*([\s\S]*)$/im);
+  if(!match)return null;
+  const evidence=match[1].trim(),summary=match[2].trim();
+  const failed=/^The provided webpage content could not be accessed\b/i.test(evidence)||/^The webpage content could not be processed\b/i.test(summary);
+  return {evidence,summary,failed};
+}
+// Match within one sample, across all reasoning groups. Only explicit answer URLs count.
+function wbWebSources(steps,answer){
+  const titles=new Map(),visits=new Set(),cited=new Set();
+  for(const url of String(answer||'').replace(/```[\s\S]*?```/g,'').match(/https?:\/\/[^\s<>"'，。；、）\])]+/gi)||[]){
+    const key=wbSourceKey(url.replace(/[.,;:]+$/,''));
+    if(key)cited.add(key);
+  }
+  for(const step of steps){
+    const {calls,observations}=wbStepData(step);
+    for(const call of calls){
+      if(call?.name?.toLowerCase()!=='visit')continue;
+      const args=wbToolOutput({content:call.arguments});
+      const key=wbSourceKey(args?.url);
+      if(key)visits.add(key);
+    }
+    if(!calls.some(call=>/^(?:web_?)?search$/i.test(call?.name)))continue;
+    for(const obs of observations){
+      const data=wbToolOutput(obs);
+      if(!Array.isArray(data?.organic))continue;
+      for(const hit of data.organic){
+        const key=wbSourceKey(hit?.link);
+        if(key&&hit.title&&!titles.has(key))titles.set(key,hit.title);
+      }
+    }
+  }
+  return {titles,visits,cited};
+}
+function wbSourceTags(key,sources,showVisit){
+  const visit=showVisit&&sources.visits.has(key)?`<span class="wb-source-tag" title="本题有该网址的访问调用，结果以访问记录为准">${wbIcon('visit')}有访问记录</span>`:'';
+  const cited=sources.cited.has(key)?`<span class="wb-source-tag wb-source-cited" title="最终回答中出现了该网址">${wbIcon('citation')}回答已引用</span>`:'';
+  return visit+cited;
+}
+function wbRawTool(data,label='原始返回'){
+  return `<details class="wb-tool-raw"><summary>${esc(label)}</summary><pre>${esc(wbText(data))}</pre></details>`;
+}
+function wbSearchOutput(data,hits,sources){
+  const results=hits.map(item=>{
+    const url=wbSourceURL(item.link);
+    return `<li><div class="wb-hit-source">${esc(url?.hostname||'')}${wbSourceTags(wbSourceKey(item.link),sources,true)}</div>
+      <div class="wb-hit-title">${wbEvidenceLink(item.link,item.title||item.link||'无标题')}${url?wbIcon('external'):''}</div>
+      ${item.snippet?`<div class="wb-hit-snippet">${esc(item.snippet)}</div>`:''}</li>`;
+  }).join('');
+  return `<h4>检索结果</h4>${hits.length?`<ol class="wb-search-hits">${results}</ol>`:'<div class="muted">本次检索没有返回搜索结果。</div>'}${wbRawTool(data,'完整检索结果')}`;
+}
+function wbVisitOutput(data,parts){
+  if(parts.failed)return `<div class="wb-visit-error">${wbIcon('alert')}网页内容无法访问或解析，未获取有效证据。</div>${wbRawTool(data)}`;
+  return `<h4>${wbIcon('answer')}工具摘要</h4><div class="wb-business-text">${wbEvidenceText(parts.summary||'未返回摘要')}</div>
+    <h4>${wbIcon('citation')}网页证据</h4><div class="wb-business-text wb-visit-evidence">${wbEvidenceText(parts.evidence||'未返回网页证据')}</div>${wbRawTool(data)}`;
 }
 const WB_REVIEW_TOOLS={
-  search:['网页检索','M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0'],
+  search:['网页检索'],
   visit:['访问网页','M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z'],
   read:['读取文件','M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14'],
   write:['写入文件','M14 3H5v18h14V8l-5-5v5h5M9 14h6m-3-3v6'],
@@ -4155,8 +4539,12 @@ const WB_REVIEW_TOOLS={
   exec:['执行命令','M2 5h20v14H2zM6 9l3 3-3 3m6 0h5'],
   other:['工具调用','M8 6l-6 6 6 6m8-12 6 6-6 6']
 };
+function wbToolKind(name){
+  const type=String(name).toLowerCase().replace(/^web_?search$/,'search');
+  return Object.hasOwn(WB_REVIEW_TOOLS,type)?type:'other';
+}
 function wbToolMark(kind){
-  return `<span class="wb-tool-mark" data-tool="${kind}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${WB_REVIEW_TOOLS[kind][1]}"/></svg></span>`;
+  return `<span class="wb-tool-mark" data-tool="${kind}" aria-hidden="true">${wbIcon(kind)}</span>`;
 }
 function wbToolInput(kind,args){
   const field=(title,value)=>`<h4>${title}</h4><div class="wb-business-text">${wbEvidenceText(wbText(value))}</div>`;
@@ -4172,11 +4560,11 @@ function wbToolInput(kind,args){
   return field('调用内容',args);
 }
 function wbReviewProcess(task){
-  const parts=[],group=[];
+  const parts=[],group=[],sources=wbWebSources(task.steps||[],task.finalAnswer);
   // Keep consecutive calls together, with the recorded reasoning before the action or answer of that step.
   function flush(){
     if(!group.length)return;
-    parts.push(wbChatTools(group,task.finalAnswer));
+    parts.push(wbChatTools(group,task.finalAnswer,false,sources));
     group.length=0;
   }
   for(const step of task.steps||[]){
@@ -4192,7 +4580,7 @@ function wbReviewProcess(task){
   flush();
   return parts.join('');
 }
-function wbChatTools(steps,finalAnswer,listOnly=false){
+function wbChatTools(steps,finalAnswer,listOnly=false,sources=wbWebSources(steps,finalAnswer)){
   let failures=0;
   const counts=new Map(),items=[];
   for(const step of steps){
@@ -4203,8 +4591,7 @@ function wbChatTools(steps,finalAnswer,listOnly=false){
     const returns=observations.slice();
     calls.forEach((call,i)=>{
       const name=call?.name||'工具调用';
-      const type=String(name).toLowerCase().replace(/^web_?search$/,'search');
-      const kind=Object.hasOwn(WB_REVIEW_TOOLS,type)?type:'other';
+      const kind=wbToolKind(name);
       const label=kind==='other'?name:WB_REVIEW_TOOLS[kind][0];
       counts.set(kind,(counts.get(kind)||0)+1);
       const args=wbToolOutput({content:call?.arguments??call});
@@ -4213,17 +4600,26 @@ function wbChatTools(steps,finalAnswer,listOnly=false){
       const index=match>=0?match:returns.findIndex(o=>!id||!(o?.tool_call_id??o?.toolCallId));
       const observation=index<0?undefined:returns.splice(index,1)[0];
       const result=wbToolOutput(observation),exit=observation?.details?.exitCode;
-      const failed=observation?.isError===true||observation?.details?.status==='error'||result?.status==='error'||(Number.isInteger(exit)&&exit!==0);
+      const visit=kind==='visit'?wbVisitParts(result):null;
+      const hits=kind==='search'&&Array.isArray(result?.organic)?result.organic.filter(Boolean):null;
+      const missing=result==null||(typeof result==='string'&&!result.trim());
+      const failed=visit?.failed||observation?.isError===true||observation?.details?.status==='error'||result?.status==='error'||(Number.isInteger(exit)&&exit!==0);
       if(failed)failures++;
       const target=String(args?.query||args?.url||args?.command||args?.path||name);
       let hint=target;
-      if(kind==='visit'){try{hint=new URL(target).hostname||target;}catch{}}
+      const key=kind==='visit'?wbSourceKey(target):'';
+      if(key){
+        const domain=wbSourceURL(target).hostname,title=sources.titles.get(key);
+        hint=title?`${domain} · ${title}`:domain;
+      }
       if(['read','write','edit'].includes(kind))hint=target.split('/').pop()||target;
-      const note=failed?'失败':result==null?'无返回':Array.isArray(result?.organic)?`${result.organic.length} 条结果`:'';
-      const output=kind==='search'?'检索结果':kind==='visit'?'网页摘录':kind==='read'?'文件内容':'返回内容';
-      items.push(`<details class="wb-call"><summary>${wbToolMark(kind)}<strong>${esc(label)}</strong><span class="wb-call-hint" title="${esc(target)}">${esc(hint)}</span>${note?`<span class="wb-call-meta${failed?' wb-call-error':''}">${note}</span>`:''}${wbIcon('chevronDown')}</summary>
-        <div class="wb-call-body">${wbToolInput(kind,args)}
-        <h4>${output}${Number.isInteger(exit)?` · 退出码 ${exit}`:''}</h4>${result==null?'<span class="muted">未记录返回内容</span>':wbEvidenceOutput(result)}</div></details>`);
+      const note=failed?'失败':missing?'无返回':hits?(hits.length?`${hits.length} 条结果`:'无搜索结果'):'';
+      const status=note?`<span class="wb-call-meta${failed?' wb-call-error':missing||!hits?.length?' wb-call-empty':''}">${failed?wbIcon('alert'):''}${note}</span>`:'';
+      const output=kind==='read'?'文件内容':'返回内容';
+      const body=visit?wbVisitOutput(result,visit):hits&&!failed?wbSearchOutput(result,hits,sources):
+        `<h4>${output}${Number.isInteger(exit)?` · 退出码 ${exit}`:''}</h4>${missing?'<span class="muted">未记录返回内容</span>':`<div class="wb-business-text">${wbEvidenceText(wbText(result))}</div>`}`;
+      items.push(`<details class="wb-call"><summary>${wbToolMark(kind)}<strong>${esc(label)}</strong><span class="wb-call-hint" title="${esc(target)}">${esc(hint)}</span>${key?wbSourceTags(key,sources,false):''}${status}${wbIcon('chevronDown')}</summary>
+        <div class="wb-call-body">${wbToolInput(kind,args)}${body}</div></details>`);
     });
   }
   if(!counts.size)return '';
@@ -4236,14 +4632,15 @@ function wbAnswerContent(t,rubric){
   const answer=wbBusinessHas(t.finalAnswer)?(typeof t.finalAnswer==='string'?wbAnswerText(t.finalAnswer.replace(/<\/?answer>/gi,'')):wbBusinessReadable(t.finalAnswer)):'<span class="muted">未提供回答</span>';
   return answer+wbResultEvidence(t,rubric);
 }
-function wbConversation(t,rubric){
+function wbConversation(t,rubric,report=null){
   const prompt=[t.prompt,t.businessTask,t.question,t.instruction,t.input].find(wbBusinessHas);
+  const context=report?[['任务背景',t.businessContext],['任务目标',t.businessGoal],['任务约束',t.constraints]]
+    .filter(([,value])=>wbBusinessHas(value)).map(([label,value])=>`<strong>${label}</strong>${wbBusinessReadable(value)}`).join(''):'';
+  const response=`${wbReviewProcess(t)}<article class="wb-chat-answer" aria-label="助手回答">${wbAnswerContent(t,rubric)}</article>`;
   return `<section class="wb-business-materials" aria-label="评测对话">
-    <article class="wb-chat-question" aria-label="用户提问">${wbBusinessReadable(prompt)}</article>
-    ${wbReviewProcess(t)}
-    <article class="wb-chat-answer" aria-label="助手回答">
-      ${wbAnswerContent(t,rubric)}
-    </article>
+    ${report?.controls||''}
+    <article class="wb-chat-question" aria-label="用户提问">${report&&!wbBusinessHas(prompt)?'该样本未记录原始输入。':wbBusinessReadable(prompt)}${context}</article>
+    ${report?`<div class="wb-actual">${response}</div>${report.alternative}`:response}
   </section>`;
 }
 function wbEvaluationReference(t){
@@ -4326,7 +4723,7 @@ function wbCopyableId(value,label){
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg></button>`;
 }
 async function wbCopyId(button,label){
-  const text=button.previousElementSibling;
+  const text=button.querySelector('span')||button.previousElementSibling;
   try{
     await navigator.clipboard.writeText(text.textContent);
     UI.snackbar(`${label} 已复制`);
@@ -4352,11 +4749,7 @@ function wbBusinessLayout({task,run,batch,rubric,inputs}){
         <section class="m3-card wb-business-info">
           <div class="wb-business-heading">
             <h3>任务信息</h3>
-            <nav class="wb-business-pager" aria-label="切换样本">
-              <button aria-label="上一条" title="上一条" onclick="wbBusinessMove(-1)" ${position<=1?'disabled':''}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
-              <span aria-live="polite">${position} / ${total}</span>
-              <button aria-label="下一条" title="下一条" onclick="wbBusinessMove(1)" ${position>=total?'disabled':''}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
-            </nav>
+            ${wbArrowPager(position,total,'切换样本','上一条','下一条',delta=>`wbBusinessMove(${delta})`)}
           </div>
           <dl class="wb-case-identity">
             <dt>来源任务</dt><dd><button type="button" class="wb-review-source" onclick="wbOpenReviewSource(${wbArg(run.id)})">${esc(run.name)}</button></dd>
@@ -4572,7 +4965,7 @@ function wbFinalSummary(r){
   if(r.source==='real')return wbRealSummary(r);
   return wbDistribution({valid:r.tasks.filter(wbMachineValid)});
 }
-function wbMachineValid(t){return t.state==='normal'&&(typeof t.correct==='boolean'||(typeof t.machineMetrics?.score==='number'&&Number.isFinite(t.machineMetrics.score)));}
+function wbMachineValid(t){return wbSampleState(t).key==='complete';}
 function wbAccuracySample(t){return wbMachineValid(t)&&typeof t.correct==='boolean'&&wbTaskBench(t)==='browsecomp';}
 function wbTaskMachine(t){return wbMachineValid(t)&&typeof t.correct==='boolean'&&!Number.isFinite(t.machineMetrics?.score)?(t.correct?'正确':'错误'):wbSampleScore(t);}
 // A separate synthetic run uses the same complete eight-sample scope as the demo wizard.
@@ -4735,7 +5128,7 @@ function wbScoreAnalysis(t){
   return {title:'评分项分组得分',subtitle:`逐项得分 ${total} 分　·　${lost.length} 项失分${deduction?`，含扣分项扣 ${deduction} 分`:''}`,
     bodyHtml:UI.bars(bars)+`<p class="wb-score-note">按内容分组展示原始分值。${rubric.dimensions.some(d=>d.weight<0)?'各组满分为正分项之和，已扣除触发的负分项。':'各组按实际分值统计，分组仅用于阅读。'}</p>`};
 }
-function wbGradeItems(task,review){
+function wbGradeItems(task,review,report=false){
   const rubric=task.humanRubric,points=d=>task.machineItems[d.id].earned;
   const lost=new Set(wbLostItems(task)),groups=wbCriteriaGroups(rubric);
   const firstLoss=groups.findIndex(([,dims])=>dims.some(d=>lost.has(d)));
@@ -4743,7 +5136,7 @@ function wbGradeItems(task,review){
   if(rubric.dimensions.some(d=>d.weight<0))notes.push('正分项满足时加分，负分项出现时扣分。');
   if(rubric.id==='researchrubrics'&&task.machineItems['rr-12'])notes.push('第 12 项的裁判理由与判定不一致，此处保留原始分数。');
   if(task.missingFiles?.length)notes.push(`交付清单缺少 ${task.missingFiles.join('、')}。`);
-  if(task.simulatedReason)notes.unshift(`原始得分 ${wbCriteriaTotal(rubric.dimensions,points)} 分，${lost.size} 项失分。`);
+  if(!report&&task.simulatedReason)notes.unshift(`原始得分 ${wbCriteriaTotal(rubric.dimensions,points)} 分，${lost.size} 项失分。`);
   const filter=lost.size&&rubric.dimensions.length>4?`<label class="wb-loss-switch"><input type="checkbox" onchange="wbOnlyLosses(this)"> 只看失分项（${lost.size}）</label>`:'';
   return notes.map(n=>`<p class="muted">${esc(n)}</p>`).join('')+filter+groups.map(([group,dims],i)=>{
     const count=dims.filter(d=>lost.has(d)).length;
@@ -4923,31 +5316,58 @@ function wbReviewStart(){
 function wbReviewChoices(run){
   const b=wbActiveBatch(run),assigned=wbAssignedPending(b),scopes=wbBenchScopes(run).filter(s=>s.tasks.length);
   const choices=[{id:'all',name:'全部样本',keys:b.sampleKeys}];
-  const skipped=b.sampleKeys.filter(k=>wbHumanSampleStatus(b,k)==='skipped');
-  if(skipped.length)choices.push({id:'skipped',name:'已跳过',keys:skipped});
-  if(assigned.length)choices.unshift({id:'assigned',name:'指定待评',keys:assigned});
-  if(scopes.length>1)for(const s of scopes)choices.push({id:'bench:'+s.id,name:s.name,keys:s.tasks.map(t=>t.taskKey)});
+  choices.push({id:'assigned',name:'指定待评',keys:assigned});
+  for(const s of scopes)choices.push({id:'bench:'+s.id,name:s.name,keys:s.tasks.map(t=>t.taskKey)});
   return choices;
 }
-function wbReviewScopeHint(run,choice){
-  const n=wbBatchProgress(wbActiveBatch(run),choice.keys);
-  return `已评审 ${n.valid} / ${n.total} · 已跳过 ${n.skipped} · 未评审 ${n.pending}`;
-}
 function wbReviewScopeOptions(run){
-  const choices=wbReviewChoices(run);
-  const first=choices.find(c=>c.id==='bench:'+view.reviewBench)||choices.find(c=>c.id===view.reviewStatus)||choices[0];
-  const options=choices.map(c=>`<option value="${esc(c.id)}"${c===first?' selected':''}>${esc(c.name)}（${c.keys.length}）</option>`).join('');
-  return `<label class="m3-label" for="wbReviewRange">评审范围</label><select id="wbReviewRange" class="m3-select" onchange="wbRefreshReviewHint()">${options}</select>
-    <p id="wbReviewHint" class="muted wb-small" aria-live="polite">${wbReviewScopeHint(run,first)}</p>`;
+  const [all,assigned,...benches]=wbReviewChoices(run);
+  const first=benches.find(c=>c.id==='bench:'+view.reviewBench)||(assigned.keys.length?assigned:all);
+  const samples=new Map(run.tasks.map((t,i)=>[t.taskKey,{number:String(i+1).padStart(2,'0'),text:wbText(t.prompt||t.input||t.taskId)}]));
+  const title=c=>`${esc(c.name)}（${c.keys.length}）`;
+  const presets=[all,assigned].map(c=>`<label><input type="radio" name="reviewPreset" value="${c.id}" ${c===first?'checked':''} ${c.keys.length?'':'disabled'}>${title(c)}</label>`).join('');
+  const groups=benches.map((c,i)=>{
+    const checked=c===first?'checked':'';
+    const rows=c.keys.map(key=>{
+      const {number,text}=samples.get(key);
+      return `<label><input type="checkbox" data-sample value="${esc(key)}" ${checked}><b>${number}</b><span title="${esc(text)}">${esc(text)}</span></label>`;
+    }).join('');
+    return `<div class="wb-range-group"><div class="wb-range-row"><label><input type="checkbox" data-bench value="${esc(c.id)}" ${checked}>${title(c)}</label><button type="button" class="m3-btn m3-btn-sm" aria-label="${esc(c.name)} 样本" aria-expanded="false" aria-controls="wbRangeItems${i}" onclick="wbToggleRangeItems(this)">${wbIcon('chevronDown')}</button></div><div class="wb-range-items" id="wbRangeItems${i}" hidden>${rows}</div></div>`;
+  }).join('');
+  return `<div class="m3-label" id="wbRangeTitle">评审范围</div><input type="hidden" id="wbReviewRange" value="${esc(first.id)}"><div class="wb-range-tree" role="group" aria-labelledby="wbRangeTitle" onchange="wbChangeRange(this,event.target)">${presets}<div class="wb-range-benches">${groups}</div></div>`;
 }
-function wbRefreshReviewScope(id){document.getElementById('wbReviewScopeOptions').innerHTML=wbReviewScopeOptions(wbRun(id));}
+function wbToggleRangeItems(button){
+  const items=document.getElementById(button.getAttribute('aria-controls'));
+  items.hidden=!items.hidden;
+  button.setAttribute('aria-expanded',String(!items.hidden));
+}
+function wbChangeRange(tree,input){
+  const preset=input.type==='radio';
+  if(!preset)tree.querySelectorAll('input[type=radio]').forEach(el=>el.checked=false);
+  for(const group of tree.querySelectorAll('.wb-range-group')){
+    const bench=group.querySelector('[data-bench]'),items=group.querySelectorAll('[data-sample]');
+    if(preset||input===bench)items.forEach(el=>el.checked=!preset&&bench.checked);
+    const n=group.querySelectorAll('[data-sample]:checked').length;
+    bench.checked=n===items.length;
+    bench.indeterminate=n>0&&!bench.checked;
+  }
+  document.getElementById('wbReviewRange').value=preset?input.value:'custom';
+  document.querySelector('#sheetFoot .m3-btn-filled').disabled=!preset&&!tree.querySelector('[data-sample]:checked');
+}
+function wbRefreshReviewScope(id){
+  document.getElementById('wbReviewScopeOptions').innerHTML=wbReviewScopeOptions(wbRun(id));
+  document.querySelector('#sheetFoot .m3-btn-filled').disabled=false;
+}
 function wbSelectedReview(){
   const run=wbRun(document.getElementById('wbReviewSource').value),id=document.getElementById('wbReviewRange').value;
-  return {run,choice:run&&wbHasReport(run)&&wbReviewChoices(run).find(c=>c.id===id)};
-}
-function wbRefreshReviewHint(){
-  const {run,choice}=wbSelectedReview();
-  document.getElementById('wbReviewHint').textContent=choice?wbReviewScopeHint(run,choice):'请选择有效范围';
+  if(!run||!wbHasReport(run))return {run};
+  const choices=wbReviewChoices(run);
+  if(id!=='custom')return {run,choice:choices.find(c=>c.id===id&&c.keys.length)};
+  const selected=new Set(Array.from(document.querySelectorAll('#wbReviewScopeOptions [data-sample]:checked'),el=>el.value));
+  const keys=choices[0].keys.filter(k=>selected.has(k));
+  if(!keys.length||keys.length!==selected.size)return {run};
+  const exact=choices.find(c=>c.id!=='assigned'&&c.keys.length===keys.length&&c.keys.every(k=>selected.has(k)));
+  return {run,choice:exact||{id,name:'已选样本',keys}};
 }
 function wbStartSelectedReview(){
   const {run,choice}=wbSelectedReview();
@@ -5035,6 +5455,7 @@ const REAL_IMPORT_RUNS = [{"id":"REAL-browsecomp-20261211_150428","name":"browse
     }
     for(const group of [state.businessReviews,state.humanScores])for(const v of Object.values(group||{}))if(v)delete v.history;
     for(const r of wbResultRuns())wbEnsureLedger(state,r);
+    for(const r of state.runs)if(r.demoStages&&r.status==='运行中')wbSchedule(r.id);
     save();
     window.addEventListener('beforeunload',event=>{if(wbBusinessDirty()){event.preventDefault();event.returnValue='';}});
     renderApp();
