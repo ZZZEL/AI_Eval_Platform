@@ -1171,7 +1171,8 @@
     .m3-app,html,body {min-width:1024px}
     .wb-menu-close,.wb-review-switch {display:none}
     .m3-nav-icon {display:inline-flex; align-items:center; justify-content:center}
-    .m3-nav-section {margin-top:16px; font-size:12px; letter-spacing:.3px}
+    .m3-nav-section {font-size:12px; letter-spacing:.3px}
+    .m3-nav-section:not(:first-child) {margin-top:16px}
     .m3-sheet-hd {padding:20px 24px; flex:none}
     .m3-sheet-title {font-size:19px; line-height:1.4; overflow-wrap:anywhere}
     .m3-sheet-bd {padding:24px; min-height:0; overscroll-behavior:contain; overflow-wrap:anywhere}
@@ -1821,12 +1822,11 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
         return `<div class="m3-field"><label class="m3-label" for="${esc(id)}">${esc(label)}</label>${input}</div>`;
       },
       breadcrumb(items) {
-        const home=UI.button({label:'',icon:'home',title:'返回工作台',action:"navTo('overview')"});
         const path=items.map(({label,action},i)=>{
           if(i===items.length-1)return `<strong aria-current="page">${esc(label)}</strong>`;
           return action?`<button class="wb-breadcrumb-link" onclick="${esc(action)}">${esc(label)}</button>`:`<span>${esc(label)}</span>`;
         });
-        return [home,...path].join('<span aria-hidden="true">/</span>');
+        return path.join('<span aria-hidden="true">/</span>');
       },
       pageHeader({title,back='',backLabel='返回',titleActions='',toolbar='',actions=''}) {
         const backButton=back?UI.button({label:'',icon:'back',action:back,title:backLabel}):'';
@@ -2125,7 +2125,7 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
     const envLabel = id => envById(id)?.name||id;
     const runById = id => state.runs.find(r => r.id === id);
 
-    const view = { module: 'overview', tabs: {}, benchDim: '全部', benchSearch: '', runSrc: 'all' };
+    const view = { module: 'runs', tabs: {}, benchDim: '全部', benchSearch: '', runSrc: 'all' };
 
     /* ==========================================================================
        5. Account Menu
@@ -3353,7 +3353,6 @@ function submitRegisterHarness(){
 
 /* Workbench: one run workspace for every result source. */
 const WB_NAV = [
- {section:'',items:[['overview','工作台']]},
  {section:'评测',items:[['runs','评测任务'],['reviews','专家评审'],['results','评测结果']]},
  {section:'资源配置',items:[['benchmarks','评测集'],['models','模型'],['images','智能体'],['directory','专家管理']]}
 ];
@@ -3423,6 +3422,7 @@ function wbHasReport(r){return !!r&&r.status==='已完成'&&r.tasks.length>0;}
 function wbResultRuns(){return wbRuns().filter(wbHasReport);}
 
 function navTo(id,tab){if(wbExpertMode||id==='harnesses')return;
+  if(id==='overview')id='runs';
   if(view.module==='reviewEditor'&&wbPlan){if(!wbDiscardPlan())return;wbPlan=null;}
 
   if(imageDraft){if(!imageLeaveAllowed())return;releaseImagePicture();imageDraft=null;}
@@ -3464,7 +3464,7 @@ function renderShell(list){
  const reviewBatch=view.module==='reviews'&&view.businessCase?wbCurrentBatch():null;
  const reviewRun=view.module==='reviews'&&!reviewBatch&&view.reviewDetail?wbRun(view.reviewDetail):null;
  const crumbs=reviewRun?[{label:'专家评审',action:'wbReviewBack()'},{label:'评审详情'}]:reviewBatch?[{label:'专家评审',action:view.humanSource?.module==='reviews'?'wbBusinessExit()':"navTo('reviews')"},{label:wbRun(reviewBatch.runId).name}]:
-   view.module==='create'?[{label:'评测任务'},{label:'新建评测'}]:
+   view.module==='create'?[{label:'评测任务',action:"navTo('runs')"},{label:'新建评测'}]:
    r?[{label:name,action:`navTo('${view.module}')`},{label:r.name}]:[{label:name}];
  if(r&&view.samplePage)return wbSampleShell(r,crumbs);
  document.getElementById('topBreadcrumb').innerHTML=UI.breadcrumb(crumbs);
@@ -4777,7 +4777,7 @@ async function wbReset(empty){
   const oldPackages=state.agentImages.map(image=>image.package?.key).filter(Boolean);
   sessionModelKeys.clear();state=demoState();if(!empty){wbImportReal(state);}if(empty){state.agentImages=[];state.models=[];state.runs=[];state.businessReviews={};state.humanScores={};state.reviewQueue=[];state.reviewReasons={};state.wbEmpty=true;}BENCHMARKS.splice(0,BENCHMARKS.length,...WB_BASE_BENCH.map(x=>Object.assign(benchById(x[0])||[],x)));HARNESSES.splice(0,HARNESSES.length,...WB_BASE_HARNESS.map(x=>[...x]));
   if(save())await Promise.allSettled(oldPackages.map(key=>imageCache('delete',key)));
-  navTo('overview');}
+  navTo('runs');}
 const WB_BASE_BENCH=BENCHMARKS.map(x=>[...x]);
 const WB_CATALOG_BENCH=BENCHMARKS.filter(([id])=>canDemoBench(id));
 const WB_DEMO_BENCH=WB_CATALOG_BENCH.filter(supportsDemoProtocol);
