@@ -13,15 +13,21 @@
       --ui-space:8px;
       --ui-control:40px;
       --toolbar-gap:8px;
-      --toolbar-search:224px;
+      --toolbar-search:clamp(252px,17vw,280px);
       --toolbar-search-short:184px;
       --toolbar-filter:132px;
       --toolbar-filter-short:108px;
       --toolbar-filter-long:188px;
       --toolbar-action-min:76px;
       --ui-title:26px;
-      --gutter:32px;
-      --content-width:1600px;
+      --gutter:clamp(28px,2vw,40px);
+      --content-width:1760px;
+      --form-width:960px;
+      --panel-pad:20px;
+      --section-gap:20px;
+      --header-space:24px;
+      --bar-height:60px;
+      --action-gap:16px;
       --row-height:52px;
       --cell-pad:12px;
       --md-secondary-container:var(--md-primary-container);
@@ -95,7 +101,7 @@
     .m3-app {
       display: flex;
       height: 100vh;
-      width: 100vw;
+      width: 100%;
       overflow: hidden;
     }
 
@@ -199,9 +205,9 @@
     }
 
     .m3-topbar {
-      height: 60px;
+      height: var(--bar-height);
       flex-shrink: 0;
-      padding: 0 var(--gutter);
+      padding-inline: max(var(--gutter), (100% - var(--content-width)) / 2);
       border-bottom: 1px solid var(--md-outline-variant);
       display: flex;
       align-items: center;
@@ -296,7 +302,7 @@
 
     /* Page Header & M3 Secondary Tabs */
     /* Single desktop shell and page toolbar, shared by lists and detail pages. */
-    .m3-page-header {padding:24px var(--gutter) 20px; background:var(--md-surface-low); flex:none}
+    .m3-page-header {padding:var(--header-space) var(--gutter) var(--section-gap); background:var(--md-surface-low); flex:none}
     .m3-ph-top,.wb-header-title,.wb-header-actions,.m3-list-toolbar {
       display:flex; align-items:center; gap:var(--ui-space); min-width:0;
     }
@@ -327,7 +333,7 @@
     .wb-log-WARN,.wb-log-WARNING {color:#ffd17d}
     .wb-log-ERROR,.wb-log-CRITICAL,.wb-log-FATAL {color:#ff8989}
     .wb-log-DEBUG,.wb-log-TRACE {color:#c7adff}
-    .wb-task-summary {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;font-variant-numeric:tabular-nums}
+    .wb-task-summary {display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:var(--section-gap);font-variant-numeric:tabular-nums}
     .wb-task-summary>.m3-card {display:flex;flex-direction:column;min-width:0;container-type:inline-size}
     .wb-task-summary .m3-card-hd {min-height:24px;margin-bottom:16px}
     .wb-task-summary .m3-card-hd:has(.wb-task-id) {flex-wrap:nowrap}
@@ -371,7 +377,6 @@
     .wb-bench-scores {display:grid; gap:8px; margin:14px 0}
     .wb-bench-scores .wb-task-pair {color:var(--md-on-surface-variant); overflow-wrap:anywhere}
     .wb-bench-scores .wb-task-pair span:last-child {flex:none}
-    @media(max-width:990px){.wb-task-summary {grid-template-columns:minmax(0,1fr)}}
     @container (max-width:490px){
       .wb-task-summary .m3-facts {gap:8px}
       .wb-task-times>div {display:flex;gap:16px}
@@ -431,7 +436,7 @@
       padding: 0 var(--gutter) 24px;
       background: var(--md-surface-low);
     }
-    .m3-container { max-width: var(--content-width); margin: 0 auto; }
+    .m3-container { width:100%; min-width:0; max-width: var(--content-width); margin: 0 auto; }
 
     /* ==========================================================================
        3. Reusable Material Design 3 Components
@@ -503,7 +508,7 @@
       background: var(--md-surface);
       border: 1px solid var(--md-outline-variant);
       border-radius: var(--md-radius-lg);
-      padding: 20px 20px;
+      padding: var(--panel-pad);
     }
     .m3-card.no-pad { padding: 0; overflow: hidden; }
     .m3-card-hd {
@@ -515,7 +520,7 @@
       flex-wrap: wrap;
     }
     .m3-card.no-pad .m3-card-hd {
-      padding:10px 16px 10px 20px;
+      padding:10px var(--panel-pad);
       margin-bottom: 0;
       border-bottom: 1px solid var(--md-outline-variant);
     }
@@ -549,7 +554,7 @@
     .m3-card.no-pad > .m3-table-wrap {border:0; border-radius:0}
     .m3-table {width:100%; border-spacing:0; table-layout:fixed; font-size:14px; font-variant-numeric:tabular-nums}
     .m3-table :is(th,td) {padding:0 var(--cell-pad); text-align:left; vertical-align:middle; white-space:nowrap; border-bottom:1px solid var(--md-outline-variant)}
-    .m3-table :is(th,td):first-child {padding-left:20px}
+    .m3-table :is(th,td):first-child {padding-left:var(--panel-pad)}
     .m3-table th {height:44px; color:var(--md-muted); font-size:13px; font-weight:550; background:var(--md-surface-bg)}
     .m3-table td {height:var(--row-height); color:var(--md-on-surface-variant); background:var(--row-bg,var(--md-surface))}
     .m3-table tr:last-child td {border-bottom:0}
@@ -557,12 +562,13 @@
     .m3-table tr:has(input:checked) {--row-bg:var(--md-primary-tonal)}
     .m3-table td.col-name {font-weight:550; color:var(--md-on-surface)}
     .m3-table .col-date {font-size:13px; color:var(--md-muted)}
+    .m3-table .col-date .m3-cell {white-space:normal;line-height:18px;word-break:keep-all}
     .m3-table .col-check {text-align:center}
     .m3-table .col-number {text-align:right}
     .m3-table .col-number+.col-date {padding-left:20px}
-    .m3-table .col-actions {position:sticky; right:0; z-index:1; padding-right:20px; text-align:right}
+    .m3-table .col-actions {position:sticky; right:0; z-index:1; padding-right:var(--panel-pad); text-align:right}
     .m3-cell {display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; line-height:22px}
-    .m3-actions {display:inline-flex; gap:16px; vertical-align:middle; align-items:center}
+    .m3-actions {display:inline-flex; gap:var(--action-gap); vertical-align:middle; align-items:center}
     .m3-table .m3-btn-link {font-size:14px}
     .wb-bench-lines {display:grid;padding:7px 0;font-variant-numeric:tabular-nums}
     .wb-bench-line {display:flex;align-items:center;min-width:0;height:32px}
@@ -638,7 +644,7 @@
     #wbScoreRows th {white-space:normal;line-height:1.45;overflow-wrap:anywhere}
     #wbScoreRows .m3-table-wrap {max-height:62vh;overflow:auto}
     #wbScoreRows tbody tr:focus-within td {background:var(--md-primary-tonal)}
-    @media(min-width:900px){#wbScoreRows tr:not(.wb-set-row) :is(th,td):first-child {position:sticky;left:0;z-index:1}}
+    #wbScoreRows tr:not(.wb-set-row) :is(th,td):first-child {position:sticky;left:0;z-index:1}
     #wbScoreRows thead {position:sticky;top:0;z-index:3}
     .wb-pair small {font-size:11px;margin-right:6px;color:var(--md-muted)}
     .wb-score-tools .m3-list-toolbar select[aria-label="分组汇总"] {width:var(--toolbar-filter-long)}
@@ -688,7 +694,7 @@
     .wb-grade-summary .wb-grade-human {flex:0 1 16%;min-width:116px}
     .wb-grade-human strong {font-size:22px;color:#166c61}
     .wb-grade-human .m3-chip {height:26px;font-size:13px}
-    .wb-grading-grid {display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:18px;align-items:start}
+    .wb-grading-grid {display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:var(--section-gap);align-items:start}
     .wb-grading-grid>.m3-card {min-width:0;font-size:15px;line-height:1.8}
     #pageBody:has(>.wb-grade:only-child) {height:100%}
     #pageBody>.wb-grade:only-child {height:100%;grid-template-rows:auto minmax(340px,1fr)}
@@ -821,15 +827,6 @@
     #wbTraceNav button[aria-current] {background:var(--md-primary-container);color:var(--md-on-primary-container)}
     #wbStepDetail .wb-business-heading {position:sticky;top:0;background:var(--md-surface);padding:12px 0;border-bottom:1px solid var(--md-outline-variant)}
     #wbStepDetail h4 {font-size:14px;margin:20px 0 8px}
-    @media(max-width:760px){
-      .wb-sample-page.wb-trace-layout {height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
-      .wb-trace-layout>.wb-trace-steps {grid-template-columns:minmax(0,1fr)}
-      .wb-trace-steps #wbTraceNav {max-height:150px;border-right:0;border-bottom:1px solid var(--md-outline-variant)}
-      #wbStepDetail {max-height:none}
-      .wb-sample-page .m3-bars>div,.wb-result-detail .m3-bars>div {gap:8px;grid-template-columns:6em 1fr 4em}
-    }
-    @media(max-width:1200px){
-    }
     .wb-compare {display:grid;gap:18px;min-width:0;grid-template-columns:minmax(0,1fr)}
     .wb-compare-pickers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .wb-compare-pickers label {display:grid;gap:8px;min-width:0;font-size:13px;color:var(--md-muted)}
@@ -840,10 +837,6 @@
     .wb-compare-grid tr+tr>* {border-top:1px solid var(--md-outline-variant)}
     .wb-compare-grid td+td {border-left:1px solid var(--md-outline-variant)}
     .wb-compare-note {margin:0;font-size:14px;line-height:1.65;color:var(--md-on-surface-variant)}
-    @media(max-width:1350px){
-      .m3-table[aria-label="评测结果"] {--cell-pad:8px}
-    }
-    @media(max-width:640px){.wb-compare-pickers {grid-template-columns:minmax(0,1fr)} .wb-compare-grid :is(td,th){padding:10px 6px}}
     .wb-run-progress {display:flex; align-items:center; gap:10px; font-size:13px; font-variant-numeric:tabular-nums}
     .wb-run-progress .m3-bar {background:var(--md-primary-tonal)}
     .wb-run-progress .m3-bar>span {border-radius:inherit}
@@ -1040,8 +1033,7 @@
     textarea {min-height:84px}
     
   
-    .wb-menu {display:none}
-    .m3-container,.m3-card,.g-2>*,.g-3>*,.g-4>* {min-width:0;max-width:100%}
+    .m3-card,.g-2>*,.g-3>*,.g-4>* {min-width:0;max-width:100%}
 
     .m3-breadcrumb {min-width:0;overflow:hidden;white-space:nowrap}
     .m3-breadcrumb>span,.m3-breadcrumb>strong {overflow:hidden;text-overflow:ellipsis}
@@ -1055,7 +1047,7 @@
 .wb-review-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:24px;align-items:start}.wb-review-evidence,.wb-review-form{min-width:0}.wb-review-form{position:sticky;top:0}.wb-review-evidence pre{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
 .wb-task-overlay:not(.wb-task-full) .wb-review-layout{grid-template-columns:minmax(0,1fr)}.wb-task-overlay:not(.wb-task-full) .wb-review-form{position:static}
 
-    .wb-create-page,.m3-main:has(.wb-create-page) .m3-ph-top {max-width:900px;margin-inline:auto}
+    .wb-create-page,.m3-main:has(.wb-create-page) .m3-ph-top {max-width:var(--form-width);margin-inline:auto}
     .wb-create-page {--field-space:clamp(22px,2.5vh,28px)}
     .wb-create-page > .m3-card {padding:clamp(24px,2vw,32px)}
     .wb-create-page > .m3-card + .m3-card {margin-top:24px}
@@ -1074,7 +1066,7 @@
     .m3-canvas:has(.ai-layout){padding-bottom:0;scroll-padding-bottom:80px}
     .ai-layout{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;column-gap:20px}
     .ai-layout [hidden],.ai-layout[data-preview] #aiFileMessage:empty{display:none!important}
-    #aiLayout:not(.ai-review),.m3-main:has(#aiLayout:not(.ai-review)) .m3-ph-top{max-width:860px;margin-inline:auto}
+    #aiLayout:not(.ai-review),.m3-main:has(#aiLayout:not(.ai-review)) .m3-ph-top{max-width:var(--form-width);margin-inline:auto}
     .ai-invalid{color:var(--md-error);font-size:13px}
     .ai-config{display:grid;align-content:start;align-self:start;min-width:0;grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}
     .ai-config .m3-field{margin:0}.ai-config .m3-label{font-size:14px;margin-bottom:10px}
@@ -1092,7 +1084,6 @@
     #aiRemove{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--md-muted)}
     #aiRemove:hover:not(:disabled){color:var(--md-error);background:var(--md-surface-high)}
     .ai-tools button:disabled{cursor:default;opacity:.45}
-    @media(max-width:600px){#aiFooter{flex-wrap:wrap}#aiTrial{flex-basis:100%}}
     #aiPicture{max-width:95%;height:auto;align-self:flex-start;margin:auto;object-fit:contain}
     .ai-layout[data-preview] #aiFileMessage{background:white;padding:28px;border-radius:16px}
     #aiFileMessage:not(:empty),#aiTrialStatus{overflow-wrap:anywhere}
@@ -1131,7 +1122,6 @@
     #aiText span[data-line]:hover{background:#f5f8fc}
     @media(max-height:820px){#aiLayout.ai-review .ai-editor{min-height:325px}}
     #aiError {color:var(--md-error)}
-    @media(max-width:600px){.wb-create-page .m3-card-hd:has(.wb-access){flex-wrap:wrap;gap:12px}.wb-access .m3-seg-btn{padding:7px 12px}}
     .wb-create-page .wb-benchmark-row{margin-top:0}
     .wb-config-hd .wb-remove-config{flex:none}
     .wb-config-fields{display:grid;gap:var(--field-space);grid-template-columns:minmax(0,1fr)}
@@ -1168,8 +1158,9 @@
     }
 
 
-    .m3-app,html,body {min-width:1024px}
-    .wb-menu-close,.wb-review-switch {display:none}
+    html {overflow-x:auto}
+    body {min-width:1024px}
+    .wb-review-switch {display:none}
     .m3-nav-icon {display:inline-flex; align-items:center; justify-content:center}
     .m3-nav-section {font-size:12px; letter-spacing:.3px}
     .m3-nav-section:not(:first-child) {margin-top:16px}
@@ -1230,7 +1221,6 @@
     .model-tags {display:flex;flex-wrap:wrap;gap:10px 20px}
     .model-tags label {display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px}
     .model-tags input {margin:0;accent-color:var(--md-primary);width:16px;height:16px}
-    @media(max-width:480px){#sheetFoot:has(#rgStatus){padding:12px;gap:4px}#rgStatus{flex-basis:90px;font-size:13px}}
     .wb-resource-dialog label[for="rgEndpoint"] {display:flex;align-items:baseline;flex-wrap:wrap;gap:0}
     .wb-resource-dialog summary {cursor:pointer;font-weight:500}
     .wb-resource-dialog details {padding-top:16px;border-top:1px solid var(--md-outline-variant)}
@@ -1248,31 +1238,45 @@
     .m3-card p:last-child {margin-bottom:0}
     .m3-card code {overflow-wrap:anywhere}
     .m3-code {line-height:1.65; max-width:100%; overflow:auto}
-    .stack,.stack-sm,[role=tabpanel] {display:flex; flex-direction:column; min-width:0; gap:20px}
+    .stack,.stack-sm,[role=tabpanel] {display:flex; flex-direction:column; min-width:0; gap:var(--section-gap)}
     .stack-sm {gap:12px}
     .stack>p,.stack-sm>p {margin:0}
     .m3-empty {padding-block:56px}
     .m3-empty:only-child:not(.m3-card *) {background:var(--md-surface); border:1px solid var(--md-outline-variant); border-radius:var(--md-radius-lg); max-width:none}
     :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible {outline:2px solid var(--md-primary); outline-offset:2px}
     .m3-tab:focus-visible,.m3-nav-item:focus-visible {outline-offset:-3px}
-    @media(max-width:1439px){
-      :root {--gutter:24px; --ui-title:24px; --cell-pad:10px}
-      .m3-drawer {width:208px; padding-inline:8px}
-      .m3-card:not(.no-pad) {padding:16px}
+    /* Desktop density changes once. Individual panels adapt to their own available width. */
+    @media (width < 1440px) {
+      :root {
+        --gutter:clamp(16px,4vw - 25px,24px);
+        --ui-title:24px;
+        --ui-control:36px;
+        --form-width:880px;
+        --panel-pad:16px;
+        --section-gap:16px;
+        --header-space:18px;
+        --bar-height:54px;
+        --row-height:48px;
+        --cell-pad:clamp(6px,1vw - 4px,10px);
+        --action-gap:clamp(10px,1vw,14px);
+        --toolbar-search:248px;
+        --toolbar-filter-long:144px;
+      }
+      .m3-drawer {width:clamp(192px,15vw,208px);padding-inline:8px}
+      .m3-brand {padding:8px 6px 20px;gap:8px}
+      .m3-brand-title {font-size:15px}
       .m3-ph-top {gap:12px}
+      .m3-ph-top:has(>.m3-list-toolbar) .wb-header-title {flex-basis:108px}
       .wb-header-actions .m3-btn-text {padding-inline:8px}
       .m3-stat {padding:14px}
-    }
-    @media(max-width:1150px){
-      .m3-ph-top {gap:8px}
-      .m3-stat-top {font-size:13px}
-      .m3-stat-icon {width:28px; height:28px}
+      .m3-table th {height:40px}
+      .wb-run-progress {gap:6px}
     }
     @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important; scroll-behavior:auto!important}}
 
 /* Human evaluation: the case and the controls scroll independently. */
-.wb-review-active .m3-canvas{overflow:hidden;display:flex;flex-direction:column}
-.wb-review-active #pageBody{height:100%;width:100%;min-height:0}
+.wb-review-active .m3-canvas{overflow:auto;display:flex;flex-direction:column}
+.wb-review-active #pageBody{height:100%;width:100%;min-height:320px}
 .wb-business-shell{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,1.5vw,24px);height:100%;min-height:0;align-items:start}
 .wb-business-materials,.wb-business-scroll{min-width:0;max-height:100%;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
 .wb-business-materials{height:100%;box-sizing:border-box;background:var(--md-surface);border:1px solid var(--md-outline-variant);border-radius:var(--md-radius-lg);padding:clamp(16px,1.6vw,28px);font-size:15px;line-height:1.75}
@@ -1376,21 +1380,6 @@
 .m3-ph-top:has(#wbReviewToolbar),.m3-list-toolbar:has(#wbReviewToolbar){flex-wrap:wrap}
 .m3-list-toolbar:has(#wbReviewToolbar){max-width:100%;justify-content:flex-end}
 .m3-list-toolbar:has(#wbReviewToolbar) select[aria-label="评测集"]{width:var(--toolbar-filter-long)}
-@container (max-width:940px){
-  .m3-table:is([aria-label="评审任务"],[aria-label="题目明细"],[aria-label="专家进度"]){--cell-pad:7px}
-  #wbManagement col:nth-child(2),#wbManagement col:nth-child(4){width:86px!important}
-  #wbManagement col:nth-child(3){width:74px!important}
-  :is(#wbManagement,#wbReviewPeople) col:nth-last-child(4){width:154px!important}
-  :is(#wbManagement,#wbReviewPeople) col:nth-last-child(3){width:76px!important}
-  :is(#wbManagement,#wbReviewPeople) col:nth-last-child(2){width:136px!important}
-  #wbManagement col:last-child{width:128px!important}
-  #wbManagement .m3-actions{gap:10px}
-  #wbManagement .m3-table{min-width:900px!important}
-  #wbReviewPeople .m3-table{min-width:808px!important}
-  #wbReviewPeople col:nth-child(2){width:112px!important}
-  #wbReviewPeople col:last-child{width:98px!important}
-}
-
 .wb-sample-picker [aria-current=true]{border-color:var(--md-primary);box-shadow:inset 0 0 0 1px var(--md-primary);font-weight:600}
 .wb-sample-picker button:hover{border-color:var(--md-primary)}
 .wb-breadcrumb-link{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -1446,8 +1435,7 @@
 .wb-score-option:has(input:focus-visible){outline:2px solid var(--md-primary);outline-offset:2px}
 
 /* Review management and the code-only expert surface. */
-.wb-expert :is(.m3-drawer,.wb-menu),.wb-login :is(.m3-topbar,.m3-page-header){display:none!important}
-html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
+.wb-expert .m3-drawer,.wb-login :is(.m3-topbar,.m3-page-header){display:none!important}
 .wb-expert .m3-app{height:100dvh}
 .wb-expert .m3-main{border:0}
 .wb-login .m3-canvas{display:grid;place-items:center;grid-template-columns:minmax(0,1fr);padding:clamp(16px,4vw,40px);background:var(--md-surface-bg)}
@@ -1470,12 +1458,6 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
 .wb-login-form .m3-btn{width:100%;height:46px;font-size:15px}
 #wbLoginMessage{color:var(--md-error);font-size:13px}
 #wbLoginMessage{min-height:32px;padding:6px 0;overflow-wrap:anywhere}
-@media(max-width:700px){
-  .wb-login #pageBody{max-width:440px}
-  .wb-login-card{display:block;min-height:0;background:linear-gradient(155deg,var(--md-primary-tonal),var(--md-surface) 58%)}
-  .wb-login-card .wb-login-art{display:none}
-  .wb-login-form{padding:36px clamp(20px,7vw,36px)}
-}
 @media(max-height:500px){
   .wb-login .m3-canvas{padding-block:12px}
   .wb-login-card{min-height:0}
@@ -1485,7 +1467,7 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
 }
 /* Expert inbox and review workspace share the login brand and platform controls. */
 .wb-expert:not(.wb-login) #pageBody{max-width:var(--content-width)}
-.wb-expert .m3-topbar{gap:12px;height:64px}
+.wb-expert .m3-topbar{gap:12px}
 .wb-expert .m3-breadcrumb{flex:none;color:var(--md-on-surface)}
 .wb-expert-section{border-left:1px solid var(--md-outline-variant);padding-left:18px;margin-left:10px;font-size:14px;color:var(--md-muted)}
 .wb-expert .acct-wrap{display:flex;min-width:0}
@@ -1504,7 +1486,7 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
 .wb-expert-progress{display:inline-flex;align-items:center;gap:8px;color:var(--md-on-surface-variant);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wb-expert-progress svg{flex:none;stroke:var(--md-outline-variant)}
 .wb-expert-progress circle:last-child{stroke:var(--md-primary)}
-.wb-expert-work{--panel-pad:clamp(16px,1.4vw,24px);align-items:stretch;gap:16px;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,3fr)}
+.wb-expert-work{align-items:stretch;gap:var(--section-gap);grid-template-columns:minmax(232px,2fr) minmax(0,5fr) minmax(298px,3fr)}
 .wb-expert-work>.m3-card{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
 .wb-expert-work>.wb-expert-reading{grid-template-rows:auto minmax(0,1fr)}
 .wb-expert-work>.wb-expert-nav{grid-template-rows:auto auto minmax(0,1fr);overflow:auto}
@@ -1526,40 +1508,6 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
 .wb-expert-work .wb-rating-field p{color:var(--md-on-surface-variant)}
 .wb-expert-work .wb-rating-field legend,.wb-expert-work .m3-label{font-size:15px;color:var(--md-on-surface)}
 .wb-expert-work .wb-review-comment textarea{min-height:104px}
-@media(max-width:1000px),(max-height:540px){
-  .wb-expert{--gutter:16px}
-  .wb-expert-work{grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr)}
-  .wb-expert-work>.wb-expert-nav{grid-column:1/-1;display:block;padding:10px 16px}
-  .wb-expert-nav .wb-expert-heading{padding:0;min-height:32px;border:0}
-  .wb-expert-nav .wb-case-identity{padding-bottom:8px;margin:6px 0 0;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}
-  .wb-expert-nav .wb-case-identity dd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .wb-expert-nav .wb-sample-picker{flex-wrap:nowrap;padding:2px;margin:6px 0 0;overflow-x:auto}
-  .wb-expert-nav .wb-sample-picker button{flex:none;width:38px}
-}
-@media(max-width:760px),(max-height:540px){
-  .wb-expert .m3-topbar{height:54px}
-  .wb-expert .m3-page-header{padding-block:12px}
-  .wb-expert .m3-ph-title{font-size:19px}
-  .wb-expert-section{display:none}
-  .wb-expert.wb-review-active .m3-canvas{overflow:auto;display:block}
-  .wb-expert.wb-review-active #pageBody{height:auto}
-  .wb-expert-work{display:flex;flex-direction:column;gap:12px;height:auto}
-  .wb-expert-work>.m3-card{height:auto;display:block}
-  .wb-expert-nav .wb-case-identity{grid-template-columns:max-content minmax(0,1fr);gap:4px 12px}
-  .wb-expert-nav .wb-sample-picker button{flex:none;width:40px;height:40px}
-  .wb-expert-work .wb-business-materials,.wb-expert-work .wb-business-scroll{max-height:none;overflow:visible}
-  .wb-expert-heading{height:52px}
-}
-@media(max-width:480px){
-  .wb-expert .m3-topbar{gap:4px}
-  .wb-expert .m3-breadcrumb .m3-brand-title{font-size:14px;gap:6px}
-  .wb-expert .acct-btn{gap:5px}
-  .wb-expert .acct-avatar{width:26px;height:26px;font-size:13px}
-  .wb-expert:not(.wb-review-active) .m3-ph-top{flex-wrap:wrap}
-  .wb-expert .m3-list-toolbar{--toolbar-filter:112px;gap:4px}
-  .wb-expert .m3-ph-top{gap:4px}
-  .wb-expert-heading .wb-business-pager button{width:32px}
-}
 .wb-dispatch-line{justify-content:space-between}
 #wbProfileError{color:var(--md-error);font-size:13px}
 .wb-profile-summary{padding:12px 16px;background:var(--md-primary-tonal);color:var(--md-on-primary-container);border-radius:12px;overflow-wrap:anywhere;line-height:1.6}
@@ -1573,16 +1521,16 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
 .m3-table[aria-label="专家管理"] .m3-actions button:last-child{color:var(--md-error)}
 .wb-notify-name{flex:1;min-width:0;overflow-wrap:anywhere}.wb-notify-name+span{white-space:nowrap}
 .m3-table[aria-label="专家进度"] .m3-actions{gap:12px}
-.wb-review-item{--panel-pad:20px;min-width:0;font-variant-numeric:tabular-nums}
+.wb-review-item{min-width:0;font-variant-numeric:tabular-nums}
 .wb-review-item .wb-expert-heading{min-height:56px;height:auto;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
 .wb-review-item .wb-expert-heading h2{flex:none}
 .wb-review-tabs>.m3-btn-link{margin-left:auto;align-self:center}
 .wb-review-item .wb-business-pager{margin-left:auto}
 .wb-question-body{display:grid;grid-template-columns:clamp(235px,27%,300px) minmax(0,1fr);padding:18px var(--panel-pad);overflow-wrap:anywhere}
-.wb-question-body .wb-case-identity{margin:0;padding-right:20px;align-content:start;gap:10px 14px;line-height:1.6}
+.wb-question-body .wb-case-identity{margin:0;padding-right:var(--panel-pad);align-content:start;gap:10px 14px;line-height:1.6}
 .wb-question-body .wb-sample-id{align-items:flex-start}
 .wb-question-body .wb-sample-id span{white-space:normal;overflow-wrap:anywhere}
-.wb-question-content{padding-left:24px;border-left:1px solid var(--md-outline-variant)}
+.wb-question-content{padding-left:var(--panel-pad);border-left:1px solid var(--md-outline-variant)}
 .wb-question-content .wb-input-text{max-height:5lh}
 .wb-vote-note{white-space:pre-wrap;overflow-wrap:anywhere}
 .wb-review-item summary{cursor:pointer;color:var(--md-primary);font-size:13px}
@@ -1593,23 +1541,6 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
 .wb-review-rows .m3-table :is(.col-score,.col-rating){text-align:center}
 .wb-review-rows .m3-table td.col-score{font-weight:600;color:var(--md-on-surface)}
 .wb-review-rows :is(th.col-rating,.col-rating .m3-cell,td.col-opinion){white-space:normal;overflow-wrap:anywhere;line-height:1.55}
-@media(max-width:760px){
-  .wb-review-list .m3-ph-top:has(.wb-pager){flex-wrap:wrap}
-  .wb-question-body{grid-template-columns:minmax(0,1fr);gap:14px}
-  .wb-question-body .wb-case-identity{padding-right:0}
-  .wb-question-content{padding:14px 0 0;border-left:0;border-top:1px solid var(--md-outline-variant)}
-}
-@media(max-width:1023px){
-  html:has(.wb-review-list),body.wb-review-list,.wb-review-list .m3-app{min-width:0}
-  .wb-review-list{--gutter:16px;--ui-title:20px}
-  .wb-review-list .m3-drawer{display:none}
-  .wb-review-list .wb-menu,.wb-review-list .wb-menu-close{display:inline-flex}
-  .wb-review-list.wb-nav-open .m3-drawer{display:flex;position:fixed;inset:0 auto 0 0;z-index:50;box-shadow:0 0 0 100vw #14243a55}
-  .wb-review-list .m3-topbar{gap:8px}
-  .wb-review-list .m3-breadcrumb{flex:1}
-  .wb-review-list .m3-page-header{padding-block:14px}
-  .wb-review-list .m3-list-toolbar{gap:6px;--toolbar-search:184px;--toolbar-filter:116px;--toolbar-filter-long:140px}
-}
 .wb-review-section .m3-table-wrap{border:0;border-radius:0}
 .wb-review-section .m3-empty{padding:28px 16px}
 .wb-review-controls,.wb-review-controls .m3-list-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:100%;--toolbar-search:210px}
@@ -1618,31 +1549,13 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
 .wb-review-tabs>.m3-tabs{flex:none;border:0}
 .wb-review-tabs>.wb-review-controls{margin-left:auto;padding-bottom:8px}
 .wb-review-tabs .m3-list-toolbar{--toolbar-search:212px;--toolbar-filter-long:166px;gap:8px}
-#wbReviewPanel{display:flex;flex-direction:column;margin-top:16px;gap:16px}
+#wbReviewPanel{display:flex;flex-direction:column;margin-top:var(--section-gap);gap:var(--section-gap)}
 .wb-review-pagination{display:flex;justify-content:center}
-@media(max-width:900px){
-  .wb-review-tabs:has(.wb-review-controls){border:0;display:block}
-  .wb-review-tabs:has(.wb-review-controls)>.m3-tabs{border-bottom:1px solid var(--md-outline-variant)}
-  .wb-review-tabs>.wb-review-controls{margin-top:14px;padding:0}
-}
 .wb-expert-identity{display:flex;align-items:center;gap:8px;min-width:0}
 .wb-expert-identity small{color:var(--md-error);font-size:12px}
-:is(#wbManagement,#wbReviewPeople) .col-actions{text-align:left;padding-right:12px}
 #wbManagement .wb-run-progress .m3-bar,#wbReviewPanel .wb-run-progress .m3-bar{background:#e6eaf0;min-width:46px}
-#wbManagement .wb-run-progress .m3-bar{flex:0 1 calc(100% - 54px)}
-#wbReviewPanel .wb-run-progress .m3-bar{flex:0 1 calc(100% - 92px)}
-#wbManagement .m3-table{--cell-pad:10px}
-#wbManagement .m3-table td:first-child .m3-btn-link{width:100%;line-height:21px;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;height:auto;max-height:42px}
 :is(#wbManagement,#wbReviewPanel) .wb-run-progress[aria-valuenow="100"] .m3-bar>span{background:var(--md-success)}
 :is(#wbManagement,#wbReviewPanel) tr:is(:hover,:focus-within){--row-bg:#f6f6f6}
-@container (min-width:1160px){
-  :is(#wbManagement,#wbReviewPeople) col:nth-last-child(4){width:max(196px,16cqi)!important}
-  :is(#wbManagement,#wbReviewPeople) col:nth-last-child(3){width:7cqi!important}
-  :is(#wbManagement,#wbReviewPeople) col:nth-last-child(2){width:max(166px,12cqi)!important}
-  #wbManagement col:nth-child(2){width:max(150px,15cqi)!important}
-  #wbManagement col:nth-child(3){width:max(104px,8cqi)!important}
-  #wbReviewPeople col:nth-child(2){width:14cqi!important}
-}
 .m3-canvas:has(#wbStudio){padding-bottom:0;scroll-padding-bottom:80px}
 #pageBody:has(#wbStudio){display:flex;flex-direction:column;height:100%;min-width:0;max-width:none}
 #wbStudio{display:flex;flex-direction:column;min-height:470px;min-width:0;flex:1;padding:16px 18px 12px;outline:none}
@@ -1654,7 +1567,7 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
 #wbStudio button:not(.m3-btn,.m3-seg-btn):disabled{opacity:.45;cursor:default}#wbStudio button:not(.m3-btn,.m3-seg-btn):hover:enabled{background:var(--wb-tint);color:var(--wb-accent)}#wbStudio button:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}
 .wb-board-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wb-spacer{flex:1}
 #wbStudio :is(.m3-input,.m3-select){width:auto;max-width:100%;min-width:0;height:36px;font-size:14px}#wbStudio #wbReviewSource{width:min(340px,100%)}#wbStudio select{text-overflow:ellipsis}
-#pageBody:has(#wbStudio),.m3-main:has(#wbStudio) .m3-ph-top{max-width:940px;margin-inline:auto}
+#pageBody:has(#wbStudio),.m3-main:has(#wbStudio) .m3-ph-top{max-width:var(--form-width);margin-inline:auto}
 #pageBody #wbStudio{min-height:auto;flex:none;padding:24px;gap:20px}
 #wbStudio .wb-source>label{min-width:74px;font-weight:550}
 #wbStudio .wb-source #wbReviewSource{flex:1;min-width:180px}
@@ -1703,7 +1616,6 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
 #wbQuotaError{margin-right:auto;color:var(--md-error);font-size:13px}
 
 #wbCandidates tr:has(:disabled){opacity:.6}
-@media(max-width:800px){#pageBody #wbStudio{padding:12px}.wb-board-tools{gap:4px}#wbStudio button:not(.m3-btn,.m3-seg-btn){font-size:13px;padding:7px}}
 </style>
 </head>
 
@@ -1717,7 +1629,7 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
           <div class="m3-brand-sub">评测 · 复核 · 分析</div>
         </div>
       </div>
-      <button class="m3-btn wb-menu-close" aria-label="关闭导航" onclick="wbToggleNav(false)">关闭</button><nav class="m3-nav-list" id="navDrawer" aria-label="主导航"></nav>
+      <nav class="m3-nav-list" id="navDrawer" aria-label="主导航"></nav>
       <button type="button" class="m3-nav-item" style="flex-shrink:0" onclick="wbOpenExpert()" title="在新标签页打开专家端">
         <span class="m3-nav-label"><span class="m3-nav-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6"/></svg></span>专家端</span>
       </button>
@@ -1728,7 +1640,7 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
     </aside>
 
     <div class="m3-main">
-      <header class="m3-topbar"><button class="m3-btn wb-menu" aria-label="切换导航" aria-controls="navDrawer" aria-expanded="false" onclick="wbToggleNav()">☰</button>
+      <header class="m3-topbar">
         <nav class="m3-breadcrumb" id="topBreadcrumb" aria-label="面包屑"></nav>
         <div class="acct-wrap" onclick="event.stopPropagation()">
           <button class="acct-btn" aria-expanded="false" aria-controls="accountMenu" onclick="toggleAccountMenu()">
@@ -1774,10 +1686,9 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
     function wbIcon(id){const paths={trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',images:'M12 2 2 7l10 5 10-5-10-5zM2 12l10 5 10-5M2 17l10 5 10-5',directory:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-4',citation:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',external:'M14 4h6v6M20 4 10 14M10 5H4v15h15v-6',question:'M4 4h16v13H9l-5 4zM8 9h8m-8 4h5',answer:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6',home:'M3 10l9-7 9 7v10h-6v-7H9v7H3z',plus:'M5 12h14M12 5v14',back:'M15 5l-7 7 7 7',chevronDown:'M6 9l6 6 6-6',search:'M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',alert:'M12 3 2 20h20L12 3Zm0 6v5m0 3v.1',overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',results:'M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7',runs:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',reviews:'M9 12l2 2 4-4M5 3h14v18H5z',benchmarks:'M4 3h16v18H4zM8 7h8M8 11h8M8 15h5',models:'M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8',harnesses:'M4 5h16v14H4zM8 9l-3 3 3 3M16 9l3 3-3 3'};return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[id]||WB_REVIEW_TOOLS[id]?.[1]||paths.runs}"/></svg>`;}
     let wbSheetFocus=null;
     function wbDate(value,withSeconds=false){if(!value)return '未记录';const raw=String(value);const normalized=/^\d{8}_\d{6}/.test(raw)?raw.replace(/^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2}).*/,'$1-$2-$3T$4:$5:$6'):raw;const d=new Date(normalized);return Number.isNaN(d.getTime())?raw:new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:withSeconds?'2-digit':undefined,hour12:false}).format(d);}
-    function wbToggleNav(open){const active=typeof open==='boolean'?open:!document.body.classList.contains('wb-nav-open');document.body.classList.toggle('wb-nav-open',active);if(document.querySelector)document.querySelector('.wb-menu')?.setAttribute('aria-expanded',String(active));for(const id of ['pageHeader','pageCanvas']){const el=document.getElementById(id);if(el&&el.setAttribute){if(active)el.setAttribute('inert','');else el.removeAttribute('inert');}}if(active&&document.querySelector)document.querySelector('.wb-menu-close')?.focus?.();}
     function wbDismissSheet(){if(typeof wbRegressionDialogContext!=='undefined'&&wbRegressionDialogContext){wbFinishRegressionDialog();return;}UI.closeSheet();}
     function wbReviewPane(pane){const scrim=document.getElementById('sheetScrim');scrim.setAttribute('data-pane',pane);scrim.querySelectorAll?.('.wb-review-switch button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.pane===pane)));document.getElementById('sheetBody').scrollTop=0;}
-    document.addEventListener('keydown',e=>{const overlay=document.getElementById('sheetScrim');if(e.key==='Escape'){if(overlay.classList.contains('open'))wbDismissSheet();else wbToggleNav(false);}if(e.key==='Tab'&&document.body.classList.contains('wb-nav-open')){const nav=document.querySelector('.m3-drawer');const links=[...nav.querySelectorAll('button')].filter(n=>n.getClientRects().length);const first=links[0],last=links[links.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}if(e.key==='Tab'&&overlay.classList.contains('open')){const nodes=[...overlay.querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex="0"]')].filter(n=>!n.disabled&&n.getClientRects().length);if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement.id==='sheetPanel')){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+    document.addEventListener('keydown',e=>{const overlay=document.getElementById('sheetScrim');if(e.key==='Escape'&&overlay.classList.contains('open'))wbDismissSheet();if(e.key==='Tab'&&overlay.classList.contains('open')){const nodes=[...overlay.querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex="0"]')].filter(n=>!n.disabled&&n.getClientRects().length);if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement.id==='sheetPanel')){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
     const UI = {
       chip(text, tone = 'neutral') {
         return `<span class="m3-chip chip-${tone}">${esc(text)}</span>`;
@@ -1849,7 +1760,11 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
         return `<div class="m3-tabs" role="tablist" aria-label="${esc(label)}">${items.map(([id,name])=>`<button type="button" class="m3-tab ${active===id?'active':''}" role="tab" aria-selected="${active===id}" aria-controls="${panel}" onclick="${esc(onSelect(id))}">${esc(name)}</button>`).join('')}</div>`;
       },
       // Columns return text or a typed cell. Only this renderer owns row markup and actions.
-      col(label, value, width=0, kind='text') { return {label,value,width,kind}; },
+      // A width can be fixed or [minimum, preferred] for columns that share space.
+      col(label, value, size=0, kind='text') {
+        const [minWidth,width]=Array.isArray(size)?size:[size,size];
+        return {label,value,width,minWidth,kind};
+      },
       titleCol(label,value) { return {...UI.col(label,value),maxWidth:336}; },
       actions(value,width=104) { return UI.col('操作',value,width,'actions'); },
       link(label,action) { return {type:'link',label,action}; },
@@ -1896,14 +1811,22 @@ html:has(>body.wb-expert),body.wb-expert,.wb-expert .m3-app{min-width:0}
       },
       table({label,columns,rows,empty,flexMin=180,selected,groupHeader,skipRow,afterRow}) {
         if(!rows.length)return UI.empty(empty||{title:'暂无数据',desc:'调整筛选条件后再试。'});
-        const minimum=columns.reduce((sum,c)=>sum+(c.width||flexMin),0);
-        // Once the flexible title reaches its cap, share the surplus among data columns.
+        const minimum=columns.reduce((sum,c)=>sum+(c.minWidth||c.width||flexMin),0);
+        const preferred=columns.reduce((sum,c)=>sum+(c.width||flexMin),0);
+        // Reserve each minimum first, then let the title grow with the other columns.
+        // After the title reaches its cap, distribute extra space among data columns.
         const capped=columns.find(c=>!c.width&&c.maxWidth);
+        const titleReserve=capped?Math.max(0,Math.min(210,capped.maxWidth)-flexMin):0;
         const growable=columns.filter(c=>c.width&&!['actions','check'].includes(c.kind));
-        const surplus=capped&&growable.length?`max(0px, (100cqi - ${minimum-flexMin+capped.maxWidth}px) / ${growable.length})`:null;
+        const surplus=capped&&growable.length?`max(0px, (100cqi - ${preferred-flexMin+capped.maxWidth}px) / ${growable.length})`:null;
         const sizes=columns.map(c=>{
           if(!c.width)return '<col>';
-          const width=surplus&&growable.includes(c)?`calc(${c.width}px + ${surplus})`:`${c.width}px`;
+          let width=`${c.width}px`;
+          if(c.minWidth&&c.minWidth<c.width){
+            const share=`(100cqi - ${minimum}px) * ${c.width-c.minWidth} / ${preferred+titleReserve-minimum}`;
+            width=`clamp(${c.minWidth}px, ${c.minWidth}px + ${share}, ${c.width}px)`;
+          }
+          if(surplus&&growable.includes(c))width=`calc(${width} + ${surplus})`;
           return `<col style="width:${width}">`;
         }).join('');
         const head=columns.map(c=>{
@@ -2469,18 +2392,18 @@ function wbReportList(){
   const preview=wbPreviewCell;
   const open=r=>`wbOpenResult(${JSON.stringify(r.id)},'machine',${JSON.stringify(bench||null)})`;
   return {
-    label:'评测结果',flexMin:160,rows,previews:wbReportPreview,
-    search:['resultSearch','搜索名称、任务 ID 或被测对象',r=>[r.name,r.id,wbRunId(r),wbRunTarget(r)]],
+    label:'评测结果',flexMin:126,rows,previews:wbReportPreview,
+    search:['resultSearch','搜索名称、ID 或被测对象',r=>[r.name,r.id,wbRunId(r),wbRunTarget(r)]],
     filters,
     columns:[
-      col('选择',r=>selectRow(`选择 ${r.name}`,(view.compareSelected||[]).includes(r.id),`this.checked=wbSelectCompare(${JSON.stringify(r.id)},this.checked)`),56,'check'),
+      col('选择',r=>selectRow(`选择 ${r.name}`,(view.compareSelected||[]).includes(r.id),`this.checked=wbSelectCompare(${JSON.stringify(r.id)},this.checked)`),[46,56],'check'),
       {...UI.titleCol('结果名称',r=>link(r.name,open(r))),maxWidth:375},
-      col('被测对象',wbRunTarget,150),col('评测集',r=>preview(r,'评测集',r.lines.length),96),
-      col('任务',r=>preview(r,'任务',r.total),100),
-      col('裁判评分',r=>preview(r,'裁判评分',...wbReportStatus(r.valid,r.total)),112),
-      col('专家评分',r=>r.reviewed&&r.reviewed<r.returned?preview(r,'专家评分','抽检评分','success'):preview(r,'专家评分',...wbReportStatus(r.reviewed,r.returned)),112),
-      {...col('更新时间',r=>wbDate(r.updated),166,'date'),sort:{ascending:view.reportTimeAsc,action:'view.reportTimeAsc=!view.reportTimeAsc;renderApp()'}},
-      actions(r=>[link('查看',open(r))],80)
+      col('被测对象',wbRunTarget,[96,150]),col('评测集',r=>preview(r,'评测集',r.lines.length),[62,96]),
+      col('任务',r=>preview(r,'任务',r.total),[52,100]),
+      col('裁判评分',r=>preview(r,'裁判评分',...wbReportStatus(r.valid,r.total)),[90,112]),
+      col('专家评分',r=>r.reviewed&&r.reviewed<r.returned?preview(r,'专家评分','抽检评分','success'):preview(r,'专家评分',...wbReportStatus(r.reviewed,r.returned)),[90,112]),
+      {...col('更新时间',r=>wbDate(r.updated),[138,166],'date'),sort:{ascending:view.reportTimeAsc,action:'view.reportTimeAsc=!view.reportTimeAsc;renderApp()'}},
+      actions(r=>[link('查看',open(r))],[64,80])
     ],empty:{title:'暂无匹配的评测结果',desc:rows.length?'请调整搜索词或筛选条件。':'任务完成后，评测结果会显示在这里。'}
   };
 }
@@ -2953,8 +2876,8 @@ function wbListSpec(id) {
       });
       if(view.runTimeAsc)rows.reverse();
       return {
-        label:'评测任务',rows,previews:wbRunPreview,flexMin:160,
-        search:['wbSearch','搜索任务名称、被测对象或评测集',r=>[r.name,r.id,wbRunId(r),wbRunTarget(r),...wbRunBenches(r),...wbRunBenches(r).map(wbReportBench)]],
+        label:'评测任务',rows,previews:wbRunPreview,flexMin:116,
+        search:['wbSearch','搜索任务、被测对象或评测集',r=>[r.name,r.id,wbRunId(r),wbRunTarget(r),...wbRunBenches(r),...wbRunBenches(r).map(wbReportBench)]],
         filters:[['wbStatus','执行状态',wbRunStatusOptions(rows),(r,v)=>r.status===v]],
         columns:wbRunColumns(),empty:{title:'没有匹配的评测任务',desc:'调整筛选，或创建一次评测。'}
       };
@@ -2964,7 +2887,7 @@ function wbListSpec(id) {
     case 'reviews': return wbReviewList();
     case 'images': return {
       label:'智能体',rows:state.agentImages,search:['imageSearch','搜索名称、镜像或文件名',image=>[image.name,image.ref,image.package?.filename||'']],
-      columns:[UI.titleCol('名称',image=>image.name),col('智能体镜像',image=>image.package?.filename||image.ref),col('模态',image=>modalityLabel(image.modality),144),
+      columns:[col('名称',image=>image.name),col('智能体镜像',image=>image.package?.filename||image.ref),col('模态',image=>modalityLabel(image.modality),144),
         actions(image=>[...(image.package?[link('查看文件',`openImagePage(${assetArg(image.id)},true)`)]:[]),link('编辑',`openImagePage(${assetArg(image.id)})`),link('删除',`deleteAgentImage(${assetArg(image.id)})`)],205)],
       empty:state.agentImages.length?{title:'无匹配镜像',desc:'调整搜索词。'}:{title:'暂无智能体',desc:'添加包含智能体及其依赖的镜像。'}
     };
@@ -2978,8 +2901,8 @@ function wbListSpec(id) {
     case 'benchmarks': return {
       label:'评测集',rows:[...BENCHMARKS.filter(b=>b[7]&&b[8]?.count>0).reverse(),...WB_CATALOG_BENCH.filter(benchVisible)],search:['benchSearch','搜索评测集名称或 ID',b=>[b[0],b[1]]],
       filters:[['benchDim','能力维度',[['全部','全部能力维度'],...DIMS.map(x=>[x,x])],(b,v)=>b[2]===v]],
-      columns:[UI.titleCol('评测集',b=>b[1]),col('能力维度',b=>b[2],128),col('模态',benchModality,120),
-        col('任务',benchCount,128),col('裁判类型',benchJudgeType,158),
+      columns:[UI.titleCol('评测集',b=>b[1]),col('能力维度',b=>b[2],[110,128]),col('模态',benchModality,[94,120]),
+        col('任务',benchCount,[76,128]),col('裁判类型',benchJudgeType,[126,158]),
         actions(b=>[link('编辑',`openRegisterBenchSheet(${assetArg(b[0])})`),link('删除',`deleteBench(${assetArg(b[0])})`)],128)],
       empty:{title:'无匹配评测集',desc:'调整筛选条件或搜索词。'}
     };
@@ -3427,7 +3350,7 @@ function navTo(id,tab){if(wbExpertMode||id==='harnesses')return;
 
   if(imageDraft){if(!imageLeaveAllowed())return;releaseImagePicture();imageDraft=null;}
   if(typeof location!=='undefined'&&['#images/new','#reviews/new'].includes(location.hash))wbPageHash(id);
-  if(view.businessCase&&!wbBusinessCanLeave())return;view.reviewDetail=null;view.reviewPage=1;view.businessCase=null;view.businessForm=null;view.humanBatchId=null;view.humanSource=null;view.samplePage=null;if(id==='quality')id=view.qualityTab||'reviews';if(id==='resources')id=view.resourceTab||'benchmarks';if(id==='harnesses')id='benchmarks';if(wbGroup(id)==='quality')view.qualityTab=id;if(wbGroup(id)==='resources')view.resourceTab=id;wbToggleNav(false);UI.closeSheet();view.module=id;if(id==='runs'||id==='results'){view.runId=null;if(tab&&tab!=='runs')view.runTab=tab;}renderApp();const c=document.getElementById('pageCanvas');if(c)c.scrollTop=0;}
+  if(view.businessCase&&!wbBusinessCanLeave())return;view.reviewDetail=null;view.reviewPage=1;view.businessCase=null;view.businessForm=null;view.humanBatchId=null;view.humanSource=null;view.samplePage=null;if(id==='quality')id=view.qualityTab||'reviews';if(id==='resources')id=view.resourceTab||'benchmarks';if(id==='harnesses')id='benchmarks';if(wbGroup(id)==='quality')view.qualityTab=id;if(wbGroup(id)==='resources')view.resourceTab=id;UI.closeSheet();view.module=id;if(id==='runs'||id==='results'){view.runId=null;if(tab&&tab!=='runs')view.runTab=tab;}renderApp();const c=document.getElementById('pageCanvas');if(c)c.scrollTop=0;}
 function wbSampleActions(r){
   if(view.module!=='runs'||!wbHasReport(r))return '';
   const keys=r.tasks.filter(t=>view.sampleSelected?.includes(t.taskKey)).map(t=>t.taskKey);
@@ -3456,7 +3379,6 @@ function wbHeaderToolbar({search,filters},actions){
 
 function wbViewResultsButton(run,action){return wbHasReport(run)?wbBtn('查看结果',action,true):'';}
 function renderShell(list){
- document.body.classList.toggle('wb-review-list',view.module==='reviews'&&!view.businessCase);
  renderAccountMenu();
  document.getElementById('navDrawer').innerHTML=WB_NAV.map(g=>`${g.section?`<div class="m3-nav-section">${g.section}</div>`:''}${g.items.map(([id,name])=>`<button class="m3-nav-item ${(view.module===id||(id==='runs'&&view.module==='create')||(id==='reviews'&&view.module==='reviewEditor')||(view.module==='agentEditor'&&id===(imageDraft?.origin==='create'?'runs':'images')))?'active':''}" onclick="navTo('${id}')"><span class="m3-nav-label"><span class="m3-nav-icon">${wbIcon(id)}</span>${name}</span></button>`).join('')}`).join('');
  const name=view.module==='create'?'新建评测':WB_NAV.flatMap(g=>g.items).find(x=>x[0]===view.module)?.[1]||'工作台';
@@ -3558,15 +3480,15 @@ function wbRunColumns(compact=false){
   const {col,link,actions}=UI;
   return [
     UI.titleCol('任务名称',r=>link(r.name,`wbOpenRun(${JSON.stringify(r.id)})`)),
-    col('被测对象',wbRunTarget,124),
+    col('被测对象',wbRunTarget,[86,108]),
     ...(compact?[col('评测集',wbBenchNames,168),col('进度',r=>({type:'progress',...wbTaskProgress(r)}),140),col('执行状态',wbRunStatus,98)]:[
-      col('评测集',r=>wbPreviewCell(r,'评测集',r.lines.length),88),
-      col('任务',r=>wbPreviewCell(r,'任务',wbTaskProgress(r).total),88),
-      col('进度',r=>wbProgressCell(r,{...wbTaskProgress(r),label:'执行进度'}),142),
-      col('执行状态',r=>{const {label,tone}=wbRunStatus(r);return wbPreviewCell(r,'执行状态',label,tone);},106)
+      col('评测集',r=>wbPreviewCell(r,'评测集',r.lines.length),[58,72]),
+      col('任务',r=>wbPreviewCell(r,'任务',wbTaskProgress(r).total),[46,72]),
+      col('进度',r=>wbProgressCell(r,{...wbTaskProgress(r),label:'执行进度'}),[86,118]),
+      col('执行状态',r=>{const {label,tone}=wbRunStatus(r);return wbPreviewCell(r,'执行状态',label,tone);},[80,96])
     ]),
-    {...col('发起时间',r=>wbDate(r.created),148,'date'),sort:compact?null:{ascending:view.runTimeAsc,action:'view.runTimeAsc=!view.runTimeAsc;renderApp()'}},
-    col('完成时间',r=>r.original.completedAt?wbDate(r.original.completedAt):'—',148,'date'),
+    {...col('发起时间',r=>wbDate(r.created),[92,148],'date'),sort:compact?null:{ascending:view.runTimeAsc,action:'view.runTimeAsc=!view.runTimeAsc;renderApp()'}},
+    col('完成时间',r=>r.original.completedAt?wbDate(r.original.completedAt):'—',[92,148],'date'),
     actions(r=>{
       const id=JSON.stringify(r.id);
       const ready=wbHasReport(r);
@@ -3578,7 +3500,7 @@ function wbRunColumns(compact=false){
       if(ready)items.push(link('分发',`wbOpenDispatchPage(${id})`),link('结果',`wbOpenResult(${id})`));
       else if(r.source==='demo'&&['待执行','运行中','已中断'].includes(r.status))items.push(link('停止',`wbCancel(${id})`));
       return items;
-    },compact?104:164)
+    },compact?104:[128,152])
   ];
 }
 
@@ -6274,19 +6196,19 @@ function wbReviewList(){
   }).filter(x=>x.progress.expected>0).sort((a,b)=>b.progress.updated-a.progress.updated);
   const {col,actions,link}=UI;
   return wbManageTable({
-    label:'评审任务',rows,flexMin:158,
+    label:'评审任务',rows,flexMin:138,
     search:['reviewSearch','搜索任务或被测对象',({run,benches})=>[run.name,run.id,wbRunId(run),wbRunTarget(run),...benches,...benches.map(wbReportBench)]],
     filters:[
       ['reviewBench','评测集',[['','全部评测集'],...benchmarks],(x,v)=>x.benches.includes(v)],
       wbReviewStatusFilter('reviewStatus')
     ],columns:[
-      col('任务名称',x=>link(x.run.name,x.action)),
-      col('被测对象',x=>wbRunTarget(x.run),108),
-      col('专家',x=>x.progress.people,92),
+      UI.titleCol('任务名称',x=>link(x.run.name,x.action)),
+      col('被测对象',x=>wbRunTarget(x.run),[96,108]),
+      col('专家',x=>x.progress.people,[62,92]),
       ...wbReviewProgressColumns(x=>({done:x.progress.submitted,total:x.progress.expected}),{compact:true}),
-      col('更新时间',x=>wbReviewDate(x.progress.updated),148,'date'),
+      col('更新时间',x=>wbReviewDate(x.progress.updated),[136,148],'date'),
       actions(x=>[link('详情',x.action),link('分发',`wbOpenDispatchPage(${JSON.stringify(x.run.id)})`),
-        x.progress.submitted?link('结果',`wbOpenBatchResult(${JSON.stringify(x.run.id)})`):{label:'结果',disabled:true,action:''}],144)
+        x.progress.submitted?link('结果',`wbOpenBatchResult(${JSON.stringify(x.run.id)})`):{label:'结果',disabled:true,action:''}],[134,144])
     ],empty:batches.length?{title:'暂无匹配的评审任务',desc:'请调整搜索词或筛选条件。'}:{title:'暂无评审任务',desc:'点击「分发任务」选择评测任务和专家，确认分发后即可在这里查看进度。'}
   });
 }
@@ -6768,13 +6690,12 @@ function wbDirectoryList(){
   const departments=[...new Set(rows.map(p=>p.org).filter(Boolean))];
   return {label:'专家管理',rows,flexMin:122,
     search:['expertSearch','搜索姓名、编号、所属部门',p=>[p.name,p.id,p.org]],filters:[
-      ['expertField','所属部门',[['','全部部门'],...departments.map(f=>[f,f])],(p,v)=>p.org===v],
-      ['expertState','账号状态',[['','全部账号'],['enabled','已启用'],['disabled','已禁用']],(p,v)=>(p.enabled!==false)===(v==='enabled')]
+      ['expertField','所属部门',[['','全部部门'],...departments.map(f=>[f,f])],(p,v)=>p.org===v]
     ],columns:[
-      col('专家姓名',p=>p.name,116),col('专家编号',p=>p.id,119),
-      UI.titleCol('所属部门',p=>p.org||'—'),col('登录码',p=>wbCanAssign(p)?{type:'loginCode',code:p.loginCode}:'—',176),
-      col('账号状态',p=>UI.status(p.enabled===false?'已禁用':'已启用',p.enabled===false?'neutral':'success'),104),
-      actions(p=>[wbCanAssign(p)&&link('复制邀请',`wbCopyInvite('${p.id}')`),link('编辑',`wbProfileEditor('${p.id}')`),link(p.enabled===false?'启用':'禁用',`wbSetAccountEnabled('${p.id}')`),link('删除',`wbDeleteProfile('${p.id}')`)],232)
+      col('专家姓名',p=>p.name,[94,116]),col('专家编号',p=>p.id,[110,119]),
+      UI.titleCol('所属部门',p=>p.org||'—'),col('登录码',p=>wbCanAssign(p)?{type:'loginCode',code:p.loginCode}:'—',[154,176]),
+      col('账号状态',p=>UI.status(p.enabled===false?'已禁用':'已启用',p.enabled===false?'neutral':'success'),[88,104]),
+      actions(p=>[wbCanAssign(p)&&link('复制邀请',`wbCopyInvite('${p.id}')`),link('编辑',`wbProfileEditor('${p.id}')`),link(p.enabled===false?'启用':'禁用',`wbSetAccountEnabled('${p.id}')`),link('删除',`wbDeleteProfile('${p.id}')`)],[204,232])
     ],empty:{title:'暂无符合条件的专家账号',desc:'请调整搜索词或筛选条件，也可以新增专家。'}};
 }
 function wbProfileEditor(id){
@@ -6793,7 +6714,7 @@ async function wbSaveProfile(button,id,version){
   button.disabled=true;
   try{
     await wbPersistProfile(profile);
-    if(!id)Object.assign(view,{expertSearch:'',expertField:'',expertState:''});
+    if(!id)Object.assign(view,{expertSearch:'',expertField:''});
     UI.closeSheet();renderApp();if(!id)wbShowInvite(profile.id);else UI.snackbar('账号资料已更新');
   }catch(e){error.textContent=e.message;button.disabled=false;}
 }
@@ -7205,8 +7126,8 @@ function wbReviewProgressColumns(read=x=>x,{compact=false}={}){
     col('进度',x=>{
       const {done,total}=read(x);
       return wbReviewProgress(done,total,compact);
-    },compact?152:190),
-    col('状态',x=>{const {done,total}=read(x);return wbReviewBadge(wbReviewState(done,total));},compact?86:94)
+    },compact?[140,152]:190),
+    col('状态',x=>{const {done,total}=read(x);return wbReviewBadge(wbReviewState(done,total));},compact?[78,86]:94)
   ];
 }
 function wbReviewBadge(status){
