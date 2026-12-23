@@ -1382,36 +1382,46 @@
 .wb-score-option:has(input:checked):hover,.wb-score-option:active{background:var(--md-primary-hover);border-color:var(--md-primary-hover);color:var(--md-on-primary)}
 .wb-score-option:has(input:focus-visible){outline:2px solid var(--md-primary);outline-offset:2px}
 
-/* Review management and the code-only expert surface. */
+/* Shared sign-in and expert workspace. */
 .wb-expert .m3-drawer,.wb-login :is(.m3-drawer,.m3-topbar,.m3-page-header){display:none!important}
 .wb-expert .m3-app{height:100dvh}
 .wb-expert .m3-main{border:0}
 .wb-login .m3-canvas{display:grid;place-items:center;grid-template-columns:minmax(0,1fr);padding:clamp(16px,4vw,40px);background:var(--md-surface-bg)}
 .wb-login #pageBody{width:min(100%,960px);padding:0}
 .wb-login-card{
-  display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:clamp(392px,48vw,460px);
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:480px;
   background:radial-gradient(ellipse 46% 95% at 16% 65%,var(--md-primary-container),transparent 85%),
     linear-gradient(110deg,var(--md-primary-tonal) 12%,var(--md-surface) 66%);
   box-shadow:0 12px 36px #1739640a,0 2px 6px #17396406;
 }
 .wb-login-art{display:block;width:100%;color:var(--md-primary)}
-.wb-login-form{min-width:0;padding:48px clamp(36px,7vw,80px) 48px clamp(16px,3vw,36px)}
+.wb-login-form{min-width:0;align-self:stretch;display:flex;flex-direction:column;padding:36px clamp(36px,6vw,76px) 36px clamp(16px,3vw,36px)}
 .wb-login-brand,.wb-dispatch-line{display:flex;align-items:center;gap:12px;min-width:0;overflow-wrap:anywhere}
 .wb-login-brand{gap:10px}
-.wb-login-form h1{font-size:var(--ui-title);line-height:1.4;margin:36px 0 28px}
+.wb-login-form h1{margin:0 0 28px}
+.wb-login-form .wb-login-brand{font-size:22px;line-height:1.4;letter-spacing:-.4px}
+.wb-login-form .m3-logo{width:36px;height:36px;border-radius:10px}
+.wb-login-form .m3-segmented{width:100%;margin-bottom:24px;padding:3px}
+.wb-login-form .m3-seg-btn{flex:1;font-size:14px;padding:9px}
+.wb-login-form .m3-seg-btn:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.wb-login-form form:has(#expertCode){margin-block:auto;padding-bottom:28px}
 .wb-login-form .m3-label{margin-bottom:8px;font-size:14px}
-.wb-login-form .m3-input{height:48px;padding-inline:14px;font-size:16px;letter-spacing:1px;text-transform:uppercase}
+.wb-login-form .m3-input{height:44px;padding-inline:14px;font-size:15px}
+.wb-login-form .m3-input+.m3-label{margin-top:16px}
+.wb-login-form #expertCode{letter-spacing:1px;text-transform:uppercase}
 .wb-login-form .m3-input::placeholder{font-size:14px;letter-spacing:normal;color:var(--md-muted)}
 .wb-login-form .m3-input:focus{outline:none;border-color:var(--md-primary);box-shadow:inset 0 0 0 1px var(--md-primary)}
-.wb-login-form .m3-btn{width:100%;height:46px;font-size:15px}
-#wbLoginMessage{color:var(--md-error);font-size:13px}
-#wbLoginMessage{min-height:32px;padding:6px 0;overflow-wrap:anywhere}
+.wb-login-form .m3-btn{width:100%;height:44px;font-size:15px}
+#wbLoginMessage,.wb-login-note{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#wbLoginMessage{color:var(--md-error);min-height:32px;padding:6px 0}
+.wb-login-note{margin:10px 0 0;color:var(--md-muted)}
 @media(max-height:500px){
   .wb-login .m3-canvas{padding-block:12px}
   .wb-login-card{min-height:0}
   .wb-login-card .wb-login-art{max-height:calc(100dvh - 26px)}
   .wb-login-form{padding-block:20px}
-  .wb-login-form h1{margin:16px 0}
+  .wb-login-form h1{margin:0 0 16px}
+  .wb-login-form form:has(#expertCode){padding-bottom:0}
 }
 /* Expert inbox and review workspace share the login brand and platform controls. */
 .wb-expert:not(.wb-login) #pageBody{max-width:var(--content-width)}
@@ -1503,7 +1513,7 @@
 #wbStudio{font-size:14px;--wb-line:var(--md-outline-variant);--wb-muted:var(--md-muted);--wb-bg:var(--md-surface-low);--wb-accent:var(--md-primary);--wb-tint:var(--md-primary-tonal)}
 #wbStudio [hidden]{display:none!important}#wbStudio button:not(.m3-btn,.m3-seg-btn){cursor:pointer;background:transparent;border:0;border-radius:8px;color:inherit;font:inherit;padding:7px 10px;white-space:nowrap}
 #wbStudio button:not(.m3-btn,.m3-seg-btn):disabled{opacity:.45;cursor:default}#wbStudio button:not(.m3-btn,.m3-seg-btn):hover:enabled{background:var(--wb-tint);color:var(--wb-accent)}#wbStudio button:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}
-.wb-board-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wb-spacer{flex:1}
+.wb-board-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #wbStudio :is(.m3-input,.m3-select){width:auto;max-width:100%;min-width:0;height:36px;font-size:14px}#wbStudio #wbReviewSource{width:min(340px,100%)}#wbStudio select{text-overflow:ellipsis}
 #pageBody:has(#wbStudio),.m3-main:has(#wbStudio) .m3-ph-top{max-width:var(--form-width);margin-inline:auto}
 #pageBody #wbStudio{min-height:auto;flex:none;padding:24px;gap:20px}
@@ -1517,28 +1527,30 @@
 #wbPicker{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}
 #wbStudio #wbPicker{border-top:1px solid var(--wb-line);padding-top:16px;gap:12px}
 
-#wbStudio #wbCandidates{--row:clamp(36px,calc((100dvh - 450px) / 10),44px);--head:var(--row);flex:none;border-radius:8px;scroll-padding-top:var(--head)}
+#wbStudio #wbExpertTrigger{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:180px;padding-inline:11px;cursor:pointer}
+#wbExpertTrigger svg{width:16px;height:16px}
+#wbExpertTrigger:has(+ :popover-open) svg{transform:rotate(180deg)}
+#wbExpertTrigger:has(+ :popover-open){border-color:var(--wb-accent);box-shadow:0 0 0 2px var(--md-primary-container)}
+#wbExpertPopup{position:fixed;inset:auto;margin:0;padding:8px;border:1px solid var(--wb-line);border-radius:12px;background:var(--md-surface);color:var(--md-on-surface);box-shadow:0 8px 28px #10294b20;overflow:hidden}
+#wbExpertPopup:popover-open{display:flex;flex-direction:column;gap:6px}
+#wbStudio #wbExpertSearch{width:100%;flex:none}
+#wbExpertOptions{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#wbExpertOptions label{display:grid;grid-template-columns:16px 1.2fr 1fr 1.25fr 48px;gap:12px;align-items:center;cursor:pointer;min-height:40px;padding:6px 10px;border-radius:7px;font-size:14px}
+#wbExpertOptions :is(b,span){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#wbExpertOptions b{font-weight:500}
+#wbExpertOptions span,#wbExpertEmpty{font-size:13px;color:var(--wb-muted)}
+#wbExpertEmpty{padding:14px;text-align:center}
+#wbExpertOptions label:where(:hover,:focus-within){background:var(--wb-bg)}
+#wbExpertOptions label:has(:disabled){opacity:.6;cursor:default}
+#wbExpertOptions input{width:16px;height:16px;accent-color:var(--wb-accent);cursor:inherit}
+#wbCandidates{--row:44px;overflow:hidden;border-radius:8px}
 #wbCandidates table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:left}
 #wbCandidates th,#wbCandidates td{padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--wb-muted);vertical-align:middle}
-#wbCandidates th{position:sticky;top:0;z-index:1;background:var(--wb-bg);height:var(--head);font-weight:500}
+#wbCandidates th{background:var(--wb-bg);height:var(--row);font-weight:500}
 #wbCandidates td{height:var(--row);border-bottom:1px solid var(--wb-line)}
-#wbCandidates th:first-child{padding-left:42px;width:29%}#wbCandidates th:nth-child(2){width:25%}
-#wbCandidates th:last-child,#wbCandidates .wb-load{text-align:right;width:120px;padding-right:16px}
-#wbCandidates .wb-person-row:has(:checked){background:var(--wb-tint)}#wbCandidates .wb-person-row:hover:not(:has(:checked)){background:var(--wb-bg)}
-#wbCandidates .wb-person-row td:not(.wb-load){cursor:pointer}#wbCandidates td:first-child label{padding:0;gap:14px;min-height:0;font-size:14px;color:var(--md-on-surface)}
-#wbCandidates td.wb-no-results{text-align:center;cursor:default}
-#wbCandidates tfoot td{border:0;padding:0 4px}
-#wbStudio #wbPickPager button{width:28px;height:28px;padding:0}
-
-#wbCandidates{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1}
-#wbStudio .wb-pick-pager{gap:4px;font-size:13px;flex-wrap:nowrap;justify-content:flex-end}
-#wbStudio .wb-pick-pager button{font-size:13px;padding:5px 8px}
-#wbStudio .wb-quota-head{display:flex;align-items:center;gap:8px;min-height:32px;flex-wrap:wrap}
-#wbStudio .wb-quota-head strong{font-size:15px;font-weight:550}.wb-quota-head span{color:var(--wb-muted);font-size:13px}
-#wbPicker label{display:flex;gap:10px;align-items:center;cursor:pointer;min-width:0;flex:1;min-height:40px;padding:6px 10px}
-#wbPicker input[type=checkbox]{flex:none;width:16px;height:16px;accent-color:var(--wb-accent)}
-#wbCandidates b{font-weight:500}#wbCandidates span,.wb-pick-pager{font-size:13px;color:var(--wb-muted)}#wbCandidates label span:last-child{margin-left:auto}
-#wbCandidates label :is(b,span){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#wbCandidates td:first-child{font-size:14px;color:var(--md-on-surface)}
+#wbCandidates th:nth-child(4),#wbCandidates .wb-load{text-align:right;width:120px}
+#wbCandidates :is(th,td):last-child{text-align:right;width:78px}
 #wbCandidates .wb-load{font-size:14px;font-variant-numeric:tabular-nums}
 #wbStudio .m3-seg-btn{padding:6px 14px;font-size:13px}
 .wb-load input{background:var(--md-surface);color:inherit;width:66px;padding:5px 8px;font:inherit;border:1px solid var(--wb-line);border-radius:7px;text-align:right;appearance:textfield}
@@ -1553,7 +1565,7 @@
 }
 #wbQuotaError{margin-right:auto;color:var(--md-error);font-size:13px}
 
-#wbCandidates tr:has(:disabled){opacity:.6}
+
 </style>
 </head>
 
@@ -2025,7 +2037,9 @@
       if(wbWriting||!wbBusinessCanLeave()||!wbDiscardPlan()||!imageLeaveAllowed())return;
       if(view.module==='create'&&(wiz.name||wiz.description||wiz.benchTouched)&&!confirm('新建评测尚未保存，确定退出登录？'))return;
       window.removeEventListener('beforeunload',wbConfirmLeave);
-      wbPageHash('signed-out');
+      if(WB_SERVICE){location.replace(wbExpertUrl());return;}
+      try{sessionStorage.removeItem(WB_ADMIN_SESSION);}catch{}
+      wbPageHash('expert');
       location.reload();
     }
     document.addEventListener('click',event=>{
@@ -3389,7 +3403,7 @@ function renderShell(list){
  document.getElementById('pageHeader').innerHTML=UI.pageHeader({title:reviewRun?reviewRun.name:reviewBatch?wbRun(reviewBatch.runId).name:title,back,backLabel:reviewRun?'返回专家评审':reviewBatch?({reviews:'返回专家评审',runs:'返回评测任务',results:'返回评测结果'}[view.humanSource?.module]||'返回来源页'):r&&view.detailReturn==='reviews'?'返回专家评审':'返回',toolbar:list&&!reviewRun?wbHeaderToolbar(list,cta):'',actions:list&&!reviewRun?'':cta});
 }
 function renderApp(){
-  if(wbExpertMode)return wbExpert?wbExpertShell():wbExpertLoginPage();
+  if(wbExpertMode)return wbExpert?wbExpertShell():wbLoginPage();
   wbClosePreview();
   if(view.module==='agentEditor'&&imageDraft||view.module==='reviewEditor'&&wbPlan)return;
   if(view.module==='create'){renderRunWizard();return;}
@@ -4734,7 +4748,7 @@ function wbDisclosure(label,text,icon){
 }
 function wbSampleIO(t){
   const context=[['背景',t.businessContext],['约束',t.constraints]].filter(([,v])=>v&&Object.keys(v).length).map(([k,v])=>`\n\n${k}\n${wbText(v)}`).join('');
-  return `<section class="m3-card wb-sample-io"><h3>题目输入</h3><div class="wb-input-text" tabindex="0">${esc(wbText(t.prompt||t.input||'—')+context)}</div></section>`;
+  return `<section class="m3-card wb-sample-io"><h3>任务输入</h3><div class="wb-input-text" tabindex="0">${esc(wbText(t.prompt||t.input||'—')+context)}</div></section>`;
 }
 function wbStepData(s){
   const list=v=>v==null||v===''?[]:[].concat(v);
@@ -4816,7 +4830,7 @@ function wbTrajectory(t,index){
     if(!Number.isFinite(date.getTime()))return '—';
     return date.toLocaleString('sv-SE',{hour12:false});
   };
-  const info=`<section class="m3-card wb-trace-info"><header><h3>执行轨迹</h3>${UI.chip(status,tone)}</header>
+  const info=`<section class="m3-card wb-trace-info"><header><h3>轨迹详情</h3>${UI.chip(status,tone)}</header>
     <dl class="m3-facts"><div><dt>步骤</dt><dd>${steps.length}</dd></div>
       <div><dt>开始时间</dt><dd>${stamp(start)}</dd></div><div><dt>完成时间</dt><dd>${stamp(end)}</dd></div>
       <div><dt>耗时</dt><dd>${esc(end&&wbTraceTime(steps)||'—')}</dd></div></dl></section>`;
@@ -6130,7 +6144,14 @@ function wbReviewList(){
 }
 /* Expert assignments. A personal code identifies an expert. Each assignment limits the visible questions. */
 const WB_SERVICE = null; // Replaced by scripts/review_server.py in collaborative mode.
-const wbExpertMode=WB_SERVICE?WB_SERVICE==='expert':typeof location!=='undefined'&&location.hash==='#expert';
+// The static demo remembers only the role in this tab. The service authenticates its own admin route.
+const WB_ADMIN_SESSION=STORE_KEY+'_admin_demo';
+function wbHasAdminSession(){
+  if(WB_SERVICE)return WB_SERVICE==='admin';
+  if(['#expert','#signed-out'].includes(globalThis.location?.hash))return false;
+  try{return sessionStorage.getItem(WB_ADMIN_SESSION)==='1';}catch{return false;}
+}
+let wbExpertMode=!wbHasAdminSession();
 const WB_DISPATCH_STORE=STORE_KEY+'_dispatch_v1';
 let wbDispatches=[],wbExpert=null,wbWriting=false,wbSyncVersion=0;
 const wbExpertUrl=()=>WB_SERVICE?location.origin+'/expert':location.href.split('#')[0]+'#expert';
@@ -6295,20 +6316,24 @@ function wbVisitPageLink(){
 }
 function wbDispatchInit(){
   if(!WB_SERVICE)window.addEventListener('hashchange',()=>{
-    if((location.hash==='#expert')!==wbExpertMode||location.hash==='#signed-out')location.reload();
+    if(!wbExpertMode&&['#expert','#signed-out'].includes(location.hash))location.reload();
     else if(!wbExpertMode)wbVisitPageLink();
   });
   if(wbExpertMode){
     window.addEventListener('resize',()=>{if(wbExpert)wbRevealSample();});
-    wbExpertLoginPage();
+    wbLoginPage();
     if(!WB_SERVICE)window.addEventListener('storage',event=>{
       if(event.key!==WB_ROSTER_KEY||!wbLoginCode)return;
       const before=JSON.parse(event.oldValue||'[]').find(p=>p.loginCode===wbLoginCode);
       const after=JSON.parse(event.newValue||'[]').find(p=>p.id===before?.id);
-      if(before&&(!after||after.enabled===false||after.loginCode!==wbLoginCode))wbExpertLoginPage('账号访问权限已变更，请联系管理员');
+      if(before&&(!after||after.enabled===false||after.loginCode!==wbLoginCode))wbLoginPage('账号访问权限已变更，请联系管理员');
     });
     return;
   }
+  wbStartAdmin();
+}
+function wbStartAdmin(){
+  wbInitAdmin();
   if(WB_SERVICE)wbLoadRoster();
   else {wbRoster=wbLocalRoster();if(view.module==='directory')renderApp();}
   if(WB_SERVICE||globalThis.navigator)wbRefreshDispatch().then(ok=>{
@@ -6352,50 +6377,80 @@ function wbLoginArtwork(){
     <path d="M311 299l13 13 25-27" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
 }
-function wbAdminSignedOut(){
-  document.title='已退出登录 · Agent 评测工作台';
-  document.body.classList.add('wb-login');
-  document.getElementById('pageBody').innerHTML=`<div class="m3-card no-pad wb-login-card">
-    ${wbLoginArtwork()}
-    <div class="wb-login-form">
-      ${wbLoginBrand()}
-      <h1>已退出登录</h1>
-      <button class="m3-btn m3-btn-filled" onclick="wbPageHash('runs');location.reload()">进入管理端</button>
-    </div>
-  </div>`;
-  window.addEventListener('hashchange',()=>location.reload());
-}
-function wbExpertLoginPage(message=''){
+let wbLoginCode='',wbLoginVersion=0;
+function wbLoginPage(message='',admin=false){
+  ++wbLoginVersion;
+  if(!WB_SERVICE){try{sessionStorage.removeItem(WB_ADMIN_SESSION);}catch{}}
   document.getElementById('account').innerHTML='';
   wbLoginCode='';wbExpert=null;state={runs:[],models:[],humanBatches:[]};
   Object.assign(view,{module:'reviews',businessCase:null,businessForm:null,humanSource:null});
-  document.title='专家评审 · Agent 评测工作台';
+  document.title='登录 · Agent 评测工作台';
   document.body.classList.remove('wb-review-active');document.body.classList.add('wb-expert','wb-login');
+  const modeButton=(label,active,action)=>`<button type="button" class="m3-seg-btn${active?' active':''}" aria-pressed="${active}"${active?'':` onclick="${action}"`}>${label}</button>`;
+  const fields=admin?`
+    <label class="m3-label" for="adminAccount">账号</label>
+    <input id="adminAccount" class="m3-input" placeholder="请输入账号" autocomplete="off" spellcheck="false" required>
+    <label class="m3-label" for="adminPassword">密码</label>
+    <input id="adminPassword" class="m3-input" type="password" placeholder="请输入密码" autocomplete="off" required>`:`
+    <label class="m3-label" for="expertCode">个人登录码</label>
+    <input id="expertCode" class="m3-input" placeholder="请输入管理员提供的登录码" autocomplete="off" spellcheck="false" required maxlength="32">`;
   document.getElementById('pageBody').innerHTML=`<div class="m3-card no-pad wb-login-card">
     ${wbLoginArtwork()}
-    <form class="wb-login-form" onsubmit="event.preventDefault();wbExpertLogin(this)">
-      ${wbLoginBrand()}
-      <h1>专家评审</h1>
-      <label class="m3-label" for="expertCode">个人登录码</label>
-      <input id="expertCode" class="m3-input" placeholder="请输入管理员提供的登录码" autocomplete="off" spellcheck="false" required maxlength="32"
-        aria-describedby="wbLoginMessage" oninput="document.getElementById('wbLoginMessage').textContent=''">
-      <div id="wbLoginMessage" role="alert">${esc(message)}</div>
-      <button class="m3-btn m3-btn-filled">进入工作台</button>
-    </form>
+    <section class="wb-login-form">
+      <h1>${wbLoginBrand()}</h1>
+      <div class="m3-segmented wb-access" role="group" aria-label="登录方式">
+        ${modeButton('专家登录',!admin,'wbLoginPage()')}
+        ${modeButton('管理员登录',admin,'wbChooseAdmin()')}
+      </div>
+      <form autocomplete="off" aria-describedby="wbLoginMessage" oninput="document.getElementById('wbLoginMessage').textContent=''" onsubmit="event.preventDefault();${admin?'wbAdminLogin':'wbExpertLogin'}(this)">
+        ${fields}
+        <div id="wbLoginMessage" role="alert">${esc(message)}</div>
+        <button type="submit" class="m3-btn m3-btn-filled">登录</button>
+        ${admin?'<p class="wb-login-note">演示环境，账号和密码可任填，请勿使用真实密码。</p>':''}
+      </form>
+    </section>
   </div>`;
-  document.getElementById('expertCode').focus?.();
+  document.getElementById(admin?'adminAccount':'expertCode').focus?.();
 }
-let wbLoginCode='';
+function wbChooseAdmin(){
+  if(WB_SERVICE){location.assign('/');return;}
+  wbLoginPage('',true);
+}
+function wbAdminLogin(form){
+  if(WB_SERVICE||!wbExpertMode)return;
+  const account=document.getElementById('adminAccount'),password=document.getElementById('adminPassword');
+  if(!account.value.trim()||!password.value.trim()){
+    document.getElementById('wbLoginMessage').textContent='请输入账号和密码';
+    (!account.value.trim()?account:password).focus();return;
+  }
+  form.reset();
+  try{sessionStorage.setItem(WB_ADMIN_SESSION,'1');}catch{}
+  ++wbLoginVersion;
+  wbExpertMode=false;
+  document.body.classList.remove('wb-expert','wb-login');
+  document.title='智能体评测平台 — Agent 全生命周期评测';
+  if(!location.hash||['#expert','#signed-out'].includes(location.hash))wbPageHash('runs');
+  view.module='runs';
+  wbStartAdmin();
+}
 async function wbExpertLogin(form){
   const code=document.getElementById('expertCode').value.trim().toUpperCase();
-  const submit=form.querySelector('button');submit.disabled=true;
+  if(!code){document.getElementById('wbLoginMessage').textContent='请输入个人登录码';return;}
+  const version=++wbLoginVersion,submit=form.querySelector('button');submit.disabled=true;
   try{
-    const inbox=await wbDispatchRequest('login',{code});wbLoginCode=code;
+    const inbox=await wbDispatchRequest('login',{code});
+    if(version!==wbLoginVersion)return;
+    wbLoginCode=code;
     if(inbox.jobs.length===1)await wbEnterJob(inbox.jobs[0].id);else wbShowInbox(inbox);
-  }catch(e){document.getElementById('wbLoginMessage').textContent=e.message;submit.disabled=false;}
+  }catch(e){
+    if(version!==wbLoginVersion)return;
+    wbLoginCode='';document.getElementById('wbLoginMessage').textContent=e.message;submit.disabled=false;
+  }
 }
 async function wbEnterJob(id){
+  const version=wbLoginVersion;
   const {assignment:d,run}=await wbDispatchRequest('open',{code:wbLoginCode,id});
+  if(version!==wbLoginVersion)return;
   if(!run.tasks.length||run.tasks.length!==d.keys.length)throw Error('分发的题目已变更，请联系管理员');
   state={runs:[run],humanBatches:[],models:[]};wbExpert=d;
   const batch=wbEnsureLedger(state,run);batch.reviews=d.reviews;
@@ -6403,12 +6458,17 @@ async function wbEnterJob(id){
 }
 async function wbMyTasks(){
   if(wbWriting||!wbBusinessCanLeave())return;
-  try{wbShowInbox(await wbDispatchRequest('login',{code:wbLoginCode}));}catch(e){UI.snackbar(e.message);}
+  const version=wbLoginVersion;
+  try{
+    const inbox=await wbDispatchRequest('login',{code:wbLoginCode});
+    if(version===wbLoginVersion)wbShowInbox(inbox);
+  }catch(e){if(version===wbLoginVersion)UI.snackbar(e.message);}
 }
 function wbLoginBrand(){
   return `<span class="wb-login-brand m3-brand-title"><span class="m3-logo" aria-hidden="true">${document.querySelector('.m3-brand .m3-logo').innerHTML}</span>Agent 评测工作台</span>`;
 }
 function wbExpertHeader(name){
+  document.title='专家评审 · Agent 评测工作台';
   document.getElementById('topBreadcrumb').innerHTML=`${wbLoginBrand()}<span class="wb-expert-section">专家评审</span>`;
   renderAccountMenu(name);
 }
@@ -6471,7 +6531,7 @@ function wbExpertReview({task,rubric,navigation,status,fields,actions}){
     </aside>
   </div>`;
 }
-function wbExpertExit(){if(!wbWriting&&wbBusinessCanLeave()){UI.closeSheet();wbExpertLoginPage();}}
+function wbExpertExit(){if(!wbWriting&&wbBusinessCanLeave()){UI.closeSheet();wbLoginPage();}}
 async function wbExpertSubmit(b,key,review){
   if(wbWriting)return;
   wbWriting=true;
@@ -6717,12 +6777,22 @@ function wbOpenDispatchPage(id,keys){
   const pool=wbSamplePool(run),chosen=new Set(keys||[]);
   const pick=keys?.length?pool.keys.filter(k=>chosen.has(k)):null;
   const options=runs.map(r=>`<option value="${esc(r.id)}" ${r.id===run.id?'selected':''}>${esc(r.name)}</option>`).join('');
-  wbPlan={origin,run,pool,keys:[],people:[],rule:editing?.rule||'one',matrix:new Map(),quotas:new Map(),picker:{page:0}};
+  wbPlan={origin,run,pool,keys:[],people:[],rule:editing?.rule||'one',matrix:new Map(),quotas:new Map()};
   wbDispatchData(wbPlan);
   wbSetRange(wbPlan,pick);
   const picker=`<section id="wbPicker" aria-label="选择专家">
-    <div class="wb-quota-head"><strong>选择专家</strong><span class="wb-spacer"></span><span id="wbPickMatches" aria-live="polite"></span></div>
-    <div id="wbCandidates"><table aria-label="专家名单"><thead><tr><th scope="col">专家姓名</th><th scope="col">专家编号</th><th scope="col">所属部门</th><th scope="col">分配题量</th></tr></thead><tbody></tbody><tfoot><tr><td colspan="4"><div id="wbPickPager" class="wb-board-tools wb-pick-pager"></div></td></tr></tfoot></table></div>
+    <div class="wb-board-tools wb-source">
+      <label for="wbExpertTrigger">选择专家</label>
+      <button type="button" class="m3-btn m3-select" id="wbExpertTrigger" popovertarget="wbExpertPopup" aria-controls="wbExpertPopup">
+        <span id="wbPickMatches" aria-live="polite"></span>${wbIcon('chevronDown')}
+      </button>
+      <div id="wbExpertPopup" popover="auto" role="group" aria-label="专家多选" onbeforetoggle="wbToggleExpertPopup(event)">
+        <input class="m3-input" id="wbExpertSearch" type="search" placeholder="搜索姓名、编号或部门" aria-label="搜索专家" autocomplete="off" autofocus oninput="wbFilterExperts()">
+        <div id="wbExpertOptions"></div>
+        <div id="wbExpertEmpty" hidden></div>
+      </div>
+    </div>
+    <div id="wbCandidates" hidden><table aria-label="已选专家"><thead><tr><th scope="col">专家姓名</th><th scope="col">专家编号</th><th scope="col">所属部门</th><th scope="col">分配题量</th><th scope="col">操作</th></tr></thead><tbody></tbody></table></div>
     </section>`;
   view.module='reviewEditor';wbPageHash('reviews/new');wbClosePreview();renderShell();
   const from=origin.module==='runs'?'评测任务':'专家评审',title='分发任务';
@@ -6773,53 +6843,84 @@ function wbCheckEligibility(p){
     if(p.unavailable.has(id)||!p.team.some(x=>x.id===id))p.quotas.delete(id);
   }
 }
-function wbRefreshPicker(){
-  wbShowCandidates(wbPlan.picker.page);
+function wbPositionExpertPopup(){
+  const popup=document.getElementById('wbExpertPopup');
+  if(!popup)return;
+  const rect=document.getElementById('wbExpertTrigger').getBoundingClientRect();
+  const below=innerHeight-rect.bottom-16,above=rect.top-16,down=below>=300||below>=above;
+  Object.assign(popup.style,{
+    left:rect.left+'px',width:rect.width+'px',
+    top:down?rect.bottom+5+'px':'auto',bottom:down?'auto':innerHeight-rect.top+5+'px',
+    maxHeight:Math.min(384,Math.max(120,down?below:above))+'px'
+  });
 }
-const wbExpertPageSize=8;
-function wbCandidatePage(matches,selected,page){
-  // Partition in directory order before paging so selection never adds extra rows.
-  const pinned=[],rest=[];
-  for(const x of matches)(selected.has(x.id)?pinned:rest).push(x);
-  const pages=Math.max(1,Math.ceil(matches.length/wbExpertPageSize));
-  page=Math.max(0,Math.min(pages-1,page));
-  return {page,pages,rows:pinned.concat(rest).slice(page*wbExpertPageSize,(page+1)*wbExpertPageSize)};
+function wbToggleExpertPopup(event){
+  if(event.newState!=='open')return;
+  wbPositionExpertPopup();
+  document.getElementById('wbExpertSearch').value='';
+  wbFilterExperts();
+  document.getElementById('wbExpertOptions').scrollTop=0;
 }
-function wbShowCandidates(page=0,keepScroll=false){
-  const get=id=>document.getElementById(id),p=wbPlan,d=p.picker,matches=p.team;
-  const selected=p.quotas,list=get('wbCandidates'),top=keepScroll?list.scrollTop:0;
-  const result=wbCandidatePage(matches,selected,page);d.page=result.page;
-  const focus=list.contains(document.activeElement)?document.activeElement:null;
-  const body=list.querySelector('tbody');
-  const people=result.rows.map(x=>{
-    const checked=selected.has(x.id),id=esc(x.id),name=esc(x.name),org=esc(x.org||'—');
-    const checkbox=`<input type="checkbox" value="${id}" ${checked?'checked':''} ${p.unavailable.has(x.id)?'disabled':''} aria-label="${name} ${id}" onchange="wbSelectExperts([this.value],this.checked)">`;
-    const load=checked?`<input type="number" min="1" step="1" inputmode="numeric" data-person="${id}" aria-label="${name}的题量" onfocus="this.select()" onchange="wbSaveQuota(this)">`:p.unavailable.has(x.id)?'已分发':'—';
-    return `<tr class="wb-person-row" onclick="if(event.target.matches('td:not(.wb-load)'))this.querySelector('input').click()"><td><label title="${name}">${checkbox}<b>${name}</b></label></td><td title="${id}">${id}</td><td title="${org}">${org}</td><td class="wb-load">${load}</td></tr>`;
+window.addEventListener('resize',()=>{
+  if(document.querySelector('#wbExpertPopup:popover-open'))wbPositionExpertPopup();
+});
+document.addEventListener('focusin',event=>{
+  if(wbPlan&&!event.target.closest('#wbExpertPopup,#wbExpertTrigger'))document.querySelector('#wbExpertPopup:popover-open')?.hidePopover();
+});
+document.addEventListener('scroll',event=>{
+  if(event.target.id==='pageCanvas')document.querySelector('#wbExpertPopup:popover-open')?.hidePopover();
+},true);
+function wbFilterExperts(){
+  const query=document.getElementById('wbExpertSearch').value.trim().toLowerCase();
+  const empty=document.getElementById('wbExpertEmpty');
+  let count=0;
+  for(const row of document.querySelectorAll('#wbExpertOptions label')){
+    row.hidden=!row.textContent.toLowerCase().includes(query);
+    if(!row.hidden)count++;
+  }
+  empty.hidden=!!count;
+  empty.textContent=query?'未找到匹配的专家':'暂无可分发的专家';
+}
+function wbExpertOptions(p){
+  return p.team.map(x=>{
+    const id=esc(x.id),name=esc(x.name),org=esc(x.org||'—'),disabled=p.unavailable.has(x.id);
+    return `<label><input type="checkbox" value="${id}" ${disabled?'disabled':''} aria-label="${name} ${id}" onchange="wbSelectExperts([this.value],this.checked)">
+      <b title="${name}">${name}</b><span>${id}</span><span title="${org}">${org}</span><span>${disabled?'已分发':''}</span></label>`;
   }).join('');
-  const padding='<tr aria-hidden="true"><td colspan="4"></td></tr>';
-  body.innerHTML=people?people+padding.repeat(wbExpertPageSize-result.rows.length):
-    `<tr><td colspan="4" class="wb-no-results">暂无可分发的专家</td></tr>${padding.repeat(wbExpertPageSize-1)}`;
-  const pager=get('wbPickPager');
-
-  pager.innerHTML=wbArrowPager(d.page+1,result.pages,'专家翻页','上一页','下一页',delta=>`wbShowCandidates(${d.page+delta})`);
-  wbSyncPicker();
-  wbUpdateQuotas();
-  list.scrollTop=top;
-  if(focus)Array.from(list.querySelectorAll('input')).find(el=>el.type===focus.type&&(el.type==='checkbox'?el.value===focus.value:el.dataset.person===focus.dataset.person))?.focus({preventScroll:true});
+}
+function wbRefreshPicker(){
+  const options=document.getElementById('wbExpertOptions'),top=options.scrollTop;
+  options.innerHTML=wbExpertOptions(wbPlan);
+  wbFilterExperts();
+  options.scrollTop=top;
+  wbRenderSelected();
 }
 function wbSyncPicker(){
-  const p=wbPlan,selected=p.quotas;
-  for(const field of document.querySelectorAll('#wbCandidates input[type=checkbox]'))field.checked=selected.has(field.value);
+  for(const field of document.querySelectorAll('#wbExpertOptions input'))field.checked=wbPlan.quotas.has(field.value);
+}
+function wbSelectedRows(p){
+  return p.team.filter(x=>p.quotas.has(x.id)).map(x=>{
+    const id=esc(x.id),name=esc(x.name),org=esc(x.org||'—');
+    const load=`<input type="number" min="1" step="1" inputmode="numeric" data-person="${id}" aria-label="${name}的题量" onfocus="this.select()" onchange="wbSaveQuota(this)">`;
+    return `<tr><td title="${name}">${name}</td><td title="${id}">${id}</td><td title="${org}">${org}</td><td class="wb-load">${load}</td>
+      <td><button type="button" class="m3-btn m3-btn-link" aria-label="移除 ${name} ${id}" value="${id}" onclick="wbSelectExperts([this.value],false)">移除</button></td></tr>`;
+  }).join('');
+}
+function wbRenderSelected(){
+  const list=document.getElementById('wbCandidates');
+  wbSyncPicker();
+  list.hidden=!wbPlan.quotas.size;
+  list.querySelector('tbody').innerHTML=wbSelectedRows(wbPlan);
+  wbUpdateQuotas();
 }
 function wbSelectExperts(ids,add){
   const p=wbPlan;
   if(p.busy)return wbSyncPicker();
   for(const id of ids){
     if(!add)p.quotas.delete(id);
-    else if(!p.unavailable.has(id)&&!p.quotas.has(id))p.quotas.set(id,null);
+    else if(p.team.some(x=>x.id===id)&&!p.unavailable.has(id)&&!p.quotas.has(id))p.quotas.set(id,null);
   }
-  wbShowCandidates(p.picker.page,true);
+  wbRenderSelected();
 }
 function wbChangeTarget(n){
   const p=wbPlan;
@@ -6908,24 +7009,15 @@ function wbUpdateQuotas(){
   }
   document.querySelector('#wbDispatchFooter .m3-btn-filled').disabled=!p.valid||!!p.busy;
 }
-function wbPlanSummary(p){
-  const selected=`已选 ${p.quotas.size} 人`;
-  if(!p.valid)return selected;
-  const fresh=p.keys.filter(k=>!p.blocked.get(k).size).length;
-  const detail=fresh===p.keys.length?'':`（新增 ${fresh} 题）`;
-  return `${selected} · 本次抽检 ${p.keys.length} 题${detail} · 共 ${wbDispatchCounts(p).total} 份评审`;
-}
-function wbDispatchCounts(p){
-  const loads=new Map(p.people.map(id=>[id,0]));let total=0,missing=0;
-  for(const k of p.keys){
-    const row=p.matrix.get(k);if(!row.size&&!p.blocked.get(k).size)missing++;
-    for(const id of row){loads.set(id,loads.get(id)+1);total++;}
-  }
-  return {loads,total,missing};
-}
+function wbPlanSummary(p){return `已选 ${p.quotas.size} 人`;}
 document.addEventListener('keydown',e=>{
   if(!wbPlan||wbPlan.busy||e.defaultPrevented||e.isComposing||e.altKey||view.module!=='reviewEditor'||document.querySelector?.('#sheetScrim.open,.acct-menu.open'))return;
   const field=e.target;
+  const popup=document.querySelector('#wbExpertPopup:popover-open');
+  if(popup){
+    if(e.key==='Escape'){e.preventDefault();popup.hidePopover();document.getElementById('wbExpertTrigger').focus();}
+    return;
+  }
   if(field.matches('input[data-person]')&&['Escape','Enter'].includes(e.key)){
     e.preventDefault();
     if(e.key==='Escape')wbUpdateQuotas();
@@ -7286,13 +7378,8 @@ const REAL_IMPORT_RUNS = [{"id":"REAL-browsecomp-20261211_150428","name":"browse
     if(typeof location!=='undefined'&&location.hash==='#images/new')openImagePage();
     }
     function wbConfirmLeave(event){if(wbBusinessDirty()||wbWriting||view.module==='reviewEditor'&&(wbPlan?.busy||wbPlan?.quotas?.size)||imageDraft?.dirty||imageDraft?.saving){event.preventDefault();event.returnValue='';}}
-    if(!wbExpertMode&&typeof location!=='undefined'&&location.hash==='#signed-out'){
-      wbAdminSignedOut();
-    }else{
-      if(!wbExpertMode)wbInitAdmin();
-      window.addEventListener('beforeunload',wbConfirmLeave);
-      wbDispatchInit();
-    }
+    window.addEventListener('beforeunload',wbConfirmLeave);
+    wbDispatchInit();
   </script>
 </body>
 </html>
